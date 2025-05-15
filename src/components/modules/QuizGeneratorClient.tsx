@@ -5,8 +5,6 @@ import { useState } from 'react';
 import { generateQuizQuestions, type GenerateQuizQuestionsInput, type GenerateQuizQuestionsOutput } from '@/ai/flows/generate-quiz-questions';
 import type { AiQuizQuestion, Module } from '@/lib/types';
 import { Button } from '@/components/ui/button';
-// import { Textarea } from '@/components/ui/textarea'; // Not used
-import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Sparkles, AlertTriangle, Loader2, Wand2 } from 'lucide-react';
 import QuizPlayer from './QuizPlayer';
@@ -16,8 +14,9 @@ interface QuizGeneratorClientProps {
   module: Module;
 }
 
+const DEFAULT_NUMBER_OF_QUESTIONS = 10;
+
 export default function QuizGeneratorClient({ module }: QuizGeneratorClientProps) {
-  const [numberOfQuestions, setNumberOfQuestions] = useState(3); // Default to 3 questions
   const [isLoading, setIsLoading] = useState(false);
   const [quizQuestions, setQuizQuestions] = useState<AiQuizQuestion[] | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -34,15 +33,13 @@ export default function QuizGeneratorClient({ module }: QuizGeneratorClientProps
     try {
       const input: GenerateQuizQuestionsInput = {
         courseContent: module.content,
-        numberOfQuestions: Number(numberOfQuestions),
+        numberOfQuestions: DEFAULT_NUMBER_OF_QUESTIONS,
       };
       const output: GenerateQuizQuestionsOutput = await generateQuizQuestions(input);
       
       if (output.questions && output.questions.length > 0) {
         const questionsWithFallbackExplanation = output.questions.map(q => ({
             ...q,
-            // The AI flow might not consistently return explanations.
-            // Providing a generic fallback if explanation is missing.
             explanation: q.explanation || `The correct answer is option ${q.correctAnswerIndex + 1}. Review the module content for more details.`
         }));
         setQuizQuestions(questionsWithFallbackExplanation);
@@ -89,25 +86,9 @@ export default function QuizGeneratorClient({ module }: QuizGeneratorClientProps
           <Sparkles className="h-6 w-6 text-primary" />
           AI Quiz Generator
         </CardTitle>
-        <CardDescription>Test your understanding of "{module.title}" with an AI-generated quiz.</CardDescription>
+        <CardDescription>Test your understanding of "{module.title}" with an AI-generated {DEFAULT_NUMBER_OF_QUESTIONS}-question quiz of varied difficulty.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
-        <div>
-          <Label htmlFor="numQuestions">Number of Questions (1-5):</Label>
-          <input
-            type="number"
-            id="numQuestions"
-            value={numberOfQuestions}
-            onChange={(e) => {
-                const val = parseInt(e.target.value);
-                if (val >= 1 && val <= 5) setNumberOfQuestions(val);
-            }}
-            min="1"
-            max="5"
-            className="mt-1 block w-full p-2 border border-input rounded-md shadow-sm focus:ring-primary focus:border-primary sm:text-sm bg-background text-foreground"
-            disabled={isLoading}
-          />
-        </div>
         <Button onClick={handleGenerateQuiz} disabled={isLoading} className="w-full bg-primary hover:bg-primary/90 text-primary-foreground">
           {isLoading ? (
             <>
@@ -117,7 +98,7 @@ export default function QuizGeneratorClient({ module }: QuizGeneratorClientProps
           ) : (
             <>
               <Wand2 className="mr-2 h-4 w-4" />
-              Generate Quiz
+              Generate {DEFAULT_NUMBER_OF_QUESTIONS}-Question Quiz
             </>
           )}
         </Button>
