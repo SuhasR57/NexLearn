@@ -31,7 +31,15 @@ export default async function DashboardPage() {
       recommendation = { moduleId: '', reason: "You've completed all available modules! Great job!" };
     }
   } catch (error) {
-    console.error("Failed to get recommendation. Error: %o", error);
+    let messageToLog = "Failed to get recommendation.";
+    if (error instanceof Error) {
+      messageToLog += ` Error: ${error.message}`;
+    } else {
+      messageToLog += ` Caught: ${String(error)}`;
+    }
+    // The first argument is the primary message string for console display.
+    // The second 'error' argument allows dev tools (like server console) to inspect the raw object.
+    console.error(messageToLog, error);
     recommendationError = error instanceof Error ? error.message : "Could not fetch recommendation.";
   }
 
