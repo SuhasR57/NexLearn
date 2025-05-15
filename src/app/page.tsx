@@ -31,7 +31,7 @@ export default async function DashboardPage() {
       recommendation = { moduleId: '', reason: "You've completed all available modules! Great job!" };
     }
   } catch (error) {
-    console.error("Failed to get recommendation:", error);
+    console.error("Failed to get recommendation. Error: %o", error);
     recommendationError = error instanceof Error ? error.message : "Could not fetch recommendation.";
   }
 
@@ -53,3 +53,4 @@ export default async function DashboardPage() {
     </div>
   );
 }
+
