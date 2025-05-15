@@ -1,7 +1,7 @@
 
 "use client";
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { PlayCircle, BookOpenText } from "lucide-react";
 import Link from "next/link";
@@ -126,3 +126,4 @@ export default function ActiveCourses() {
     </div>
   );
 }
+
