@@ -51,7 +51,7 @@ export default function RecommendationsClient({ initialRecommendation, error }: 
 
   if (!initialRecommendation || !recommendedModuleDetails) {
     return (
-      <Card className="shadow-lg hover:shadow-xl transition-shadow duration-300">
+      <Card className="shadow-lg hover:shadow-xl transform transition-all duration-300 ease-out hover:scale-103">
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Lightbulb className="h-6 w-6 text-yellow-500" />
@@ -72,7 +72,7 @@ export default function RecommendationsClient({ initialRecommendation, error }: 
   }
   
   return (
-    <Card className="shadow-lg hover:shadow-xl transition-shadow duration-300 bg-gradient-to-br from-primary/10 to-background">
+    <Card className="shadow-lg hover:shadow-xl transform transition-all duration-300 ease-out hover:scale-103 bg-gradient-to-br from-primary/10 to-background">
       <CardHeader>
         <CardTitle className="flex items-center text-xl font-semibold gap-2">
           <Lightbulb className="h-6 w-6 text-yellow-500" />

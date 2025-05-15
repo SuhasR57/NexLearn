@@ -13,7 +13,7 @@ interface CourseCardProps {
 
 export default function CourseCard({ course }: CourseCardProps) {
   return (
-    <Card className="flex flex-col h-full overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
+    <Card className="flex flex-col h-full overflow-hidden shadow-lg hover:shadow-xl transform transition-all duration-300 ease-out hover:scale-105 hover:-translate-y-1">
       {course.imageUrl ? (
         <div className="relative w-full h-48">
           <Image

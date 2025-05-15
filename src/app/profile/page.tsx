@@ -96,7 +96,7 @@ interface InfoCardProps {
 
 function InfoCard({ icon, title, value }: InfoCardProps) {
   return (
-    <Card className="p-4 flex items-center space-x-4 bg-background hover:bg-secondary/30 transition-colors">
+    <Card className="p-4 flex items-center space-x-4 bg-background hover:bg-secondary/30 transform transition-all duration-300 ease-out hover:scale-105">
       <div className="p-3 rounded-full bg-primary/10 text-primary">
         {React.cloneElement(icon as React.ReactElement, { className: "h-6 w-6" })}
       </div>

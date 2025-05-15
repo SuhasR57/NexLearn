@@ -7,6 +7,7 @@ import { Lock, Unlock, CheckCircle2, PlayCircle } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { cn } from '@/lib/utils';
 
 interface ModuleListItemProps {
   courseId: string;
@@ -17,7 +18,14 @@ interface ModuleListItemProps {
 
 export default function ModuleListItem({ courseId, module, isLocked, isCompleted }: ModuleListItemProps) {
   return (
-    <Card className={`transition-all duration-300 ${isLocked ? 'opacity-60 bg-secondary' : 'hover:shadow-lg'}`}>
+    <Card 
+      className={cn(
+        'transition-all duration-300 ease-out border',
+        isLocked 
+          ? 'opacity-60 bg-secondary border-border' 
+          : 'hover:shadow-lg hover:border-primary/50 transform hover:-translate-y-0.5'
+      )}
+    >
       <CardHeader className="flex flex-row items-start gap-4 p-4">
         <div className={`p-2 rounded-full ${isCompleted ? 'bg-accent' : isLocked ? 'bg-muted' : 'bg-primary/20'}`}>
           {isCompleted ? (

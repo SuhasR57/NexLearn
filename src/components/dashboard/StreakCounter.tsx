@@ -25,7 +25,7 @@ export default function StreakCounter() {
   }
 
   return (
-    <Card className="shadow-lg hover:shadow-xl transition-shadow duration-300">
+    <Card className="shadow-lg hover:shadow-xl transform transition-all duration-300 ease-out hover:scale-103">
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
         <CardTitle className="text-lg font-semibold">Study Streak</CardTitle>
         <Flame className="h-6 w-6 text-orange-500" />
