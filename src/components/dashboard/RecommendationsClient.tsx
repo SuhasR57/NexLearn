@@ -41,7 +41,7 @@ export default function RecommendationsClient({ initialRecommendation, error }: 
   
   if (error) {
     return (
-      <Alert variant="destructive">
+      <Alert variant="destructive" className="animate-in fade-in duration-300">
         <Lightbulb className="h-4 w-4" />
         <AlertTitle>Recommendation Error</AlertTitle>
         <AlertDescription>{error}</AlertDescription>
@@ -51,7 +51,7 @@ export default function RecommendationsClient({ initialRecommendation, error }: 
 
   if (!initialRecommendation || !recommendedModuleDetails) {
     return (
-      <Card className="shadow-lg hover:shadow-xl transform transition-all duration-300 ease-out hover:scale-103">
+      <Card className="shadow-lg hover:shadow-xl transform transition-all duration-300 ease-out hover:scale-103 animate-in fade-in duration-300">
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Lightbulb className="h-6 w-6 text-yellow-500" />
@@ -72,7 +72,7 @@ export default function RecommendationsClient({ initialRecommendation, error }: 
   }
   
   return (
-    <Card className="shadow-lg hover:shadow-xl transform transition-all duration-300 ease-out hover:scale-103 bg-gradient-to-br from-primary/10 to-background">
+    <Card className="shadow-lg hover:shadow-xl transform transition-all duration-300 ease-out hover:scale-103 bg-gradient-to-br from-primary/10 to-background animate-in fade-in slide-in-from-right-4 duration-500 ease-out">
       <CardHeader>
         <CardTitle className="flex items-center text-xl font-semibold gap-2">
           <Lightbulb className="h-6 w-6 text-yellow-500" />
@@ -97,3 +97,4 @@ export default function RecommendationsClient({ initialRecommendation, error }: 
     </Card>
   );
 }
+

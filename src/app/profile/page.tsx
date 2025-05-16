@@ -16,7 +16,7 @@ export default function ProfilePage() {
 
   if (isLoading || !user) {
     return (
-      <div className="container mx-auto py-8">
+      <div className="container mx-auto py-8 animate-in fade-in duration-300">
         <Card className="max-w-2xl mx-auto">
           <CardHeader className="text-center">
              <Skeleton className="h-24 w-24 rounded-full mx-auto mb-4" />
@@ -36,7 +36,7 @@ export default function ProfilePage() {
   const performanceEntries = Object.entries(user.performanceData);
 
   return (
-    <div className="container mx-auto py-8">
+    <div className="container mx-auto py-8 animate-in fade-in slide-in-from-bottom-4 duration-500 ease-out">
       <Card className="max-w-2xl mx-auto shadow-xl">
         <CardHeader className="items-center text-center p-6 bg-muted/30">
           <Avatar className="h-24 w-24 mb-4 ring-4 ring-primary ring-offset-2 ring-offset-background">
@@ -61,7 +61,7 @@ export default function ProfilePage() {
             {performanceEntries.length > 0 ? (
               <ul className="space-y-2">
                 {performanceEntries.map(([moduleId, score]) => (
-                  <li key={moduleId} className="flex justify-between items-center p-3 bg-secondary/50 rounded-md text-sm">
+                  <li key={moduleId} className="flex justify-between items-center p-3 bg-secondary/50 rounded-md text-sm hover:bg-secondary/70 transition-colors">
                     <span>Module: <span className="font-medium">{moduleId}</span></span> {/* In real app, show module title */}
                     <span className={`font-semibold ${score >= 70 ? 'text-accent' : 'text-destructive'}`}>
                       Score: {score}%
@@ -96,7 +96,7 @@ interface InfoCardProps {
 
 function InfoCard({ icon, title, value }: InfoCardProps) {
   return (
-    <Card className="p-4 flex items-center space-x-4 bg-background hover:bg-secondary/30 transform transition-all duration-300 ease-out hover:scale-105">
+    <Card className="p-4 flex items-center space-x-4 bg-background hover:bg-secondary/30 transform transition-all duration-300 ease-out hover:scale-105 animate-in fade-in zoom-in-95 duration-300">
       <div className="p-3 rounded-full bg-primary/10 text-primary">
         {React.cloneElement(icon as React.ReactElement, { className: "h-6 w-6" })}
       </div>
@@ -107,3 +107,4 @@ function InfoCard({ icon, title, value }: InfoCardProps) {
     </Card>
   )
 }
+

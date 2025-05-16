@@ -28,6 +28,7 @@ export interface Module {
   title: string;
   description: string;
   content: string; // Main textual content for the module
+  videoUrl?: string; // Optional URL for an embeddable video
   prerequisites: string[]; // IDs of modules that must be completed first
   estimatedTime: string; // e.g., "30 mins"
   imageUrl?: string; // Optional image for the module card
@@ -41,3 +42,4 @@ export interface Course {
   modules: Module[];
   category?: string; // e.g., "Programming", "Language Arts"
 }
+

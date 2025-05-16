@@ -57,7 +57,7 @@ export default function ActiveCourses() {
 
   if (!user) {
     return (
-      <div>
+      <div className="animate-in fade-in duration-500">
         <h2 className="text-2xl font-semibold mb-4">Continue Learning</h2>
         <p className="text-muted-foreground">Loading your courses...</p>
       </div>
@@ -66,7 +66,7 @@ export default function ActiveCourses() {
   
   if (activeCourses.length === 0) {
     return (
-       <Card className="text-center p-6">
+       <Card className="text-center p-6 animate-in fade-in slide-in-from-bottom-4 duration-500 ease-out">
         <CardHeader>
           <BookOpenText className="mx-auto h-12 w-12 text-primary" />
           <CardTitle className="mt-4">No Active Courses Yet</CardTitle>
@@ -84,11 +84,15 @@ export default function ActiveCourses() {
   }
 
   return (
-    <div>
+    <div className="animate-in fade-in duration-500">
       <h2 className="text-2xl font-semibold mb-4">Continue Learning</h2>
       <div className="grid gap-6 md:grid-cols-2">
-        {activeCourses.map((course) => (
-          <Card key={course.id} className="shadow-lg hover:shadow-xl transform transition-all duration-300 ease-out hover:scale-103 hover:-translate-y-0.5 overflow-hidden">
+        {activeCourses.map((course, index) => (
+          <Card 
+            key={course.id} 
+            className="shadow-lg hover:shadow-xl transform transition-all duration-300 ease-out hover:scale-103 hover:-translate-y-0.5 overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-500 ease-out"
+            style={{ animationDelay: `${index * 100}ms` }}
+          >
             {course.imageUrl && (
               <div className="relative h-40 w-full">
                 <Image 

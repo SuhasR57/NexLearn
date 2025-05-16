@@ -11,7 +11,7 @@ export default function StreakCounter() {
 
   if (isLoading || !user) {
     return (
-      <Card>
+      <Card className="animate-in fade-in duration-300">
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
           <CardTitle className="text-sm font-medium">Study Streak</CardTitle>
           <Flame className="h-4 w-4 text-muted-foreground" />
@@ -25,7 +25,7 @@ export default function StreakCounter() {
   }
 
   return (
-    <Card className="shadow-lg hover:shadow-xl transform transition-all duration-300 ease-out hover:scale-103">
+    <Card className="shadow-lg hover:shadow-xl transform transition-all duration-300 ease-out hover:scale-103 animate-in fade-in slide-in-from-left-4 duration-500 ease-out">
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
         <CardTitle className="text-lg font-semibold">Study Streak</CardTitle>
         <Flame className="h-6 w-6 text-orange-500" />
@@ -39,3 +39,4 @@ export default function StreakCounter() {
     </Card>
   );
 }
+
