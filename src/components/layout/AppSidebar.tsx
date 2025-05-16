@@ -47,7 +47,7 @@ export default function AppSidebar() {
                 state === 'collapsed' && !isMobile ? "opacity-0 w-0" : "opacity-100"
               )}
             >
-              LearnBoost
+              NexLearn
             </span>
           </Link>
           {!isMobile && (

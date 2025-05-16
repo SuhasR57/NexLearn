@@ -44,7 +44,7 @@ export default async function DashboardPage() {
   }
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 animate-in fade-in duration-500 ease-out">
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         <div className="lg:col-span-1">
           <StreakCounter />
@@ -61,4 +61,3 @@ export default async function DashboardPage() {
     </div>
   );
 }
-

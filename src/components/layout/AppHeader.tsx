@@ -53,7 +53,7 @@ export default function AppHeader() {
       {isMobile && <SidebarTrigger />}
       <Link href="/" className="flex items-center gap-2 text-lg font-semibold md:text-base">
         <BookMarked className="h-6 w-6 text-primary" />
-        <span className="font-bold">LearnBoost</span>
+        <span className="font-bold">NexLearn</span>
       </Link>
       <div className="ml-auto flex items-center gap-4">
         {isLoading ? (

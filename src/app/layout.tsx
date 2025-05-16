@@ -12,8 +12,8 @@ const fontSans = FontSans({
 });
 
 export const metadata: Metadata = {
-  title: 'LearnBoost | Adaptive MOOC Platform',
-  description: 'LearnBoost - Maximize course completion with an engaging, adaptive learning environment. Featuring progressive content unlocking, AI quiz generation, study streaks, and personalized recommendations.',
+  title: 'NexLearn | Adaptive MOOC Platform',
+  description: 'NexLearn - Maximize course completion with an engaging, adaptive learning environment. Featuring progressive content unlocking, AI quiz generation, study streaks, and personalized recommendations.',
 };
 
 export default function RootLayout({
