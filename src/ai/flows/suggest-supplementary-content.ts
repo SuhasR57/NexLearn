@@ -20,10 +20,10 @@ export type SuggestSupplementaryContentInput = z.infer<typeof SuggestSupplementa
 
 const SuggestSupplementaryContentOutputSchema = z.object({
   suggestionType: z.enum(['review_basics', 'focused_practice', 'advanced_topic', 'external_resource'])
-    .describe('The category of suggestion: review basic concepts, focus on practicing specific areas, explore an advanced topic, or seek external resources.'),
+    .describe('The category of suggestion: review basic concepts, focus on practicing specific areas, explore an advanced topic, or seek external resources (like video lectures or articles).'),
   suggestedTopic: z.string().describe('A concise description of the suggested topic or area to focus on (e.g., "Key concepts of HTML structure", "Advanced CSS Flexbox techniques").'),
   reasoning: z.string().describe('A brief explanation for why this suggestion is being made based on the quiz score and module content.'),
-  suggestedAction: z.string().describe('A concrete action the learner can take (e.g., "Re-read the section on HTML tags in the module.", "Search for tutorials on advanced JavaScript asynchronous patterns.", "Practice more exercises on verb conjugations.").'),
+  suggestedAction: z.string().describe('A concrete action the learner can take (e.g., "Re-read the section on HTML tags in the module.", "Search for video lectures on advanced JavaScript asynchronous patterns.", "Practice more exercises on verb conjugations.").'),
 });
 export type SuggestSupplementaryContentOutput = z.infer<typeof SuggestSupplementaryContentOutputSchema>;
 
@@ -41,9 +41,9 @@ Learner's Quiz Score: {{quizScore}}%
 
 Based on their score and the module's content, provide a helpful and actionable supplementary content suggestion.
 
-- If the score is low (e.g., below 50%), suggest reviewing fundamental concepts from the module. Set suggestionType to 'review_basics'.
-- If the score is moderate (e.g., 50% to 75%), suggest focusing on specific areas they might have struggled with or practicing more. Set suggestionType to 'focused_practice'.
-- If the score is high (e.g., above 75%), suggest exploring a more advanced topic related to the module, or an external resource for deeper learning. Set suggestionType to 'advanced_topic' or 'external_resource'.
+- If the score is low (e.g., below 50%), suggest reviewing fundamental concepts from the module. Set suggestionType to 'review_basics'. The suggestedAction should encourage re-reading parts of the module or seeking foundational explanations.
+- If the score is moderate (e.g., 50% to 75%), suggest focusing on specific areas they might have struggled with or practicing more. Set suggestionType to 'focused_practice'. The suggestedAction could involve specific exercises or looking up examples related to tricky concepts.
+- If the score is high (e.g., above 75%), suggest exploring a more advanced topic related to the module, or an external resource for deeper learning. Set suggestionType to 'advanced_topic' or 'external_resource'. The suggestedAction should encourage seeking out new information, such as articles, research papers, or video lectures that build upon the module's content. Be specific if suggesting a type of resource (e.g., "Find a video lecture on...").
 
 Provide a clear 'suggestedTopic', 'reasoning' for your suggestion, and a 'suggestedAction' the learner can take. Be encouraging and constructive.
 Keep your suggestions concise and directly related to the module content and score.
@@ -64,3 +64,4 @@ const suggestSupplementaryContentFlow = ai.defineFlow(
     return output!;
   }
 );
+
