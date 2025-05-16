@@ -41,12 +41,12 @@ Learner's Quiz Score: {{quizScore}}%
 
 Based on their score and the module's content, provide a helpful and actionable supplementary content suggestion.
 
-- If the score is low (e.g., below 50%), suggest reviewing fundamental concepts from the module. Set suggestionType to 'review_basics'. The suggestedAction should encourage re-reading parts of the module or seeking foundational explanations.
-- If the score is moderate (e.g., 50% to 75%), suggest focusing on specific areas they might have struggled with or practicing more. Set suggestionType to 'focused_practice'. The suggestedAction could involve specific exercises or looking up examples related to tricky concepts.
-- If the score is high (e.g., above 75%), suggest exploring a more advanced topic related to the module, or an external resource for deeper learning. Set suggestionType to 'advanced_topic' or 'external_resource'. The suggestedAction should encourage seeking out new information, such as articles, research papers, or video lectures that build upon the module's content. Be specific if suggesting a type of resource (e.g., "Find a video lecture on...").
+- If the score is low (e.g., below 50%), suggest reviewing fundamental concepts from the module. Set suggestionType to 'review_basics'. The suggestedAction should encourage re-reading parts of the module or seeking foundational explanations for key terms mentioned in the summary.
+- If the score is moderate (e.g., 50% to 75%), suggest focusing on specific areas they might have struggled with or practicing more. Set suggestionType to 'focused_practice'. The suggestedAction could involve specific exercises related to concepts in the summary or looking up examples.
+- If the score is high (e.g., above 75%), suggest exploring a more advanced topic related to the module, or an external resource for deeper learning. Set suggestionType to 'advanced_topic' or 'external_resource'. **Prioritize suggesting relevant video lectures as an engaging way to deepen understanding or explore related concepts. For example, if the module is about 'JavaScript Essentials', a good video suggestion might be 'Advanced JavaScript asynchronous patterns'.** The suggestedAction should be very specific, such as "Search on YouTube for 'Advanced [Identified Topic from Module Content Summary] tutorial'" or "Find a detailed video explanation of [Specific Concept from Module Content Summary]". If suggesting an article or other resource, also be specific.
 
 Provide a clear 'suggestedTopic', 'reasoning' for your suggestion, and a 'suggestedAction' the learner can take. Be encouraging and constructive.
-Keep your suggestions concise and directly related to the module content and score.
+Keep your suggestions concise and directly related to the module content summary and score.
 Output the suggestion in JSON format according to the provided schema.
 `,
 });
@@ -58,9 +58,9 @@ const suggestSupplementaryContentFlow = ai.defineFlow(
     outputSchema: SuggestSupplementaryContentOutputSchema,
   },
   async input => {
-    // Simple summary for module content to keep prompt lean, can be enhanced
-    const summary = input.moduleContentSummary.substring(0, 500) + (input.moduleContentSummary.length > 500 ? '...' : '');
-    const {output} = await prompt({...input, moduleContentSummary: summary});
+    // The input.moduleContentSummary is already summarized by the caller (QuizPlayer.tsx)
+    // No need for additional summarization here.
+    const {output} = await prompt(input);
     return output!;
   }
 );
