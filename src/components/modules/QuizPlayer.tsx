@@ -8,17 +8,22 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import { Progress } from '@/components/ui/progress';
-import { CheckCircle2, XCircle, AlertTriangle, RotateCcw, Lightbulb, ChevronRight, ChevronLeft } from 'lucide-react';
+import { CheckCircle2, XCircle, AlertTriangle, RotateCcw, Lightbulb, ChevronRight, ChevronLeft, Loader2, Sparkles } from 'lucide-react';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
-// import { Badge } from '../ui/badge'; // Not used
+import { suggestSupplementaryContent, type SuggestSupplementaryContentInput, type SuggestSupplementaryContentOutput } from '@/ai/flows/suggest-supplementary-content';
+import { useToast } from '@/hooks/use-toast';
+import { Alert, AlertDescription } from '@/components/ui/alert';
 
 interface QuizPlayerProps {
   moduleId: string;
+  moduleTitle: string;
+  moduleContent: string;
   questions: AiQuizQuestion[];
   onQuizComplete: (score: number, correctAnswers: number, totalQuestions: number) => void;
+  onRetake: () => void; // Callback to reset QuizGeneratorClient state
 }
 
-export default function QuizPlayer({ moduleId, questions, onQuizComplete }: QuizPlayerProps) {
+export default function QuizPlayer({ moduleId, moduleTitle, moduleContent, questions, onQuizComplete, onRetake }: QuizPlayerProps) {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
   const [showFeedback, setShowFeedback] = useState(false);
@@ -27,8 +32,13 @@ export default function QuizPlayer({ moduleId, questions, onQuizComplete }: Quiz
   const [answerStatuses, setAnswerStatuses] = useState<Array<'correct' | 'incorrect' | 'unanswered'>>(
     () => Array(questions.length).fill('unanswered')
   );
+  
+  const [supplementaryContent, setSupplementaryContent] = useState<SuggestSupplementaryContentOutput | null>(null);
+  const [isSupplementaryLoading, setIsSupplementaryLoading] = useState(false);
+  const [supplementaryError, setSupplementaryError] = useState<string | null>(null);
 
   const { completeModule } = useCurrentUser();
+  const { toast } = useToast();
 
   useEffect(() => {
     // Reset state if questions change (e.g., new quiz generated)
@@ -38,6 +48,9 @@ export default function QuizPlayer({ moduleId, questions, onQuizComplete }: Quiz
     setScore(0);
     setIsQuizFinished(false);
     setAnswerStatuses(Array(questions.length).fill('unanswered'));
+    setSupplementaryContent(null);
+    setIsSupplementaryLoading(false);
+    setSupplementaryError(null);
   }, [questions]);
 
   if (!questions || questions.length === 0) {
@@ -68,6 +81,31 @@ export default function QuizPlayer({ moduleId, questions, onQuizComplete }: Quiz
     setShowFeedback(true);
   };
 
+  const fetchSupplementaryContent = async (finalScore: number) => {
+    setIsSupplementaryLoading(true);
+    setSupplementaryError(null);
+    try {
+      const input: SuggestSupplementaryContentInput = {
+        moduleTitle: moduleTitle,
+        // Summarize module content to avoid overly long prompts if necessary
+        moduleContentSummary: moduleContent.substring(0, 1000) + (moduleContent.length > 1000 ? '...' : ''),
+        quizScore: finalScore,
+      };
+      const suggestion = await suggestSupplementaryContent(input);
+      setSupplementaryContent(suggestion);
+    } catch (err) {
+      const message = err instanceof Error ? err.message : "Could not fetch supplementary suggestions.";
+      setSupplementaryError(message);
+      toast({
+        title: "Suggestion Error",
+        description: message,
+        variant: "destructive",
+      });
+    } finally {
+      setIsSupplementaryLoading(false);
+    }
+  };
+
   const handleNextQuestion = () => {
     setShowFeedback(false);
     setSelectedAnswer(null);
@@ -75,56 +113,94 @@ export default function QuizPlayer({ moduleId, questions, onQuizComplete }: Quiz
       setCurrentQuestionIndex(prevIndex => prevIndex + 1);
     } else {
       setIsQuizFinished(true);
-      const finalScore = (score / questions.length) * 100;
-      onQuizComplete(finalScore, score, questions.length);
-      completeModule(moduleId, finalScore); 
+      const finalScorePercentage = (score / questions.length) * 100;
+      onQuizComplete(finalScorePercentage, score, questions.length);
+      completeModule(moduleId, finalScorePercentage);
+      toast({
+        title: "Quiz Finished!",
+        description: `You scored ${finalScorePercentage.toFixed(0)}% (${score}/${questions.length}) on the "${moduleTitle}" quiz.`,
+        variant: finalScorePercentage >= 70 ? "default" : "default"
+      });
+      fetchSupplementaryContent(finalScorePercentage);
     }
   };
   
   const handleRetakeQuiz = () => {
-    setCurrentQuestionIndex(0);
-    setSelectedAnswer(null);
-    setShowFeedback(false);
-    setScore(0);
-    setIsQuizFinished(false);
-    setAnswerStatuses(Array(questions.length).fill('unanswered'));
-     // Potentially call onQuizComplete with reset values if parent needs to know about retake start
+    onRetake(); // This will trigger reset in QuizGeneratorClient, leading to useEffect hook here
   };
 
 
   if (isQuizFinished) {
     const finalScorePercentage = (score / questions.length) * 100;
     return (
-      <Card className="shadow-lg border-primary/20">
-        <CardHeader className="text-center">
-          <CardTitle className="text-2xl font-bold">Quiz Completed!</CardTitle>
-          <CardDescription>Here's how you performed:</CardDescription>
-        </CardHeader>
-        <CardContent className="text-center space-y-4">
-          <div className={`text-6xl font-bold ${finalScorePercentage >= 70 ? 'text-accent' : 'text-destructive'}`}>
-            {finalScorePercentage.toFixed(0)}%
-          </div>
-          <p className="text-lg text-muted-foreground">
-            You answered {score} out of {questions.length} questions correctly.
-          </p>
-          {finalScorePercentage >= 70 ? (
-            <div className="flex items-center justify-center text-accent p-3 bg-accent/10 rounded-md">
-              <CheckCircle2 className="h-6 w-6 mr-2" />
-              <span className="font-semibold">Excellent work! You passed.</span>
+      <div className="space-y-6">
+        <Card className="shadow-lg border-primary/20">
+          <CardHeader className="text-center">
+            <CardTitle className="text-2xl font-bold">Quiz Completed!</CardTitle>
+            <CardDescription>Here's how you performed on "{moduleTitle}":</CardDescription>
+          </CardHeader>
+          <CardContent className="text-center space-y-4">
+            <div className={`text-6xl font-bold ${finalScorePercentage >= 70 ? 'text-accent' : 'text-destructive'}`}>
+              {finalScorePercentage.toFixed(0)}%
             </div>
-          ) : (
-            <div className="flex items-center justify-center text-destructive p-3 bg-destructive/10 rounded-md">
-              <XCircle className="h-6 w-6 mr-2" />
-              <span className="font-semibold">Keep practicing! You can retake the quiz.</span>
-            </div>
-          )}
-        </CardContent>
-        <CardFooter className="flex justify-center pt-4">
-          <Button onClick={handleRetakeQuiz} variant="outline" className="text-primary border-primary hover:bg-primary/10">
-            <RotateCcw className="mr-2 h-4 w-4" /> Retake Quiz
-          </Button>
-        </CardFooter>
-      </Card>
+            <p className="text-lg text-muted-foreground">
+              You answered {score} out of {questions.length} questions correctly.
+            </p>
+            {finalScorePercentage >= 70 ? (
+              <div className="flex items-center justify-center text-accent p-3 bg-accent/10 rounded-md">
+                <CheckCircle2 className="h-6 w-6 mr-2" />
+                <span className="font-semibold">Excellent work! You passed.</span>
+              </div>
+            ) : (
+              <div className="flex items-center justify-center text-destructive p-3 bg-destructive/10 rounded-md">
+                <XCircle className="h-6 w-6 mr-2" />
+                <span className="font-semibold">Keep practicing! You can retake the quiz.</span>
+              </div>
+            )}
+          </CardContent>
+          <CardFooter className="flex justify-center pt-4">
+            <Button onClick={handleRetakeQuiz} variant="outline" className="text-primary border-primary hover:bg-primary/10">
+              <RotateCcw className="mr-2 h-4 w-4" /> Retake Quiz
+            </Button>
+          </CardFooter>
+        </Card>
+
+        {isSupplementaryLoading && (
+          <Card className="shadow-md border-muted/50">
+            <CardHeader>
+              <CardTitle className="text-lg flex items-center gap-2"><Sparkles className="h-5 w-5 text-primary animate-pulse" /> AI Learning Tip</CardTitle>
+            </CardHeader>
+            <CardContent className="flex items-center justify-center py-6">
+              <Loader2 className="h-6 w-6 animate-spin text-primary mr-2" />
+              <p className="text-muted-foreground">Generating personalized suggestion...</p>
+            </CardContent>
+          </Card>
+        )}
+
+        {supplementaryError && !isSupplementaryLoading && (
+          <Alert variant="destructive">
+            <AlertTriangle className="h-4 w-4" />
+            <CardTitle className="text-destructive">Suggestion Error</CardTitle>
+            <AlertDescription>{supplementaryError}</AlertDescription>
+          </Alert>
+        )}
+
+        {supplementaryContent && !isSupplementaryLoading && !supplementaryError && (
+          <Card className="shadow-md bg-primary/5 border-primary/20">
+            <CardHeader>
+              <CardTitle className="text-lg flex items-center gap-2"><Sparkles className="h-5 w-5 text-primary" /> AI Learning Tip: Next Steps</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-2">
+              <p className="font-semibold text-primary">{supplementaryContent.suggestedTopic}</p>
+              <p className="text-sm text-muted-foreground"><span className="font-medium">Why?</span> {supplementaryContent.reasoning}</p>
+              <p className="text-sm"><span className="font-medium">Try this:</span> {supplementaryContent.suggestedAction}</p>
+            </CardContent>
+             <CardFooter>
+                <p className="text-xs text-muted-foreground italic">Suggestion based on your score of {finalScorePercentage.toFixed(0)}% for "{moduleTitle}".</p>
+             </CardFooter>
+          </Card>
+        )}
+      </div>
     );
   }
 
@@ -133,7 +209,6 @@ export default function QuizPlayer({ moduleId, questions, onQuizComplete }: Quiz
       <CardHeader>
         <div className="flex justify-between items-center">
           <CardTitle className="text-lg">Question {currentQuestionIndex + 1} <span className="text-sm text-muted-foreground">of {questions.length}</span></CardTitle>
-           {/* Progress Dots Indicator */}
           <div className="flex space-x-1">
             {questions.map((_, index) => (
               <span

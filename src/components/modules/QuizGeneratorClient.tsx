@@ -28,11 +28,11 @@ export default function QuizGeneratorClient({ module }: QuizGeneratorClientProps
     setIsLoading(true);
     setError(null);
     setQuizQuestions(null);
-    setQuizResult(null);
+    setQuizResult(null); // Reset previous results when generating a new quiz
 
     try {
       const input: GenerateQuizQuestionsInput = {
-        courseContent: module.content,
+        courseContent: module.content, // Use full content for quiz generation
         numberOfQuestions: DEFAULT_NUMBER_OF_QUESTIONS,
       };
       const output: GenerateQuizQuestionsOutput = await generateQuizQuestions(input);
@@ -72,36 +72,34 @@ export default function QuizGeneratorClient({ module }: QuizGeneratorClientProps
 
   const handleQuizComplete = (score: number, correctAnswers: number, totalQuestions: number) => {
     setQuizResult({ score, correct: correctAnswers, total: totalQuestions });
-    toast({
-      title: "Quiz Finished!",
-      description: `You scored ${score.toFixed(0)}% (${correctAnswers}/${totalQuestions}) on the "${module.title}" quiz.`,
-      variant: score >= 70 ? "default" : "default" 
-    });
+    // Toast is now handled inside QuizPlayer along with supplementary content
   };
 
   return (
-    <Card className="shadow-xl">
+    <Card className="shadow-xl w-full">
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-xl">
           <Sparkles className="h-6 w-6 text-primary" />
           AI Quiz Generator
         </CardTitle>
-        <CardDescription>Test your understanding of "{module.title}" with an AI-generated {DEFAULT_NUMBER_OF_QUESTIONS}-question quiz of varied difficulty.</CardDescription>
+        <CardDescription>Test your understanding of "{module.title}" with an AI-generated {DEFAULT_NUMBER_OF_QUESTIONS}-question quiz. Questions will cover a range of difficulty based on the module's content.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
-        <Button onClick={handleGenerateQuiz} disabled={isLoading} className="w-full bg-primary hover:bg-primary/90 text-primary-foreground">
-          {isLoading ? (
-            <>
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-              Generating Quiz...
-            </>
-          ) : (
-            <>
-              <Wand2 className="mr-2 h-4 w-4" />
-              Generate {DEFAULT_NUMBER_OF_QUESTIONS}-Question Quiz
-            </>
-          )}
-        </Button>
+        {!quizQuestions && ( // Only show generate button if no quiz is active
+          <Button onClick={handleGenerateQuiz} disabled={isLoading} className="w-full bg-primary hover:bg-primary/90 text-primary-foreground">
+            {isLoading ? (
+              <>
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                Generating Quiz...
+              </>
+            ) : (
+              <>
+                <Wand2 className="mr-2 h-4 w-4" />
+                Generate {DEFAULT_NUMBER_OF_QUESTIONS}-Question Quiz
+              </>
+            )}
+          </Button>
+        )}
 
         {error && (
           <div className="mt-4 p-4 bg-destructive/10 border border-destructive/30 text-destructive rounded-md text-sm flex items-start gap-2">
@@ -117,11 +115,22 @@ export default function QuizGeneratorClient({ module }: QuizGeneratorClientProps
       {quizQuestions && !error && (
         <div className="p-4 border-t">
           <h3 className="text-lg font-semibold mb-4 text-center">Your Quiz for "{module.title}"</h3>
-          <QuizPlayer moduleId={module.id} questions={quizQuestions} onQuizComplete={handleQuizComplete} />
+          <QuizPlayer 
+            moduleId={module.id} 
+            moduleTitle={module.title}
+            moduleContent={module.content} // Pass module content for supplementary suggestions
+            questions={quizQuestions} 
+            onQuizComplete={handleQuizComplete} 
+            onRetake={() => { // Allow QuizPlayer to signal a retake
+              setQuizQuestions(null);
+              setQuizResult(null);
+              setError(null);
+            }}
+          />
         </div>
       )}
       
-      {quizResult && (
+      {quizResult && !quizQuestions && ( // Show last result only if quizQuestions is null (meaning quiz finished or retaken)
         <CardFooter className="mt-4 p-4 border-t bg-muted/50 rounded-b-lg">
            <div className="text-center w-full">
              <p className="font-semibold">Last Quiz Result for "{module.title}":</p>

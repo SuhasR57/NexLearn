@@ -1,19 +1,21 @@
 
-"use client"; // This page interacts with client-side hooks and AI components
+"use client"; 
 
-import { useParams, notFound, useRouter } from 'next/navigation';
-import { getModuleById } from '@/lib/data'; // Assuming this is fine for client-side for demo
-import ModuleContentDisplay from '@/components/modules/ModuleContentDisplay';
+import { useParams, useRouter } from 'next/navigation';
+import { getModuleById } from '@/lib/data';
 import QuizGeneratorClient from '@/components/modules/QuizGeneratorClient';
 import DiscussionForumPlaceholder from '@/components/modules/DiscussionForumPlaceholder';
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/components/ui/breadcrumb';
 import { Button } from '@/components/ui/button';
-import { ChevronLeft, AlertCircle } from 'lucide-react';
+import { ChevronLeft, AlertCircle, Video, FileText, Puzzle } from 'lucide-react';
 import Link from 'next/link';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useEffect, useState } from 'react';
 import type { Module } from '@/lib/types';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+
 
 export default function ModulePage() {
   const params = useParams();
@@ -30,20 +32,14 @@ export default function ModulePage() {
     }
   }, [courseId, moduleId]);
 
-  if (module === undefined) { // Loading state
+  if (module === undefined) { 
     return (
       <div className="container mx-auto py-8 space-y-6">
-        <Skeleton className="h-8 w-3/4 mb-4" /> {/* Breadcrumb skeleton */}
-        <Skeleton className="h-10 w-1/2 mb-6" /> {/* Back button skeleton */}
-        <div className="grid lg:grid-cols-3 gap-8">
-          <div className="lg:col-span-2 space-y-6">
-            <Skeleton className="h-64 w-full rounded-lg" /> {/* Module content skeleton */}
-          </div>
-          <div className="lg:col-span-1 space-y-6">
-            <Skeleton className="h-96 w-full rounded-lg" /> {/* Quiz generator skeleton */}
-          </div>
-        </div>
-        <Skeleton className="h-48 w-full rounded-lg" /> {/* Discussion forum skeleton */}
+        <Skeleton className="h-8 w-3/4 mb-4" /> 
+        <Skeleton className="h-10 w-1/2 mb-6" /> 
+        <Skeleton className="h-10 w-full rounded-md mb-4" /> {/* TabsList skeleton */}
+        <Skeleton className="h-96 w-full rounded-lg" /> {/* Tab content skeleton */}
+        <Skeleton className="h-48 w-full rounded-lg mt-8" /> {/* Discussion forum skeleton */}
       </div>
     );
   }
@@ -65,9 +61,11 @@ export default function ModulePage() {
       </div>
     );
   }
+  
+  const defaultTab = module.videoUrl ? "video" : "text";
 
   return (
-    <div className="container mx-auto py-8">
+    <div className="container mx-auto py-8 space-y-6">
       <Breadcrumb className="mb-6">
         <BreadcrumbList>
           <BreadcrumbItem>
@@ -79,7 +77,8 @@ export default function ModulePage() {
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
-            <BreadcrumbLink asChild><Link href={`/courses/${courseId}`}>{courseId}</Link></BreadcrumbLink> {/* Replace with actual course title if available */}
+            {/* In a real app, fetch course title here */}
+            <BreadcrumbLink asChild><Link href={`/courses/${courseId}`}>{courseId}</Link></BreadcrumbLink> 
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
@@ -88,18 +87,75 @@ export default function ModulePage() {
         </BreadcrumbList>
       </Breadcrumb>
 
-      <Button variant="outline" onClick={() => router.back()} className="mb-6">
-        <ChevronLeft className="mr-2 h-4 w-4" /> Back to Course
-      </Button>
-
-      <div className="grid lg:grid-cols-3 gap-8">
-        <div className="lg:col-span-2 space-y-8">
-          <ModuleContentDisplay module={module} />
-        </div>
-        <aside className="lg:col-span-1 space-y-8">
-          <QuizGeneratorClient module={module} />
-        </aside>
+      <div className="flex justify-between items-center">
+        <h1 className="text-3xl font-bold tracking-tight">{module.title}</h1>
+        <Button variant="outline" onClick={() => router.back()}>
+          <ChevronLeft className="mr-2 h-4 w-4" /> Back to Course
+        </Button>
       </div>
+      <p className="text-muted-foreground">{module.description}</p>
+
+      <Tabs defaultValue={defaultTab} className="w-full">
+        <TabsList className="grid w-full grid-cols-3 mb-6 sticky top-16 bg-background/95 backdrop-blur-sm z-30 shadow-sm">
+          <TabsTrigger value="video" disabled={!module.videoUrl}>
+            <Video className="mr-2 h-4 w-4" /> Video Lesson
+          </TabsTrigger>
+          <TabsTrigger value="text">
+            <FileText className="mr-2 h-4 w-4" /> Reading Material
+          </TabsTrigger>
+          <TabsTrigger value="quiz">
+            <Puzzle className="mr-2 h-4 w-4" /> Practice Quiz
+          </TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="video">
+          <Card className="shadow-sm animate-in fade-in slide-in-from-bottom-4 duration-500 ease-out">
+            <CardHeader>
+              <CardTitle className="text-xl">Video Content</CardTitle>
+            </CardHeader>
+            <CardContent>
+              {module.videoUrl ? (
+                <div className="aspect-video rounded-lg overflow-hidden shadow-md border border-border">
+                  <iframe
+                    className="w-full h-full"
+                    src={module.videoUrl}
+                    title={`${module.title} Video Content`}
+                    frameBorder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                    loading="lazy"
+                  ></iframe>
+                </div>
+              ) : (
+                <div className="text-center py-10 text-muted-foreground">
+                  <Video className="mx-auto h-12 w-12 mb-4" />
+                  <p>No video content available for this module.</p>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="text">
+          <Card className="shadow-sm animate-in fade-in slide-in-from-bottom-4 duration-500 ease-out">
+            <CardHeader>
+              <CardTitle className="text-xl">Reading Material</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="prose prose-sm sm:prose lg:prose-lg xl:prose-xl max-w-none dark:prose-invert whitespace-pre-line">
+                {module.content}
+              </div>
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="quiz">
+          <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 ease-out">
+            <QuizGeneratorClient module={module} />
+          </div>
+        </TabsContent>
+      </Tabs>
+
       <DiscussionForumPlaceholder />
     </div>
   );
