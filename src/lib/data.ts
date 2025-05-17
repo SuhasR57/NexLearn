@@ -2343,12 +2343,12 @@ const coursesData: Course[] = [
 
         ### Lecture 8: Dynamic Memory Allocation (from \`<stdlib.h>\`)
         - Allocating memory at runtime from the heap.
-        - **`malloc(size_t size)`:** Allocates a block of `size` bytes. Returns a \`void*\` to the beginning of the block, or NULL if allocation fails. Memory is not initialized.
+        - **\`malloc(size_t size)\`:** Allocates a block of \`size\` bytes. Returns a \`void*\` to the beginning of the block, or NULL if allocation fails. Memory is not initialized.
           \`int *arr = (int*) malloc(5 * sizeof(int));\`
-        - **`calloc(size_t num, size_t size)`:** Allocates memory for an array of `num` elements, each of `size` bytes. Initializes allocated memory to zero. Returns \`void*\`.
-        - **`realloc(void *ptr, size_t new_size)`:** Changes the size of the memory block pointed to by `ptr`.
-        - **`free(void *ptr)`:** Deallocates the memory previously allocated by `malloc`, `calloc`, or `realloc`. Essential to prevent memory leaks.
-        - Always check if `malloc`/`calloc` return NULL.
+        - **\`calloc(size_t num, size_t size)\`:** Allocates memory for an array of \`num\` elements, each of \`size\` bytes. Initializes allocated memory to zero. Returns \`void*\`.
+        - **\`realloc(void *ptr, size_t new_size)\`:** Changes the size of the memory block pointed to by \`ptr\`.
+        - **\`free(void *ptr)\`:** Deallocates the memory previously allocated by \`malloc\`, \`calloc\`, or \`realloc\`. Essential to prevent memory leaks.
+        - Always check if \`malloc\`/\`calloc\` return NULL.
 
         **Practice:**
         1. Write a program that declares an integer, a float, and a char. Declare pointers to each, assign addresses, and print both the addresses and the values using pointers.
