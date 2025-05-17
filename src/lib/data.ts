@@ -368,6 +368,7 @@ const coursesData: Course[] = [
         5. Style your text: change fonts, sizes, weights, and colors for headings and paragraphs.
         6. Use the \`display\` property to change how elements like links or list items are laid out. Try arranging a few \`div\` elements side-by-side using \`inline-block\`.
         7. Experiment with the \`:hover\` pseudo-class on links or buttons.`,
+        videoUrl: 'https://www.youtube.com/embed/yfoY53QXEnI', // Example video for CSS
         prerequisites: ['module1_1'],
         estimatedTime: '2.5 hours',
         imageUrl: 'https://placehold.co/300x200.png',
@@ -730,6 +731,7 @@ const coursesData: Course[] = [
         3. Write about an experience you've had (Present Perfect) and an action completed before another past action (Past Perfect).
         4. Describe something you will be doing and something you will have completed by this time next year (Future Continuous/Perfect).
         5. Analyze a short news article or story, identifying the different verb tenses used and explaining why each tense is appropriate in its context.`,
+        videoUrl: 'https://www.youtube.com/embed/AEBxtn_2_bY', // Example video for English Grammar
         prerequisites: [],
         estimatedTime: '2.5 hours',
         imageUrl: 'https://placehold.co/300x200.png',
@@ -856,6 +858,202 @@ const coursesData: Course[] = [
       },
     ],
   },
+  {
+    id: 'course3',
+    title: 'Database Management Systems',
+    description: 'Explore the core concepts of database management, including relational models, SQL, normalization, and transaction management. Essential for developers and data analysts.',
+    imageUrl: 'https://placehold.co/600x400.png',
+    category: 'Computer Science',
+    modules: [
+      {
+        id: 'module3_1',
+        title: 'Introduction to Databases',
+        description: 'Understand fundamental database concepts, the importance of DBMS, relational models, and an introduction to SQL.',
+        content: `### Lecture 1: What is a Database?
+        - Definition of data, information, database.
+        - Purpose of databases: Storing, managing, and retrieving data efficiently.
+        - Types of databases (Relational, NoSQL, Hierarchical, Network). Focus on Relational.
+        - Advantages of using a DBMS (Data Base Management System): Data integrity, security, consistency, reduced redundancy, concurrent access.
+
+        ### Lecture 2: Relational Model Concepts
+        - Entities, Attributes, Tuples (Rows), Relations (Tables).
+        - Keys: Primary Key, Foreign Key, Candidate Key, Super Key.
+        - Relationships: One-to-One, One-to-Many, Many-to-Many.
+        - Schema and Instance.
+
+        ### Lecture 3: Introduction to SQL
+        - What is SQL (Structured Query Language)?
+        - DDL (Data Definition Language): CREATE, ALTER, DROP.
+        - DML (Data Manipulation Language): SELECT, INSERT, UPDATE, DELETE.
+        - DCL (Data Control Language): GRANT, REVOKE.
+        - Basic SELECT statement syntax.`,
+        videoUrl: 'https://www.youtube.com/embed/wR0jg0eagdU',
+        prerequisites: [],
+        estimatedTime: '2 hours',
+        imageUrl: 'https://placehold.co/300x200.png',
+      },
+      {
+        id: 'module3_2',
+        title: 'Advanced SQL Queries',
+        description: 'Dive deeper into SQL with complex queries, including various types of JOINs, aggregate functions, subqueries, and views.',
+        content: `### Lecture 1: Filtering and Sorting Data
+        - WHERE clause with various operators (AND, OR, NOT, IN, BETWEEN, LIKE).
+        - ORDER BY clause (ASC, DESC).
+
+        ### Lecture 2: Aggregate Functions
+        - COUNT, SUM, AVG, MAX, MIN.
+        - GROUP BY clause.
+        - HAVING clause for filtering groups.
+
+        ### Lecture 3: JOIN Operations
+        - INNER JOIN, LEFT JOIN (LEFT OUTER JOIN), RIGHT JOIN (RIGHT OUTER JOIN), FULL JOIN (FULL OUTER JOIN).
+        - Self JOIN.
+        - Joining multiple tables.
+
+        ### Lecture 4: Subqueries
+        - Subqueries in SELECT, FROM, WHERE, HAVING clauses.
+        - Correlated vs. Non-correlated subqueries.
+        - EXISTS and NOT EXISTS operators.
+
+        ### Lecture 5: Views
+        - Creating and using Views.
+        - Advantages of Views (Simplicity, Security).`,
+        prerequisites: ['module3_1'],
+        estimatedTime: '3 hours',
+        imageUrl: 'https://placehold.co/300x200.png',
+      },
+    ],
+  },
+  {
+    id: 'course4',
+    title: 'Operating Systems Concepts',
+    description: 'Learn the fundamental principles of operating systems, including process management, memory management, file systems, and concurrency.',
+    imageUrl: 'https://placehold.co/600x400.png',
+    category: 'Computer Science',
+    modules: [
+      {
+        id: 'module4_1',
+        title: 'OS Fundamentals',
+        description: 'Explore the roles and types of operating systems, processes, threads, and inter-process communication.',
+        content: `### Lecture 1: What is an Operating System?
+        - Role of an OS: Resource manager, extended machine (providing abstractions).
+        - Main functions: Process management, memory management, file system management, I/O device management, security.
+        - Types of OS: Batch, Multiprogramming, Timesharing, Real-time, Distributed, Mobile.
+
+        ### Lecture 2: Processes and Threads
+        - Process concept, process states (New, Ready, Running, Waiting, Terminated).
+        - Process Control Block (PCB).
+        - Threads: Definition, benefits (responsiveness, resource sharing, economy, scalability).
+        - User threads vs. Kernel threads. Multithreading models.
+
+        ### Lecture 3: Inter-Process Communication (IPC)
+        - Shared memory systems.
+        - Message passing systems (direct and indirect communication).
+        - Synchronization issues.`,
+        videoUrl: 'https://www.youtube.com/embed/26QPDBe-NB8',
+        prerequisites: [],
+        estimatedTime: '2.5 hours',
+        imageUrl: 'https://placehold.co/300x200.png',
+      },
+      {
+        id: 'module4_2',
+        title: 'CPU Scheduling',
+        description: 'Understand CPU scheduling algorithms, criteria for algorithm selection, and concepts like deadlocks.',
+        content: `### Lecture 1: Basic Concepts
+        - CPU-I/O Burst Cycle.
+        - CPU Scheduler (Short-term scheduler).
+        - Dispatcher.
+        - Scheduling criteria: CPU utilization, throughput, turnaround time, waiting time, response time.
+
+        ### Lecture 2: Scheduling Algorithms
+        - First-Come, First-Served (FCFS).
+        - Shortest-Job-First (SJF) - non-preemptive and preemptive (Shortest Remaining Time First - SRTF).
+        - Priority Scheduling - non-preemptive and preemptive.
+        - Round Robin (RR).
+        - Multilevel Queue Scheduling.
+        - Multilevel Feedback Queue Scheduling.
+
+        ### Lecture 3: Deadlocks
+        - System model, deadlock characterization (Mutual exclusion, Hold and wait, No preemption, Circular wait).
+        - Methods for handling deadlocks: Prevention, Avoidance (Banker's algorithm), Detection, Recovery.`,
+        prerequisites: ['module4_1'],
+        estimatedTime: '3 hours',
+        imageUrl: 'https://placehold.co/300x200.png',
+      },
+    ],
+  },
+  {
+    id: 'course5',
+    title: 'C Programming Fundamentals',
+    description: 'Master the basics of the C programming language, from syntax and data types to control flow, functions, and an introduction to pointers.',
+    imageUrl: 'https://placehold.co/600x400.png',
+    category: 'Programming',
+    modules: [
+      {
+        id: 'module5_1',
+        title: 'C Basics: Syntax and Data Types',
+        description: 'Get started with C programming, covering basic syntax, variables, fundamental data types, and operators.',
+        content: `### Lecture 1: Introduction to C
+        - History of C.
+        - Characteristics: Procedural, structured, mid-level language, fast, portable.
+        - Setting up the C environment (Compiler, IDE).
+        - "Hello, World!" program structure.
+        - Compilation and Execution process.
+
+        ### Lecture 2: Variables, Constants, and Data Types
+        - Variables: Declaration, initialization. Naming conventions.
+        - Fundamental Data Types: \`int\`, \`float\`, \`double\`, \`char\`. \`void\`.
+        - Type modifiers: \`short\`, \`long\`, \`signed\`, \`unsigned\`.
+        - Constants: \`const\` keyword, \`#define\` preprocessor directive.
+        - Input/Output: \`printf()\` for output, \`scanf()\` for input. Format specifiers.
+
+        ### Lecture 3: Operators in C
+        - Arithmetic Operators: \`+\`, \`-\`, \`*\`, \`/\`, \`%\`.
+        - Relational Operators: \`==\`, \`!=\`, \`>\`, \`<\`, \`>=\`, \`<=\`.
+        - Logical Operators: \`&&\`, \`||\`, \`!\`.
+        - Bitwise Operators: \`&\`, \`|\`, \`^\`, \`~\`, \`<<\`, \`>>\`.
+        - Assignment Operators: \`=\`, \`+=\`, \`-=\`, etc.
+        - Increment/Decrement Operators: \`++\`, \`--\`.
+        - Conditional (Ternary) Operator: \`condition ? expr1 : expr2\`.
+        - \`sizeof\` operator.
+        - Operator precedence and associativity.`,
+        videoUrl: 'https://www.youtube.com/embed/KJgsSFOSQv0',
+        prerequisites: [],
+        estimatedTime: '2.5 hours',
+        imageUrl: 'https://placehold.co/300x200.png',
+      },
+      {
+        id: 'module5_2',
+        title: 'Control Flow and Functions',
+        description: 'Learn about decision-making statements, looping constructs, and how to write modular code using functions in C.',
+        content: `### Lecture 1: Decision Making (Conditional Statements)
+        - \`if\` statement.
+        - \`if...else\` statement.
+        - Nested \`if...else\`.
+        - \`else if\` ladder.
+        - \`switch\` statement.
+
+        ### Lecture 2: Looping Constructs
+        - \`for\` loop.
+        - \`while\` loop.
+        - \`do...while\` loop.
+        - \`break\` and \`continue\` statements.
+        - Nested loops.
+
+        ### Lecture 3: Functions in C
+        - What is a function? Advantages of using functions.
+        - Function declaration (prototype), definition, and call.
+        - Function parameters (formal vs. actual).
+        - Return values: \`return\` statement.
+        - Call by value vs. Call by reference (using pointers, introduced later).
+        - Recursion.
+        - Storage Classes: \`auto\`, \`extern\`, \`static\`, \`register\`.`,
+        prerequisites: ['module5_1'],
+        estimatedTime: '3 hours',
+        imageUrl: 'https://placehold.co/300x200.png',
+      },
+    ],
+  },
 ];
 
 const mockUser: User = {
@@ -866,7 +1064,7 @@ const mockUser: User = {
   dailyGoal: 1, // Complete 1 module/quiz
   completedToday: 0,
   completedModules: ['module1_1'], // Example: completed the first module of course 1
-  performanceData: { 'module1_1': 85 }, // Scored 85 on module1_1
+  performanceData: { 'module1_1': 85, 'module1_2': 92 }, // Scored 85 on module1_1, 92 on module1_2
 };
 
 export const getCourses = (): Course[] => coursesData;
@@ -902,3 +1100,5 @@ export const getMockUser = (userId: string): User => {
 
 // Ensure this is a deep copy for client-side initialization to avoid shared state issues.
 export const initialMockUserForClient: User = JSON.parse(JSON.stringify(mockUser));
+
+    
