@@ -15,12 +15,13 @@ import {
   useSidebar,
 } from '@/components/ui/sidebar';
 import { Button } from '@/components/ui/button';
-import { BookMarked, LayoutDashboard, BookOpenText, User, Settings2, LogOut, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
+import { BookMarked, LayoutDashboard, BookOpenText, User, Settings2, LogOut, PanelLeftClose, PanelLeftOpen, Puzzle } from 'lucide-react'; // Added Puzzle
 import { cn } from '@/lib/utils';
 
 const navItems = [
   { href: '/', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/courses', label: 'Courses', icon: BookOpenText },
+  { href: '/games', label: 'Games', icon: Puzzle }, // New Games Link
   { href: '/profile', label: 'Profile', icon: User },
   { href: '/settings', label: 'Settings', icon: Settings2 },
 ];
