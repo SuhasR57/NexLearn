@@ -80,7 +80,7 @@ const coursesData: Course[] = [
               <li>Milk</li>
             </ul>
             \`\`\`
-          - **Ordered Lists (\`<ol>\`):** Starts with \`<ol>\` and each list item starts with the \`<li>\` tag. Items are typically marked with numbers.
+          - **Ordered Lists (\`<ol>\`):** Starts with \`<ul>\` and each list item starts with the \`<li>\` tag. Items are typically marked with numbers.
             \`\`\`html
             <ol>
               <li>First step</li>
@@ -1065,6 +1065,13 @@ const mockUser: User = {
   completedToday: 0,
   completedModules: ['module1_1'], // Example: completed the first module of course 1
   performanceData: { 'module1_1': 85, 'module1_2': 92 }, // Scored 85 on module1_1, 92 on module1_2
+  dailyTimeSpent: { // Example data for the last 5 days
+    '2024-07-15': 30, // 30 minutes on July 15th
+    '2024-07-16': 45,
+    '2024-07-17': 60,
+    '2024-07-18': 25,
+    '2024-07-19': 70,
+  },
 };
 
 export const getCourses = (): Course[] => coursesData;
@@ -1095,10 +1102,9 @@ export const getMockUser = (userId: string): User => {
     completedToday: 0,
     completedModules: [],
     performanceData: {},
+    dailyTimeSpent: {}, // Initialize with empty object
   };
 };
 
 // Ensure this is a deep copy for client-side initialization to avoid shared state issues.
 export const initialMockUserForClient: User = JSON.parse(JSON.stringify(mockUser));
-
-    

@@ -4,10 +4,11 @@ export interface User {
   name: string;
   avatarUrl?: string;
   streak: number;
-  dailyGoal: number; 
-  completedToday: number; 
-  completedModules: string[]; 
+  dailyGoal: number;
+  completedToday: number;
+  completedModules: string[];
   performanceData: Record<string, number>; // moduleId: score (0-100)
+  dailyTimeSpent?: Record<string, number>; // date (YYYY-MM-DD): minutes
 }
 
 export interface AiQuizQuestion {
@@ -42,4 +43,3 @@ export interface Course {
   modules: Module[];
   category?: string; // e.g., "Programming", "Language Arts"
 }
-

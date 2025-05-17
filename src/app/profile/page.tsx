@@ -7,14 +7,14 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Flame, CheckCircle2, BarChart3, UserCircle, TrendingUp } from "lucide-react";
+import { Flame, CheckCircle2, UserCircle, Activity, Clock } from "lucide-react"; // Changed BarChart3 to Activity/Clock
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { getAllModules } from '@/lib/data'; // To map module IDs to titles
+import { getAllModules } from '@/lib/data';
 import type { Module } from '@/lib/types';
 import {
-  BarChart,
-  Bar,
+  LineChart,
+  Line,
   XAxis,
   YAxis,
   CartesianGrid,
@@ -26,36 +26,40 @@ import {
   ChartContainer,
   ChartTooltipContent,
 } from "@/components/ui/chart";
+import { format, parseISO } from 'date-fns';
 
-interface PerformanceChartData {
-  name: string; // Module title
-  score: number;
+
+interface DailyTimeChartData {
+  date: string; // Formatted date string for display
+  originalDate: string; // YYYY-MM-DD for sorting
+  time: number; // Time in minutes
 }
 
 export default function ProfilePage() {
   const { user, isLoading } = useCurrentUser();
-  const [chartData, setChartData] = React.useState<PerformanceChartData[]>([]);
-  const [allModulesMap, setAllModulesMap] = React.useState<Map<string, string>>(new Map());
+  const [chartData, setChartData] = React.useState<DailyTimeChartData[]>([]);
+  // allModulesMap is no longer needed for this chart, but might be useful for other performance display
+  // const [allModulesMap, setAllModulesMap] = React.useState<Map<string, string>>(new Map());
+
+  // React.useEffect(() => {
+  //   const modules = getAllModules();
+  //   const map = new Map<string, string>();
+  //   modules.forEach(module => map.set(module.id, module.title));
+  //   setAllModulesMap(map);
+  // }, []);
 
   React.useEffect(() => {
-    // Create a map of moduleId to moduleTitle for easier lookup
-    const modules = getAllModules();
-    const map = new Map<string, string>();
-    modules.forEach(module => map.set(module.id, module.title));
-    setAllModulesMap(map);
-  }, []);
-
-  React.useEffect(() => {
-    if (user && user.performanceData && allModulesMap.size > 0) {
-      const data: PerformanceChartData[] = Object.entries(user.performanceData)
-        .map(([moduleId, score]) => ({
-          name: allModulesMap.get(moduleId) || moduleId, // Use module title if available, else ID
-          score: score,
+    if (user && user.dailyTimeSpent) {
+      const data: DailyTimeChartData[] = Object.entries(user.dailyTimeSpent)
+        .map(([dateString, timeSpent]) => ({
+          originalDate: dateString,
+          date: format(parseISO(dateString), 'MMM d'), // Format date e.g., "Jul 15"
+          time: timeSpent,
         }))
-        .filter(item => item.score !== undefined); // Ensure score exists
+        .sort((a, b) => a.originalDate.localeCompare(b.originalDate)); // Sort by original date string
       setChartData(data);
     }
-  }, [user, allModulesMap]);
+  }, [user]);
 
   if (isLoading || !user) {
     return (
@@ -77,10 +81,9 @@ export default function ProfilePage() {
     );
   }
 
-  const performanceEntries = Object.entries(user.performanceData);
   const chartConfig = {
-    score: {
-      label: "Score",
+    time: {
+      label: "Time Spent (min)",
       color: "hsl(var(--primary))",
     },
   };
@@ -107,66 +110,58 @@ export default function ProfilePage() {
 
           <div>
             <h3 className="text-xl font-semibold mb-3 flex items-center">
-              <BarChart3 className="mr-2 h-5 w-5 text-primary" /> Performance Overview
+              <Activity className="mr-2 h-5 w-5 text-primary" /> Activity Overview
             </h3>
-            {performanceEntries.length > 0 ? (
-              <ul className="space-y-2 mb-6">
-                {performanceEntries.map(([moduleId, score]) => (
-                  <li key={moduleId} className="flex justify-between items-center p-3 bg-secondary/50 rounded-md text-sm hover:bg-secondary/70 transition-colors">
-                    <span>Module: <span className="font-medium">{allModulesMap.get(moduleId) || moduleId}</span></span>
-                    <span className={`font-semibold ${score >= 70 ? 'text-accent' : 'text-destructive'}`}>
-                      Score: {score}%
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="text-sm text-muted-foreground mb-6">No performance data yet. Complete some quizzes!</p>
-            )}
-
-            {chartData.length > 0 && (
+            
+            {chartData.length > 0 ? (
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center text-lg">
-                    <TrendingUp className="mr-2 h-5 w-5 text-primary" />
-                    Module Scores Chart
+                    <Clock className="mr-2 h-5 w-5 text-primary" />
+                    Daily Time Spent
                   </CardTitle>
-                  <CardDescription>Your scores across different modules.</CardDescription>
+                  <CardDescription>Your learning activity over the recent days.</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <ChartContainer config={chartConfig} className="h-[250px] w-full">
                     <ResponsiveContainer width="100%" height="100%">
-                      <BarChart data={chartData} margin={{ top: 5, right: 10, left: -20, bottom: 5 }}>
+                      <LineChart data={chartData} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
                         <CartesianGrid strokeDasharray="3 3" vertical={false} />
                         <XAxis 
-                          dataKey="name" 
+                          dataKey="date" 
                           tickLine={false} 
                           axisLine={false} 
                           tickMargin={8}
-                          angle={-25} // Angle labels for better fit if names are long
-                          textAnchor="end"
-                          height={60} // Adjust height to accommodate angled labels
-                          interval={0} // Show all labels
+                          interval={chartData.length > 7 ? Math.floor(chartData.length / 7) : 0} // Show fewer labels if many data points
                           tick={{ fontSize: 10 }}
                         />
                         <YAxis 
-                          domain={[0, 100]} 
-                          tickFormatter={(value) => `${value}%`}
+                          tickFormatter={(value) => `${value} min`}
                           tickLine={false}
                           axisLine={false}
                           tickMargin={8}
+                          width={50}
                         />
                         <Tooltip
-                          cursor={{ fill: 'hsl(var(--muted))', radius: 4 }}
+                          cursor={{ strokeDasharray: '3 3' }}
                           content={<ChartTooltipContent indicator="dot" />}
                         />
                         <Legend />
-                        <Bar dataKey="score" fill="var(--color-score)" radius={4} />
-                      </BarChart>
+                        <Line 
+                          type="monotone" 
+                          dataKey="time" 
+                          stroke="var(--color-time)" 
+                          strokeWidth={2} 
+                          dot={{ r: 4, fill: 'var(--color-time)', strokeWidth:1, stroke: 'var(--background)' }}
+                          activeDot={{ r: 6 }}
+                        />
+                      </LineChart>
                     </ResponsiveContainer>
                   </ChartContainer>
                 </CardContent>
               </Card>
+            ) : (
+               <p className="text-sm text-muted-foreground mb-6">No activity data yet. Start learning to see your progress!</p>
             )}
           </div>
           
@@ -203,5 +198,3 @@ function InfoCard({ icon, title, value }: InfoCardProps) {
     </Card>
   )
 }
-
-    
