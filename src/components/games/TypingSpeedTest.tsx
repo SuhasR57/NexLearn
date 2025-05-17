@@ -4,9 +4,10 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Input } from '@/components/ui/input'; // Using Input for single line, could be textarea for multiline
+import { Input } from '@/components/ui/input';
 import { RefreshCw, Type, CheckCircle, XCircle, Timer } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { motion } from 'framer-motion'; // Ensured motion is imported
 
 const sampleTexts = [
   "The quick brown fox jumps over the lazy dog.",
@@ -19,20 +20,28 @@ const sampleTexts = [
 const getRandomText = () => sampleTexts[Math.floor(Math.random() * sampleTexts.length)];
 
 export default function TypingSpeedTest() {
-  const [textToType, setTextToType] = useState(getRandomText());
+  const [textToType, setTextToType] = useState<string | null>(null); // Initialize with null
   const [userInput, setUserInput] = useState('');
   const [startTime, setStartTime] = useState<number | null>(null);
   const [gameActive, setGameActive] = useState(false);
   const [wpm, setWpm] = useState(0);
   const [accuracy, setAccuracy] = useState(0);
-  const [timeLeft, setTimeLeft] = useState(60); // 60 seconds timer
+  const [timeLeft, setTimeLeft] = useState(60);
   const [intervalId, setIntervalId] = useState<NodeJS.Timeout | null>(null);
   const [results, setResults] = useState<{wpm: number, accuracy: number} | null>(null);
 
   const inputRef = useRef<HTMLInputElement>(null);
 
+  // Set initial random text on client mount to avoid hydration mismatch
+  useEffect(() => {
+    if (!textToType && !gameActive && !results) { // Only set initial text if not already set or game running/finished
+        setTextToType(getRandomText());
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []); // Runs once on client mount
+
   const resetGame = useCallback(() => {
-    setTextToType(getRandomText());
+    setTextToType(getRandomText()); // Get a new random text on reset
     setUserInput('');
     setStartTime(null);
     setGameActive(false);
@@ -64,7 +73,7 @@ export default function TypingSpeedTest() {
 
 
   const startGame = () => {
-    resetGame();
+    resetGame(); // resetGame now sets a new random text
     setGameActive(true);
     setStartTime(Date.now());
     if (inputRef.current) {
@@ -79,25 +88,30 @@ export default function TypingSpeedTest() {
 
     const endTime = Date.now();
     const durationInMinutes = (endTime - startTime) / (1000 * 60);
-    const typedWords = userInput.trim().split(/\s+/).length;
+    const typedWords = userInput.trim().split(/\s+/).filter(word => word.length > 0).length; // Ensure empty strings are not counted
     const calculatedWpm = durationInMinutes > 0 ? Math.round(typedWords / durationInMinutes) : 0;
     
     let correctChars = 0;
-    const shorterLength = Math.min(textToType.length, userInput.length);
-    for (let i = 0; i < shorterLength; i++) {
-      if (textToType[i] === userInput[i]) {
-        correctChars++;
-      }
+    if (textToType) { // Check if textToType is not null
+        const shorterLength = Math.min(textToType.length, userInput.length);
+        for (let i = 0; i < shorterLength; i++) {
+          if (textToType[i] === userInput[i]) {
+            correctChars++;
+          }
+        }
+        const calculatedAccuracy = textToType.length > 0 ? Math.round((correctChars / textToType.length) * 100) : 0;
+        setWpm(calculatedWpm);
+        setAccuracy(calculatedAccuracy);
+        setResults({ wpm: calculatedWpm, accuracy: calculatedAccuracy });
+    } else { // Should not happen if game logic is correct, but as a fallback
+        setWpm(0);
+        setAccuracy(0);
+        setResults({ wpm: 0, accuracy: 0 });
     }
-    const calculatedAccuracy = textToType.length > 0 ? Math.round((correctChars / textToType.length) * 100) : 0;
-
-    setWpm(calculatedWpm);
-    setAccuracy(calculatedAccuracy);
-    setResults({ wpm: calculatedWpm, accuracy: calculatedAccuracy });
   };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (!gameActive) return;
+    if (!gameActive || !textToType) return;
     
     const newTypedValue = e.target.value;
     setUserInput(newTypedValue);
@@ -108,6 +122,9 @@ export default function TypingSpeedTest() {
   };
 
   const getHighlightedText = () => {
+    if (!textToType) {
+      return <span className="text-muted-foreground">Preparing text...</span>;
+    }
     return textToType.split('').map((char, index) => {
       let charClass = "text-muted-foreground";
       if (index < userInput.length) {
@@ -142,11 +159,11 @@ export default function TypingSpeedTest() {
         <div 
             className={cn(
                 "p-4 border rounded-md text-lg select-none min-h-[6em] leading-relaxed tracking-wide",
-                !gameActive && !results ? "bg-secondary/50 filter blur-sm" : "bg-background"
+                (!gameActive && !results) || !textToType ? "bg-secondary/50 filter blur-sm" : "bg-background"
             )}
-            aria-hidden={!gameActive && !results}
+            aria-hidden={(!gameActive && !results) || !textToType}
         >
-          {results ? 
+          {results && textToType ?  // Ensure textToType is available for results display
             <span className="text-muted-foreground">Text was: "{textToType}"</span> 
             : getHighlightedText()
           }
@@ -157,14 +174,14 @@ export default function TypingSpeedTest() {
           type="text"
           value={userInput}
           onChange={handleInputChange}
-          placeholder={gameActive ? "Start typing here..." : "Click Start Game to begin"}
-          disabled={!gameActive || results !== null}
+          placeholder={!textToType ? "Loading..." : (gameActive ? "Start typing here..." : "Click Start Game to begin")}
+          disabled={!gameActive || results !== null || !textToType}
           className="text-lg p-3"
         />
 
         {!gameActive && !results && (
-             <Button onClick={startGame} className="w-full" size="lg">
-                Start Game
+             <Button onClick={startGame} className="w-full" size="lg" disabled={!textToType}>
+                {!textToType ? "Loading Game..." : "Start Game"}
             </Button>
         )}
         {(gameActive || results) && (
@@ -207,7 +224,3 @@ export default function TypingSpeedTest() {
     </Card>
   );
 }
-
-// Add framer-motion to package.json if not already present for animations.
-// Mocking motion for this component as it was not explicitly requested.
-const motion = { div: ({ children, ...props }: any) => <div {...props}>{children}</div> };
