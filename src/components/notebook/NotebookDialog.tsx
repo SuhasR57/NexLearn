@@ -1,19 +1,11 @@
 
 "use client";
 
-import { useState } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Button } from '@/components/ui/button';
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogClose,
-} from '@/components/ui/dialog';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
-import { Download, BookText } from 'lucide-react';
+import { Download, X, BookText } from 'lucide-react';
 
 interface NotebookDialogProps {
   isOpen: boolean;
@@ -22,12 +14,64 @@ interface NotebookDialogProps {
 
 export default function NotebookDialog({ isOpen, onOpenChange }: NotebookDialogProps) {
   const [notes, setNotes] = useState<string>('');
+  const [position, setPosition] = useState({ x: 0, y: 0 });
+  const [isDragging, setIsDragging] = useState(false);
+  const [dragStartOffset, setDragStartOffset] = useState({ x: 0, y: 0 });
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    // Initialize position on mount (client-side only)
+    const initialX = window.innerWidth - 400 - 20; // 20px from right edge
+    const initialY = 20; // 20px from top edge
+    setPosition({ x: initialX > 0 ? initialX : 20, y: initialY });
+  }, []);
+
+  const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (cardRef.current) {
+      setIsDragging(true);
+      const cardRect = cardRef.current.getBoundingClientRect();
+      setDragStartOffset({
+        x: e.clientX - cardRect.left,
+        y: e.clientY - cardRect.top,
+      });
+      // Prevent text selection while dragging
+      e.preventDefault();
+    }
+  };
+
+  const handleMouseMove = useCallback((e: MouseEvent) => {
+    if (isDragging) {
+      let newX = e.clientX - dragStartOffset.x;
+      let newY = e.clientY - dragStartOffset.y;
+
+      // Keep within viewport boundaries (optional, basic implementation)
+      newX = Math.max(0, Math.min(newX, window.innerWidth - (cardRef.current?.offsetWidth || 0)));
+      newY = Math.max(0, Math.min(newY, window.innerHeight - (cardRef.current?.offsetHeight || 0)));
+      
+      setPosition({ x: newX, y: newY });
+    }
+  }, [isDragging, dragStartOffset]);
+
+  const handleMouseUp = useCallback(() => {
+    setIsDragging(false);
+  }, []);
+
+  useEffect(() => {
+    if (isDragging) {
+      document.addEventListener('mousemove', handleMouseMove);
+      document.addEventListener('mouseup', handleMouseUp);
+    } else {
+      document.removeEventListener('mousemove', handleMouseMove);
+      document.removeEventListener('mouseup', handleMouseUp);
+    }
+    return () => {
+      document.removeEventListener('mousemove', handleMouseMove);
+      document.removeEventListener('mouseup', handleMouseUp);
+    };
+  }, [isDragging, handleMouseMove, handleMouseUp]);
 
   const handleDownloadNotes = () => {
-    if (!notes.trim()) {
-      // Silently return if notes are empty, or add a toast notification if desired
-      return;
-    }
+    if (!notes.trim()) return;
     const blob = new Blob([notes], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
@@ -39,39 +83,49 @@ export default function NotebookDialog({ isOpen, onOpenChange }: NotebookDialogP
     URL.revokeObjectURL(url);
   };
 
+  if (!isOpen) {
+    return null;
+  }
+
   return (
-    <Dialog open={isOpen} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[600px] h-[70vh] flex flex-col shadow-xl">
-        <DialogHeader className="p-6">
-          <DialogTitle className="flex items-center gap-2 text-xl">
-            <BookText className="h-6 w-6 text-primary" />
-            My Notebook
-          </DialogTitle>
-          <DialogDescription>
-            Jot down your thoughts, summaries, or anything important. Your notes can be downloaded.
-          </DialogDescription>
-        </DialogHeader>
-        <div className="flex-grow px-6 pb-2 pt-0"> {/* Adjusted padding for textarea container */}
-          <Textarea
-            placeholder="Start typing your notes here..."
-            value={notes}
-            onChange={(e) => setNotes(e.target.value)}
-            className="h-full w-full resize-none text-sm rounded-md border-input focus-visible:ring-primary"
-            aria-label="Notebook text area"
-          />
+    <Card
+      ref={cardRef}
+      className="fixed w-[350px] h-[450px] shadow-xl flex flex-col bg-card border border-border"
+      style={{
+        top: `${position.y}px`,
+        left: `${position.x}px`,
+        zIndex: 50, // Ensure it's above most content
+        userSelect: isDragging ? 'none' : 'auto',
+      }}
+    >
+      <CardHeader
+        className="p-4 flex flex-row items-center justify-between space-y-0 cursor-move"
+        onMouseDown={handleMouseDown}
+      >
+        <div className="flex items-center gap-2">
+            <BookText className="h-5 w-5 text-primary" />
+            <CardTitle className="text-lg">My Notebook</CardTitle>
         </div>
-        <DialogFooter className="p-6 border-t border-border gap-2 sm:justify-between">
-           <DialogClose asChild>
-            <Button type="button" variant="outline">
-              Close
-            </Button>
-          </DialogClose>
-          <Button onClick={handleDownloadNotes} disabled={!notes.trim()} className="bg-primary hover:bg-primary/90 text-primary-foreground">
-            <Download className="mr-2 h-4 w-4" />
-            Download Notes
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+        <Button variant="ghost" size="icon" onClick={() => onOpenChange(false)} className="text-muted-foreground hover:text-foreground">
+          <X className="h-4 w-4" />
+          <span className="sr-only">Close Notebook</span>
+        </Button>
+      </CardHeader>
+      <CardContent className="p-4 flex-grow flex flex-col">
+        <Textarea
+          placeholder="Start typing your notes here..."
+          value={notes}
+          onChange={(e) => setNotes(e.target.value)}
+          className="h-full w-full resize-none text-sm rounded-md border-input focus-visible:ring-primary flex-grow"
+          aria-label="Notebook text area"
+        />
+      </CardContent>
+      <CardFooter className="p-4 border-t border-border">
+        <Button onClick={handleDownloadNotes} disabled={!notes.trim()} className="w-full bg-primary hover:bg-primary/90 text-primary-foreground">
+          <Download className="mr-2 h-4 w-4" />
+          Download Notes
+        </Button>
+      </CardFooter>
+    </Card>
   );
 }

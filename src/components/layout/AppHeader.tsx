@@ -4,7 +4,7 @@
 import Link from 'next/link';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
-import { Flame, Settings2, LogOut, BookMarked, Sun, Moon, User, Notebook } from 'lucide-react'; // Added Notebook icon
+import { Flame, Settings2, LogOut, BookMarked, Sun, Moon, User, Notebook } from 'lucide-react';
 import { SidebarTrigger, useSidebar } from '@/components/ui/sidebar';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
 import {
@@ -58,17 +58,17 @@ export default function AppHeader() {
           <BookMarked className="h-6 w-6 text-primary" />
           <span className="font-bold">NexLearn</span>
         </Link>
-        <div className="ml-auto flex items-center gap-2 md:gap-4"> {/* Adjusted gap for responsiveness */}
+        <div className="ml-auto flex items-center gap-2 md:gap-4">
           {isLoading ? (
-            <Skeleton className="h-8 w-20 rounded-md hidden sm:block" /> // Hide streak on very small screens
+            <Skeleton className="h-8 w-20 rounded-md hidden sm:block" />
           ) : user && (
-            <div className="hidden sm:flex items-center gap-2 text-sm font-medium text-muted-foreground"> {/* Hide streak on very small screens */}
+            <div className="hidden sm:flex items-center gap-2 text-sm font-medium text-muted-foreground">
               <Flame className="h-5 w-5 text-orange-500" />
               <span>{user.streak} Day{user.streak !== 1 ? 's' : ''} Streak</span>
             </div>
           )}
           
-          <Button variant="ghost" size="icon" onClick={() => setIsNotebookOpen(true)} aria-label="Open notebook">
+          <Button variant="ghost" size="icon" onClick={() => setIsNotebookOpen(prev => !prev)} aria-label="Toggle notebook">
             <Notebook className="h-5 w-5" />
           </Button>
 
