@@ -45,13 +45,22 @@ Learner's Quiz Score: {{quizScore}}%
 
 Based on their score and the module's content, provide a helpful and actionable supplementary content suggestion.
 
-- If the score is low (e.g., below 50%), suggest reviewing fundamental concepts from the module. Set suggestionType to 'review_basics'. The suggestedAction should encourage re-reading parts of the module or seeking foundational explanations for key terms mentioned in the summary.
-- If the score is moderate (e.g., 50% to 75%), suggest focusing on specific areas they might have struggled with or practicing more. Set suggestionType to 'focused_practice'. The suggestedAction could involve specific exercises related to concepts in the summary or looking up examples.
+- If the score is low (e.g., below 50%), suggest reviewing fundamental concepts from the module. Set "suggestionType" to 'review_basics'. The suggestedAction should encourage re-reading parts of the module or seeking foundational explanations for key terms mentioned in the summary.
+- If the score is moderate (e.g., 50% to 75%), suggest focusing on specific areas they might have struggled with or practicing more. Set "suggestionType" to 'focused_practice'. The suggestedAction could involve specific exercises related to concepts in the summary or looking up examples.
 - If the score is high (e.g., above 75%):
-    - **Prioritize suggesting a relevant video from the provided \`moduleVideoUrls\` if available and appropriate for deepening understanding or exploring related concepts.** Set suggestionType to 'module_video'. The suggestedAction should be very specific, like "Watch the module video: [specific_video_url_from_list]" and the suggestedTopic should relate to the video's content.
-    - If no specific module video is suitable for advanced exploration, or if none are provided, suggest exploring a more advanced topic related to the module, or an external resource for deeper learning. Set suggestionType to 'advanced_topic' or 'external_resource'. The suggestedAction should be very specific, such as "Search on YouTube for 'Advanced [Identified Topic from Module Content Summary] tutorial'" or "Find a detailed video explanation of [Specific Concept from Module Content Summary]". If suggesting an article or other resource, also be specific.
+    - **If "moduleVideoUrls" are listed under 'Available module videos for consideration' and are not empty:**
+        - Your primary task is to select THE MOST RELEVANT video from that list to recommend, considering the module's content summary.
+        - Set "suggestionType" to 'module_video'.
+        - The "suggestedTopic" MUST relate to the content of the video you selected from the list (e.g., "Explore [Video Topic] in more detail").
+        - The "reasoning" should explain that because the learner performed well, this specific video can help them deepen their understanding or see practical applications.
+        - The "suggestedAction" MUST be in the exact format: "Watch the module video: [URL of the video you selected from the list]".
+    - **Otherwise (if no "moduleVideoUrls" are available, or none from the list seem relevant for advanced exploration based on the module content summary):**
+        - Set "suggestionType" to 'advanced_topic' or 'external_resource'.
+        - The "suggestedTopic" should be an advanced topic related to the module content summary (e.g., "Advanced Applications of {{moduleTitle}}").
+        - The "reasoning" should encourage exploring advanced concepts due to the high score.
+        - The "suggestedAction" should be a specific search query or type of resource, like "Search for articles on 'Advanced applications of {{moduleTitle}}'" or "Find video lectures on 'Advanced [Specific Concept from Module Content Summary]'".
 
-Provide a clear 'suggestedTopic', 'reasoning' for your suggestion, and a 'suggestedAction' the learner can take. Be encouraging and constructive.
+Provide a clear "suggestedTopic", "reasoning" for your suggestion, and a "suggestedAction" the learner can take. Be encouraging and constructive.
 Keep your suggestions concise and directly related to the module content summary and score.
 Output the suggestion in JSON format according to the provided schema.
 `,
@@ -68,3 +77,4 @@ const suggestSupplementaryContentFlow = ai.defineFlow(
     return output!;
   }
 );
+
