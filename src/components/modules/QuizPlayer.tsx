@@ -1,24 +1,24 @@
 
 "use client";
 
-import type { AiQuizQuestion } from '@/lib/types'; // Removed Module type, as specific props are passed
+import type { AiQuizQuestion } from '@/lib/types'; 
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import { Progress } from '@/components/ui/progress';
-import { CheckCircle2, XCircle, AlertTriangle, RotateCcw, Lightbulb, ChevronRight, Loader2, Sparkles, Film, HelpCircle } from 'lucide-react'; // Added Film, HelpCircle
+import { CheckCircle2, XCircle, AlertTriangle, RotateCcw, Lightbulb, ChevronRight, Loader2, Sparkles, Film, HelpCircle, Play } from 'lucide-react'; 
 import { useCurrentUser } from '@/hooks/useCurrentUser';
 import { suggestSupplementaryContent, type SuggestSupplementaryContentInput, type SuggestSupplementaryContentOutput } from '@/ai/flows/suggest-supplementary-content';
 import { useToast } from '@/hooks/use-toast';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'; // Added AlertTitle
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'; 
 import Link from 'next/link';
 
 interface QuizPlayerProps {
   moduleId: string;
   moduleTitle: string;
-  moduleContent: string; // Summary of module content
+  moduleContent: string; 
   moduleVideoUrls?: string[];
   questions: AiQuizQuestion[];
   onQuizComplete: (score: number, correctAnswers: number, totalQuestions: number) => void;
@@ -47,6 +47,10 @@ export default function QuizPlayer({ moduleId, moduleTitle, moduleContent, modul
   const [isSupplementaryLoading, setIsSupplementaryLoading] = useState(false);
   const [supplementaryError, setSupplementaryError] = useState<string | null>(null);
 
+  const [conditionallySuggestedVideoUrl, setConditionallySuggestedVideoUrl] = useState<string | null>(null);
+  const [videoToEmbed, setVideoToEmbed] = useState<string | null>(null);
+
+
   const { completeModule } = useCurrentUser();
   const { toast } = useToast();
 
@@ -62,6 +66,8 @@ export default function QuizPlayer({ moduleId, moduleTitle, moduleContent, modul
     setSupplementaryContent(null);
     setIsSupplementaryLoading(false);
     setSupplementaryError(null);
+    setConditionallySuggestedVideoUrl(null);
+    setVideoToEmbed(null);
   }, [questions]);
 
   if (!questions || questions.length === 0) {
@@ -89,12 +95,11 @@ export default function QuizPlayer({ moduleId, moduleTitle, moduleContent, modul
     if (isCorrect) {
       setScore(prevScore => prevScore + 1);
     } else {
-      // Collect details of incorrect answer
       setIncorrectAnswers(prev => [
         ...prev,
         {
           questionText: currentQuestion.question,
-          userAnswer: currentQuestion.options[selectedAnswer as number], // selectedAnswer is not null here
+          userAnswer: currentQuestion.options[selectedAnswer as number], 
           correctAnswer: currentQuestion.options[currentQuestion.correctAnswerIndex],
           explanationForCorrect: currentQuestion.explanation
         }
@@ -109,7 +114,7 @@ export default function QuizPlayer({ moduleId, moduleTitle, moduleContent, modul
     try {
       const input: SuggestSupplementaryContentInput = {
         moduleTitle: moduleTitle,
-        moduleContentSummary: moduleContent.substring(0, 2000) + (moduleContent.length > 2000 ? '...' : ''), // Limit summary length
+        moduleContentSummary: moduleContent.substring(0, 2000) + (moduleContent.length > 2000 ? '...' : ''),
         quizScore: finalScore,
         moduleVideoUrls: moduleVideoUrls || [],
         incorrectlyAnsweredQuestions: incorrectAnswers,
@@ -138,19 +143,32 @@ export default function QuizPlayer({ moduleId, moduleTitle, moduleContent, modul
       setIsQuizFinished(true);
       const finalScorePercentage = (score / questions.length) * 100;
       onQuizComplete(finalScorePercentage, score, questions.length);
-      completeModule(moduleId, finalScorePercentage); // Assuming completeModule exists and is from useCurrentUser
+      completeModule(moduleId, finalScorePercentage); 
       toast({
         title: "Quiz Finished!",
         description: `You scored ${finalScorePercentage.toFixed(0)}% (${score}/${questions.length}) on the "${moduleTitle}" quiz.`,
-        variant: finalScorePercentage >= 70 ? "default" : "default" // Changed "default" variant for failing score for consistency
+        variant: finalScorePercentage >= 70 ? "default" : "default"
       });
       fetchSupplementaryContent(finalScorePercentage);
+
+      // New video suggestion logic
+      let videoUrlToSuggest: string | null = null;
+      if (moduleVideoUrls && moduleVideoUrls.length > 0) {
+        if (finalScorePercentage > 70) {
+          videoUrlToSuggest = moduleVideoUrls[0];
+        } else if (moduleVideoUrls.length > 1) {
+          videoUrlToSuggest = moduleVideoUrls[1];
+        } else { // Only 1 video available
+          videoUrlToSuggest = moduleVideoUrls[0];
+        }
+      }
+      setConditionallySuggestedVideoUrl(videoUrlToSuggest);
     }
   };
   
   const handleRetakeQuiz = () => {
-    // Reset local state for QuizPlayer (already handled by useEffect on questions prop change if onRetake regenerates questions)
-    // The parent (QuizGeneratorClient) needs to handle regeneration or resetting questions
+    setVideoToEmbed(null); // Ensure embedded video is cleared on retake
+    setConditionallySuggestedVideoUrl(null);
     onRetake(); 
   };
 
@@ -212,6 +230,43 @@ export default function QuizPlayer({ moduleId, moduleTitle, moduleContent, modul
           </CardFooter>
         </Card>
 
+        {/* Suggested Video Section */}
+        {conditionallySuggestedVideoUrl && !videoToEmbed && (
+          <Card className="shadow-md bg-primary/5 border-primary/20">
+            <CardHeader>
+              <CardTitle className="text-lg flex items-center gap-2"><Film className="h-5 w-5 text-primary" /> Suggested Video</CardTitle>
+              <CardDescription>Based on your score, we recommend watching this video.</CardDescription>
+            </CardHeader>
+            <CardContent className="text-center">
+              <Button onClick={() => setVideoToEmbed(conditionallySuggestedVideoUrl)}>
+                <Play className="mr-2 h-4 w-4" /> Watch Suggested Video
+              </Button>
+            </CardContent>
+          </Card>
+        )}
+
+        {videoToEmbed && (
+          <Card className="shadow-md bg-primary/5 border-primary/20">
+             <CardHeader>
+                <CardTitle className="text-lg flex items-center gap-2"><Film className="h-5 w-5 text-primary" /> Playing Suggested Video</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="aspect-video rounded-lg overflow-hidden shadow-md border border-border">
+                <iframe
+                    className="w-full h-full"
+                    src={videoToEmbed}
+                    title="Suggested Module Video"
+                    frameBorder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                    loading="lazy"
+                ></iframe>
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
+        {/* AI Supplementary Content Section */}
         {isSupplementaryLoading && (
           <Card className="shadow-md border-muted/50">
             <CardHeader>
@@ -241,27 +296,6 @@ export default function QuizPlayer({ moduleId, moduleTitle, moduleContent, modul
                 </CardHeader>
                 <CardContent className="space-y-2">
                   <p className="text-sm text-foreground/90">{supplementaryContent.mistakeAnalysis}</p>
-                </CardContent>
-              </Card>
-            )}
-
-            {supplementaryContent.suggestedVideoUrl && (
-              <Card className="shadow-md bg-primary/5 border-primary/20">
-                <CardHeader>
-                  <CardTitle className="text-lg flex items-center gap-2"><Film className="h-5 w-5 text-primary" /> Recommended Video</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="aspect-video rounded-lg overflow-hidden shadow-md border border-border">
-                    <iframe
-                        className="w-full h-full"
-                        src={supplementaryContent.suggestedVideoUrl}
-                        title={`Recommended Video: ${supplementaryContent.suggestedTopic || 'Module Video'}`}
-                        frameBorder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        allowFullScreen
-                        loading="lazy"
-                    ></iframe>
-                  </div>
                 </CardContent>
               </Card>
             )}
@@ -368,4 +402,3 @@ export default function QuizPlayer({ moduleId, moduleTitle, moduleContent, modul
     </Card>
   );
 }
-
