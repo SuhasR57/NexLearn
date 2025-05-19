@@ -7,10 +7,11 @@ import { PlayCircle, BookOpenText } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
-import { getCourses, getModuleById } from "@/lib/data"; // Assuming client-side access for demo
+import { getCourses, getModuleById } from "@/lib/data"; 
 import type { Course, Module } from "@/lib/types";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
+import { Skeleton } from "@/components/ui/skeleton";
 
 interface EnrichedCourse extends Course {
   progress: number;
@@ -19,61 +20,57 @@ interface EnrichedCourse extends Course {
 }
 
 export default function ActiveCourses() {
-  const { user } = useCurrentUser();
-  const courses = getCourses(); // In real app, this might be fetched based on user enrollment
+  const { user, isLoading } = useCurrentUser();
+  const allCourses = getCourses();
 
-  // Simplified: Show first 2 courses as "active" with some progress calculation
-  const activeCourses: EnrichedCourse[] = courses.slice(0, 2).map(course => {
-    const completedInCourse = course.modules.filter(m => user?.completedModules.includes(m.id)).length;
-    const progress = course.modules.length > 0 ? (completedInCourse / course.modules.length) * 100 : 0;
-    
-    // Find last accessed module (simplified logic, could be based on timestamps)
-    let lastAccessedModule: Module | undefined;
-    let lastAccessedModuleCourseId: string | undefined;
-
-    if (user?.completedModules && user.completedModules.length > 0) {
-      const lastCompletedModuleId = user.completedModules[user.completedModules.length - 1];
-      if (course.modules.find(m => m.id === lastCompletedModuleId)) {
-         lastAccessedModule = course.modules.find(m => m.id === lastCompletedModuleId);
-         lastAccessedModuleCourseId = course.id;
-      }
-    }
-    if (!lastAccessedModule && course.modules.length > 0) {
-        // If no completed modules in this course, pick the first one
-        const firstUncompleted = course.modules.find(m => !user?.completedModules.includes(m.id));
-        if (firstUncompleted) {
-            lastAccessedModule = firstUncompleted;
-            lastAccessedModuleCourseId = course.id;
-        } else { // All completed
-            lastAccessedModule = course.modules[course.modules.length - 1];
-            lastAccessedModuleCourseId = course.id;
-        }
-    }
-
-
-    return { ...course, progress, lastAccessedModule, lastAccessedModuleCourseId };
-  });
-
-
-  if (!user) {
+  if (isLoading || !user) {
     return (
       <div className="animate-in fade-in duration-500">
         <h2 className="text-2xl font-semibold mb-4">Continue Learning</h2>
-        <p className="text-muted-foreground">Loading your courses...</p>
+         <Skeleton className="h-8 w-1/2 mb-2" />
+         <Skeleton className="h-4 w-3/4" />
+         <div className="grid gap-6 md:grid-cols-2 mt-4">
+            <Skeleton className="h-64 w-full rounded-lg" />
+            <Skeleton className="h-64 w-full rounded-lg" />
+         </div>
       </div>
     );
   }
   
+  const enrolledCourses = allCourses.filter(course => user.enrolledCourseIds.includes(course.id));
+
+  const activeCourses: EnrichedCourse[] = enrolledCourses.map(course => {
+    const completedInCourse = course.modules.filter(m => user.completedModules.includes(m.id)).length;
+    const progress = course.modules.length > 0 ? (completedInCourse / course.modules.length) * 100 : 0;
+    
+    let lastAccessedModule: Module | undefined;
+    let lastAccessedModuleCourseId: string | undefined;
+
+    if (course.modules.length > 0) {
+      // Try to find the first uncompleted module in this course
+      const firstUncompleted = course.modules.find(m => !user.completedModules.includes(m.id));
+      if (firstUncompleted) {
+          lastAccessedModule = firstUncompleted;
+          lastAccessedModuleCourseId = course.id;
+      } else { // All modules in this course are completed, pick the last one
+          lastAccessedModule = course.modules[course.modules.length - 1];
+          lastAccessedModuleCourseId = course.id;
+      }
+    }
+    return { ...course, progress, lastAccessedModule, lastAccessedModuleCourseId };
+  }).slice(0, 2); // Show up to 2 active courses on dashboard
+
+
   if (activeCourses.length === 0) {
     return (
        <Card className="text-center p-6 animate-in fade-in slide-in-from-bottom-4 duration-500 ease-out">
         <CardHeader>
           <BookOpenText className="mx-auto h-12 w-12 text-primary" />
-          <CardTitle className="mt-4">No Active Courses Yet</CardTitle>
+          <CardTitle className="mt-4">Start Your Learning Journey!</CardTitle>
         </CardHeader>
         <CardContent>
           <CardDescription>
-            Start your learning journey by exploring our course catalog.
+            You are not currently active in any courses. Explore our catalog and enroll to begin!
           </CardDescription>
           <Button asChild className="mt-4">
             <Link href="/courses">Explore Courses</Link>
@@ -116,7 +113,8 @@ export default function ActiveCourses() {
               {course.lastAccessedModule && course.lastAccessedModuleCourseId && (
                 <Button asChild variant="default" size="sm" className="w-full bg-primary hover:bg-primary/80 text-primary-foreground">
                   <Link href={`/courses/${course.lastAccessedModuleCourseId}/module/${course.lastAccessedModule.id}`}>
-                    <PlayCircle className="mr-2 h-4 w-4" /> Continue: {course.lastAccessedModule.title}
+                    <PlayCircle className="mr-2 h-4 w-4" /> 
+                    {user.completedModules.includes(course.lastAccessedModule.id) && course.progress === 100 ? 'Review Last Module' : 'Continue Learning'}
                   </Link>
                 </Button>
               )}
@@ -127,7 +125,13 @@ export default function ActiveCourses() {
           </Card>
         ))}
       </div>
+       {enrolledCourses.length > activeCourses.length && (
+          <div className="mt-6 text-center">
+            <Button asChild variant="outline">
+              <Link href="/profile">View All Enrolled Courses</Link>
+            </Button>
+          </div>
+        )}
     </div>
   );
 }
-

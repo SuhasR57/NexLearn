@@ -2505,6 +2505,7 @@ const mockUser: User = {
     '2024-07-18': 25,
     '2024-07-19': 70,
   },
+  enrolledCourseIds: ['course1', 'course2'], // User is enrolled in these courses by default
 };
 
 export const getCourses = (): Course[] => coursesData;
@@ -2536,6 +2537,7 @@ export const getMockUser = (userId: string): User => {
     completedModules: [],
     performanceData: {},
     dailyTimeSpent: {}, // Initialize with empty object
+    enrolledCourseIds: [], // New users start with no enrollments
   };
 };
 

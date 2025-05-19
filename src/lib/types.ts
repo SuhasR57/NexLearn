@@ -9,6 +9,7 @@ export interface User {
   completedModules: string[];
   performanceData: Record<string, number>; // moduleId: score (0-100)
   dailyTimeSpent?: Record<string, number>; // date (YYYY-MM-DD): minutes
+  enrolledCourseIds: string[]; // New field for enrolled course IDs
 }
 
 export interface AiQuizQuestion {

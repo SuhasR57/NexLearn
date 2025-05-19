@@ -7,11 +7,12 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Flame, CheckCircle2, UserCircle, Activity, Clock } from "lucide-react"; // Changed BarChart3 to Activity/Clock
+import { Flame, CheckCircle2, UserCircle, Activity, Clock, BookOpen } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { getAllModules } from '@/lib/data';
-import type { Module } from '@/lib/types';
+import { getAllModules, getCourses, getCourseById } from '@/lib/data'; // Import getCourses
+import type { Module, Course as CourseType } from '@/lib/types'; // Import Course type
+import { Progress } from "@/components/ui/progress"; // Import Progress component
 import {
   LineChart,
   Line,
@@ -38,15 +39,7 @@ interface DailyTimeChartData {
 export default function ProfilePage() {
   const { user, isLoading } = useCurrentUser();
   const [chartData, setChartData] = React.useState<DailyTimeChartData[]>([]);
-  // allModulesMap is no longer needed for this chart, but might be useful for other performance display
-  // const [allModulesMap, setAllModulesMap] = React.useState<Map<string, string>>(new Map());
-
-  // React.useEffect(() => {
-  //   const modules = getAllModules();
-  //   const map = new Map<string, string>();
-  //   modules.forEach(module => map.set(module.id, module.title));
-  //   setAllModulesMap(map);
-  // }, []);
+  const [enrolledCoursesDetails, setEnrolledCoursesDetails] = React.useState<CourseType[]>([]);
 
   React.useEffect(() => {
     if (user && user.dailyTimeSpent) {
@@ -58,6 +51,12 @@ export default function ProfilePage() {
         }))
         .sort((a, b) => a.originalDate.localeCompare(b.originalDate)); // Sort by original date string
       setChartData(data);
+    }
+    if (user && user.enrolledCourseIds) {
+      const details = user.enrolledCourseIds
+        .map(id => getCourseById(id))
+        .filter(course => course !== undefined) as CourseType[];
+      setEnrolledCoursesDetails(details);
     }
   }, [user]);
 
@@ -75,6 +74,7 @@ export default function ProfilePage() {
             <Skeleton className="h-10 w-full" />
             <Skeleton className="h-10 w-full" />
             <Skeleton className="h-64 w-full mt-4" /> {/* Placeholder for chart */}
+            <Skeleton className="h-40 w-full mt-4" /> {/* Placeholder for courses progress */}
           </CardContent>
         </Card>
       </div>
@@ -106,6 +106,34 @@ export default function ProfilePage() {
             <InfoCard icon={<CheckCircle2 className="text-accent" />} title="Modules Completed" value={user.completedModules.length.toString()} />
           </div>
           
+          <Separator />
+
+          <div>
+            <h3 className="text-xl font-semibold mb-3 flex items-center">
+              <BookOpen className="mr-2 h-5 w-5 text-primary" /> My Enrolled Courses & Progress
+            </h3>
+            {enrolledCoursesDetails.length > 0 ? (
+              <div className="space-y-4">
+                {enrolledCoursesDetails.map(course => {
+                  const completedInCourse = course.modules.filter(m => user.completedModules.includes(m.id)).length;
+                  const progress = course.modules.length > 0 ? (completedInCourse / course.modules.length) * 100 : 0;
+                  return (
+                    <Card key={course.id} className="p-4 shadow-sm hover:shadow-md transition-shadow">
+                      <div className="flex justify-between items-center mb-2">
+                        <Link href={`/courses/${course.id}`} className="text-md font-semibold text-primary hover:underline">{course.title}</Link>
+                        <span className="text-xs text-muted-foreground">{completedInCourse} / {course.modules.length} modules</span>
+                      </div>
+                      <Progress value={progress} className="h-2" />
+                      <p className="text-xs text-muted-foreground mt-1 text-right">{progress.toFixed(0)}% complete</p>
+                    </Card>
+                  );
+                })}
+              </div>
+            ) : (
+              <p className="text-sm text-muted-foreground">You are not enrolled in any courses yet. <Link href="/courses" className="text-primary underline">Explore courses</Link> to get started!</p>
+            )}
+          </div>
+
           <Separator />
 
           <div>
