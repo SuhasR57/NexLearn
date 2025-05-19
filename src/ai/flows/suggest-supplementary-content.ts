@@ -82,7 +82,7 @@ Based on their score, the module's content, and any incorrect answers, provide a
     - **If "moduleVideoUrls" are listed and not empty:**
         - Your primary task is to select THE MOST RELEVANT video from that list to recommend, considering the module's content summary and any mistake patterns.
         - If a relevant video is chosen from the list, set "suggestionType" to 'module_video'.
-        - Populate "suggestedVideoUrl" with the URL of THE CHOSEN video from the `moduleVideoUrls` list.
+        - Populate "suggestedVideoUrl" with the URL of THE CHOSEN video from the "moduleVideoUrls" list.
         - The "suggestedTopic" MUST relate to the content of the video you selected (e.g., "Explore [Video Topic] in more detail via the video below").
         - The "reasoning" should explain that because the learner performed well, this specific video can help them deepen their understanding or see practical applications.
         - The "suggestedAction" should be a general encouragement, like "Watch the recommended video to explore this topic further."
