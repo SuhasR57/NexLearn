@@ -45,3 +45,9 @@ export interface Course {
   category?: string; // e.g., "Programming", "Language Arts"
   openStaxBookUrl?: string; // Optional URL to the OpenStax book page
 }
+
+export interface ChatMessage {
+  id: string;
+  role: 'user' | 'assistant' | 'system'; // 'assistant' for AI, 'system' for status/feedback
+  content: string;
+}

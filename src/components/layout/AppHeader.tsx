@@ -4,7 +4,7 @@
 import Link from 'next/link';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
-import { Flame, Settings2, LogOut, BookMarked, Sun, Moon, User, Notebook } from 'lucide-react';
+import { Flame, Settings2, LogOut, BookMarked, Sun, Moon, User, Notebook, Bot } from 'lucide-react'; // Added Bot
 import { SidebarTrigger, useSidebar } from '@/components/ui/sidebar';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
 import {
@@ -18,6 +18,7 @@ import {
 import { Skeleton } from '@/components/ui/skeleton';
 import { useEffect, useState } from 'react';
 import NotebookDialog from '@/components/notebook/NotebookDialog';
+import ChatbotDialog from '@/components/chatbot/ChatbotDialog';
 
 
 // Simple theme toggle for demo purposes
@@ -49,6 +50,7 @@ export default function AppHeader() {
   const { isMobile } = useSidebar();
   const { theme, toggleTheme } = useTheme();
   const [isNotebookOpen, setIsNotebookOpen] = useState(false);
+  const [isChatbotOpen, setIsChatbotOpen] = useState(false);
 
   return (
     <>
@@ -58,7 +60,7 @@ export default function AppHeader() {
           <BookMarked className="h-6 w-6 text-primary" />
           <span className="font-bold">NexLearn</span>
         </Link>
-        <div className="ml-auto flex items-center gap-2 md:gap-4">
+        <div className="ml-auto flex items-center gap-1 md:gap-2">
           {isLoading ? (
             <Skeleton className="h-8 w-20 rounded-md hidden sm:block" />
           ) : user && (
@@ -70,6 +72,10 @@ export default function AppHeader() {
           
           <Button variant="ghost" size="icon" onClick={() => setIsNotebookOpen(prev => !prev)} aria-label="Toggle notebook">
             <Notebook className="h-5 w-5" />
+          </Button>
+
+          <Button variant="ghost" size="icon" onClick={() => setIsChatbotOpen(prev => !prev)} aria-label="Toggle AI Assistant">
+            <Bot className="h-5 w-5" />
           </Button>
 
           <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label="Toggle theme">
@@ -118,6 +124,7 @@ export default function AppHeader() {
         </div>
       </header>
       <NotebookDialog isOpen={isNotebookOpen} onOpenChange={setIsNotebookOpen} />
+      <ChatbotDialog isOpen={isChatbotOpen} onOpenChange={setIsChatbotOpen} />
     </>
   );
 }
