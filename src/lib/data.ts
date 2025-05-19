@@ -9,6 +9,7 @@ const coursesData: Course[] = [
     description: 'Learn the fundamentals of HTML, CSS, and JavaScript to build your first website. This course covers everything from basic syntax to building interactive components, responsive design, and web accessibility.',
     imageUrl: 'https://placehold.co/600x400.png',
     category: 'Programming',
+    openStaxBookUrl: 'https://openstax.org/books/information-systems-business-and-beyond/pages/1-introduction',
     modules: [
       {
         id: 'module1_1',
@@ -740,6 +741,7 @@ const coursesData: Course[] = [
     description: 'Master complex grammar rules, refine your sentence structure, and elevate your writing skills to a professional level. Explores verb tenses, clauses, conjunctions, punctuation, and advanced stylistic choices for achieving sentence fluency and clarity.',
     imageUrl: 'https://placehold.co/600x400.png',
     category: 'Language Arts',
+    openStaxBookUrl: 'https://openstax.org/books/writing-guide/pages/1-introduction',
     modules: [
       {
         id: 'module2_1',
@@ -1182,6 +1184,7 @@ const coursesData: Course[] = [
     description: 'Explore the core concepts of database management, including relational models, SQL, normalization, transaction management, and an introduction to NoSQL databases. Essential for developers and data analysts.',
     imageUrl: 'https://placehold.co/600x400.png',
     category: 'Computer Science',
+    openStaxBookUrl: 'https://openstax.org/books/computer-science-introduction-programming/pages/1-introduction',
     modules: [
       {
         id: 'module3_1',
@@ -1556,6 +1559,7 @@ const coursesData: Course[] = [
     description: 'Learn the fundamental principles of operating systems, including process management, memory management, file systems, I/O, and concurrency.',
     imageUrl: 'https://placehold.co/600x400.png',
     category: 'Computer Science',
+    openStaxBookUrl: 'https://openstax.org/books/computer-science-introduction-programming/pages/1-introduction',
     modules: [
       {
         id: 'module4_1',
@@ -1943,6 +1947,7 @@ const coursesData: Course[] = [
     description: 'Master the basics of the C programming language, from syntax and data types to control flow, functions, arrays, strings, pointers, and structures.',
     imageUrl: 'https://placehold.co/600x400.png',
     category: 'Programming',
+    openStaxBookUrl: 'https://openstax.org/books/computer-science-introduction-programming/pages/1-introduction',
     modules: [
       {
         id: 'module5_1',

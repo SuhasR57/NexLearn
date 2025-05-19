@@ -42,4 +42,5 @@ export interface Course {
   imageUrl?: string;
   modules: Module[];
   category?: string; // e.g., "Programming", "Language Arts"
+  openStaxBookUrl?: string; // Optional URL to the OpenStax book page
 }

@@ -9,9 +9,10 @@ import ModuleListItem from '@/components/courses/ModuleListItem';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/components/ui/breadcrumb';
 import { Skeleton } from '@/components/ui/skeleton'; // Corrected import
-import { AlertCircle, BookOpen } from 'lucide-react';
+import { AlertCircle, BookOpen, BookText } from 'lucide-react';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 import Link from 'next/link';
+import { Button } from '@/components/ui/button';
 
 export default function CourseDetailPage() {
   const params = useParams();
@@ -31,6 +32,7 @@ export default function CourseDetailPage() {
           <div className="md:col-span-2 space-y-4">
             <Skeleton className="h-12 w-3/4" /> {/* Title skeleton */}
             <Skeleton className="h-20 w-full" /> {/* Description skeleton */}
+            <Skeleton className="h-10 w-48 mt-2" /> {/* Button skeleton */}
           </div>
           <div className="md:col-span-1">
             <Skeleton className="h-64 w-full rounded-lg" /> {/* Image skeleton */}
@@ -86,6 +88,14 @@ export default function CourseDetailPage() {
         <div className="md:col-span-2 space-y-4">
           <h1 className="text-4xl font-bold tracking-tight">{course.title}</h1>
           <p className="text-lg text-muted-foreground">{course.description}</p>
+          {course.openStaxBookUrl && (
+            <Button asChild variant="outline" className="mt-2">
+              <Link href={course.openStaxBookUrl} target="_blank" rel="noopener noreferrer">
+                <BookText className="mr-2 h-4 w-4" />
+                View Full Book on OpenStax
+              </Link>
+            </Button>
+          )}
         </div>
         <div className="md:col-span-1">
           {course.imageUrl ? (
