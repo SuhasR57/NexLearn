@@ -28,11 +28,11 @@ export default function QuizGeneratorClient({ module }: QuizGeneratorClientProps
     setIsLoading(true);
     setError(null);
     setQuizQuestions(null);
-    setQuizResult(null); // Reset previous results when generating a new quiz
+    setQuizResult(null); 
 
     try {
       const input: GenerateQuizQuestionsInput = {
-        courseContent: module.content, // Use full content for quiz generation
+        courseContent: module.content, 
         numberOfQuestions: DEFAULT_NUMBER_OF_QUESTIONS,
       };
       const output: GenerateQuizQuestionsOutput = await generateQuizQuestions(input);
@@ -72,7 +72,6 @@ export default function QuizGeneratorClient({ module }: QuizGeneratorClientProps
 
   const handleQuizComplete = (score: number, correctAnswers: number, totalQuestions: number) => {
     setQuizResult({ score, correct: correctAnswers, total: totalQuestions });
-    // Toast is now handled inside QuizPlayer along with supplementary content
   };
 
   return (
@@ -85,7 +84,7 @@ export default function QuizGeneratorClient({ module }: QuizGeneratorClientProps
         <CardDescription>Test your understanding of "{module.title}" with an AI-generated {DEFAULT_NUMBER_OF_QUESTIONS}-question quiz. Questions will cover a range of difficulty based on the module's content.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
-        {!quizQuestions && ( // Only show generate button if no quiz is active
+        {!quizQuestions && ( 
           <Button onClick={handleGenerateQuiz} disabled={isLoading} className="w-full bg-primary hover:bg-primary/90 text-primary-foreground">
             {isLoading ? (
               <>
@@ -118,10 +117,11 @@ export default function QuizGeneratorClient({ module }: QuizGeneratorClientProps
           <QuizPlayer 
             moduleId={module.id} 
             moduleTitle={module.title}
-            moduleContent={module.content} // Pass module content for supplementary suggestions
+            moduleContent={module.content} 
+            moduleVideoUrls={module.videoUrls} // Pass video URLs
             questions={quizQuestions} 
             onQuizComplete={handleQuizComplete} 
-            onRetake={() => { // Allow QuizPlayer to signal a retake
+            onRetake={() => { 
               setQuizQuestions(null);
               setQuizResult(null);
               setError(null);
@@ -130,7 +130,7 @@ export default function QuizGeneratorClient({ module }: QuizGeneratorClientProps
         </div>
       )}
       
-      {quizResult && !quizQuestions && ( // Show last result only if quizQuestions is null (meaning quiz finished or retaken)
+      {quizResult && !quizQuestions && ( 
         <CardFooter className="mt-4 p-4 border-t bg-muted/50 rounded-b-lg">
            <div className="text-center w-full">
              <p className="font-semibold">Last Quiz Result for "{module.title}":</p>

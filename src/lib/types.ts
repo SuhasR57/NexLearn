@@ -9,7 +9,7 @@ export interface User {
   completedModules: string[];
   performanceData: Record<string, number>; // moduleId: score (0-100)
   dailyTimeSpent?: Record<string, number>; // date (YYYY-MM-DD): minutes
-  enrolledCourseIds: string[]; // New field for enrolled course IDs
+  enrolledCourseIds: string[];
 }
 
 export interface AiQuizQuestion {
@@ -30,7 +30,7 @@ export interface Module {
   title: string;
   description: string;
   content: string; // Main textual content for the module
-  videoUrl?: string; // Optional URL for an embeddable video
+  videoUrls?: string[]; // Optional array of URLs for embeddable videos
   prerequisites: string[]; // IDs of modules that must be completed first
   estimatedTime: string; // e.g., "30 mins"
   imageUrl?: string; // Optional image for the module card

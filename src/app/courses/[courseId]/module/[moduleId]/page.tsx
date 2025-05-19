@@ -54,7 +54,7 @@ export default function ModulePage() {
       if (typeof window !== 'undefined' && window.speechSynthesis && window.speechSynthesis.speaking) {
         window.speechSynthesis.cancel();
       }
-      setIsSpeaking(false); // Ensure isSpeaking is reset
+      setIsSpeaking(false); 
     };
   }, []);
 
@@ -76,7 +76,6 @@ export default function ModulePage() {
       if (contentRef.current && contentRef.current.textContent && contentRef.current.textContent.trim()) {
         const textToSpeak = contentRef.current.textContent;
         
-        // Cancel any existing speech before starting a new one
         if (window.speechSynthesis.speaking) {
           window.speechSynthesis.cancel();
         }
@@ -113,9 +112,9 @@ export default function ModulePage() {
       <div className="container mx-auto py-8 space-y-6">
         <Skeleton className="h-8 w-3/4 mb-4" /> 
         <Skeleton className="h-10 w-1/2 mb-6" /> 
-        <Skeleton className="h-10 w-full rounded-md mb-4" /> {/* TabsList skeleton */}
-        <Skeleton className="h-96 w-full rounded-lg" /> {/* Tab content skeleton */}
-        <Skeleton className="h-48 w-full rounded-lg mt-8" /> {/* Discussion forum skeleton */}
+        <Skeleton className="h-10 w-full rounded-md mb-4" /> 
+        <Skeleton className="h-96 w-full rounded-lg" /> 
+        <Skeleton className="h-48 w-full rounded-lg mt-8" /> 
       </div>
     );
   }
@@ -138,7 +137,7 @@ export default function ModulePage() {
     );
   }
   
-  const defaultTab = module.videoUrl ? "video" : "text";
+  const defaultTab = (module.videoUrls && module.videoUrls.length > 0) ? "video" : "text";
 
   return (
     <div className="container mx-auto py-8 space-y-6">
@@ -172,7 +171,7 @@ export default function ModulePage() {
 
       <Tabs defaultValue={defaultTab} className="w-full">
         <TabsList className="grid w-full grid-cols-3 mb-6 sticky top-16 bg-background/95 backdrop-blur-sm z-30 shadow-sm">
-          <TabsTrigger value="video" disabled={!module.videoUrl}>
+          <TabsTrigger value="video" disabled={!module.videoUrls || module.videoUrls.length === 0}>
             <Video className="mr-2 h-4 w-4" /> Video Lesson
           </TabsTrigger>
           <TabsTrigger value="text">
@@ -189,11 +188,11 @@ export default function ModulePage() {
               <CardTitle className="text-xl">Video Content</CardTitle>
             </CardHeader>
             <CardContent>
-              {module.videoUrl ? (
+              {module.videoUrls && module.videoUrls.length > 0 && module.videoUrls[0] ? (
                 <div className="aspect-video rounded-lg overflow-hidden shadow-md border border-border">
                   <iframe
                     className="w-full h-full"
-                    src={module.videoUrl}
+                    src={module.videoUrls[0]}
                     title={`${module.title} Video Content`}
                     frameBorder="0"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"

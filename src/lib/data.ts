@@ -4,738 +4,6 @@ import { DEFAULT_MOCK_USER_ID } from '@/lib/config';
 
 const coursesData: Course[] = [
   {
-    id: 'course1',
-    title: 'Introduction to Web Development',
-    description: 'Learn the fundamentals of HTML, CSS, and JavaScript to build your first website. This course covers everything from basic syntax to building interactive components, responsive design, and web accessibility.',
-    imageUrl: 'https://placehold.co/600x400.png',
-    category: 'Programming',
-    openStaxBookUrl: 'https://openstax.org/books/information-systems-business-and-beyond/pages/1-introduction',
-    modules: [
-      {
-        id: 'module1_1',
-        title: 'HTML Basics',
-        description: 'Understand the structure of web pages with HTML, the backbone of all websites. Covers elements, attributes, document structure, semantic HTML, and forms.',
-        content: `HTML (HyperText Markup Language) is the standard markup language for creating web pages and web applications. It provides the fundamental structure for content on the internet. This module will guide you through the essential concepts of HTML.
-
-        ### Lecture 1: What is HTML?
-        HTML stands for **HyperText Markup Language**.
-        - **HyperText** refers to links that connect web pages to one another, either within a single website or between websites.
-        - **Markup Language** means that HTML uses tags to "mark up" or describe the content within a document.
-        Its primary role is to structure web content so that web browsers can display it. Think of HTML as the skeleton of a webpage.
-
-        **Basic Syntax:**
-        - **Tags:** HTML tags are keywords (tag names) surrounded by angle brackets like \`<html>\`. Most tags come in pairs, like \`<p>\` and \`</p>\`. The first tag in a pair is the opening tag, the second tag is the closing tag. The closing tag is written like the opening tag, but with a forward slash (/) inserted before the tag name.
-        - **Elements:** An HTML element is everything from the start tag to the end tag: \`<p>My paragraph.</p>\`. Some HTML elements have no content (called empty elements or void elements), like the \`<img>\` tag or \`<br>\` tag. These do not need a closing tag in HTML5.
-        - **Attributes:** Attributes provide additional information about HTML elements and are always specified in the opening tag. Attributes usually come in name/value pairs like: \`name="value"\`. For example, an \`<a>\` tag (anchor, for links) uses the \`href\` attribute to specify the URL: \`<a href="https://www.example.com">Visit Example</a>\`.
-
-        ### Lecture 2: HTML Document Structure
-        A typical HTML document has a specific structure that browsers expect.
-
-        \`\`\`html
-        <!DOCTYPE html>
-        <html lang="en">
-        <head>
-            <meta charset="UTF-8">
-            <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <meta name="description" content="A basic HTML example">
-            <title>Page Title</title>
-            <!-- Link to CSS files, other meta-information -->
-        </head>
-        <body>
-            <!-- Visible page content goes here -->
-            <h1>My First Heading</h1>
-            <p>My first paragraph. This is where your main content will go.</p>
-        </body>
-        </html>
-        \`\`\`
-
-        - **\`<!DOCTYPE html>\`**: This declaration defines that this document is an HTML5 document. It's crucial for browsers to render the page correctly.
-        - **\`<html>\`**: The root element of an HTML page. The \`lang\` attribute specifies the language of the document (e.g., "en" for English).
-        - **\`<head>\`**: Contains meta-information about the HTML document. This content is not displayed on the page itself but is used by browsers and search engines.
-          - **\`<meta charset="UTF-8">\`**: Specifies the character encoding for the document, UTF-8 is standard.
-          - **\`<meta name="viewport" content="width=device-width, initial-scale=1.0">\`**: Configures the viewport for responsive web design, ensuring the page looks good on all devices.
-          - **\`<meta name="description" content="...">\`**: Provides a short description of the page, often used by search engines.
-          - **\`<title>\`**: Sets the title of the HTML document, which is shown in the browser's title bar or in the page's tab.
-        - **\`<body>\`**: Contains the visible page content (text, images, links, tables, etc.). There can only be one \`<body>\` element in an HTML document.
-
-        ### Lecture 3: Common HTML Elements
-        Let's explore some of the most frequently used HTML elements.
-
-        - **Headings:** HTML headings are defined with the \`<h1>\` to \`<h6>\` tags. \`<h1>\` defines the most important heading. \`<h6>\` defines the least important heading.
-          \`<h1>Main Title</h1>\`
-          \`<h2>Subtitle</h2>\`
-        - **Paragraphs:** HTML paragraphs are defined with the \`<p>\` tag.
-          \`<p>This is a paragraph of text.</p>\`
-        - **Links (Anchors):** HTML links are defined with the \`<a>\` tag. The link's destination is specified in the \`href\` attribute.
-          \`<a href="https://www.example.com">Visit Example.com</a>\`
-          You can also link to other pages on your own site: \`<a href="/about.html">About Us</a>\`
-        - **Images:** HTML images are defined with the \`<img>\` tag. It is an empty tag (no closing tag). The \`src\` attribute specifies the path to the image, and the \`alt\` attribute provides alternative text for the image if it cannot be displayed (important for accessibility and SEO).
-          \`<img src="image.jpg" alt="A descriptive caption for the image" width="300" height="200">\`
-          Placeholder: \`<img src="https://placehold.co/300x200.png" alt="Placeholder image" data-ai-hint="placeholder random">\`
-        - **Lists:**
-          - **Unordered Lists (\`<ul>\`):** Starts with \`<ul>\` and each list item starts with the \`<li>\` tag. Items are typically marked with bullets.
-            \`\`\`html
-            <ul>
-              <li>Coffee</li>
-              <li>Tea</li>
-              <li>Milk</li>
-            </ul>
-            \`\`\`
-          - **Ordered Lists (\`<ol>\`):** Starts with \`<ul>\` and each list item starts with the \`<li>\` tag. Items are typically marked with numbers.
-            \`\`\`html
-            <ol>
-              <li>First step</li>
-              <li>Second step</li>
-              <li>Third step</li>
-            </ol>
-            \`\`\`
-        - **Line Breaks and Horizontal Rules:**
-          - **\`<br>\`**: Inserts a single line break. (Empty tag)
-          - **\`<hr>\`**: Defines a thematic break (e.g., a horizontal rule) in an HTML page. (Empty tag)
-
-        ### Lecture 4: Semantic HTML
-        Semantic HTML elements are those that clearly describe their meaning in a human- and machine-readable way. Using semantic tags helps search engines, screen readers, and other developers understand the structure and importance of your content.
-
-        Common semantic elements include:
-        - **\`<header>\`**: Represents a container for introductory content or a set of navigational links. Typically contains a logo, site name, main navigation.
-        - **\`<nav>\`**: Defines a set of navigation links.
-        - **\`<main>\`**: Specifies the main content of a document. The content inside the \`<main>\` element should be unique to the document.
-        - **\`<article>\`**: Represents a self-contained composition in a document, page, application, or site, which is intended to be independently distributable or reusable (e.g., a forum post, a magazine or newspaper article, a blog entry).
-        - **\`<section>\`**: Defines a section in a document, such as chapters, headers, footers, or any other sections of the document. It typically has a heading.
-        - **\`<aside>\`**: Defines some content aside from the content it is placed in (like a sidebar).
-        - **\`<footer>\`**: Defines a footer for a document or section. Typically contains authorship information, copyright data, contact information, sitemap.
-        - **\`<figure>\` and \`<figcaption>\`**: Used to encapsulate media like an image, diagram, or code snippet, along with its caption.
-
-        Example of semantic structure:
-        \`\`\`html
-        <body>
-            <header>
-                <h1>My Awesome Website</h1>
-                <nav>
-                    <ul>
-                        <li><a href="/">Home</a></li>
-                        <li><a href="/blog">Blog</a></li>
-                    </ul>
-                </nav>
-            </header>
-            <main>
-                <article>
-                    <h2>My First Blog Post</h2>
-                    <p>Content of the blog post...</p>
-                </article>
-                <section>
-                    <h3>Related Articles</h3>
-                    <p>Links to related content...</p>
-                </section>
-            </main>
-            <aside>
-                <p>Advertisements or related links.</p>
-            </aside>
-            <footer>
-                <p>&copy; 2024 My Awesome Website</p>
-            </footer>
-        </body>
-        </html>
-        \`\`\`
-        Using \`<div>\` and \`<span>\` for generic containers is still fine when no more specific semantic element is appropriate. \`<div>\` is a block-level container, while \`<span>\` is an inline container.
-
-        ### Lecture 5: Introduction to HTML Forms
-        HTML forms are used to collect user input. The \`<form>\` element is a container for different types of input elements.
-
-        Key form elements:
-        - **\`<form>\`**: The container for a form. Attributes include \`action\` (URL where form data is sent) and \`method\` (HTTP method, e.g., GET or POST).
-        - **\`<label>\`**: Defines a label for an input element. Improves accessibility.
-        - **\`<input>\`**: The most used form element. Can be displayed in many ways, depending on the \`type\` attribute:
-          - \`type="text"\`: For single-line text input.
-          - \`type="password"\`: For password input.
-          - \`type="submit"\`: For a submit button.
-          - \`type="radio"\`: For radio buttons (select one option).
-          - \`type="checkbox"\`: For checkboxes (select zero or more options).
-          - \`type="email"\`, \`type="number"\`, \`type="date"\`, etc.
-        - **\`<textarea>\`**: Defines a multi-line text input area.
-        - **\`<button>\`**: Defines a clickable button.
-        - **\`<select>\` and \`<option>\`**: Creates a drop-down list.
-
-        Example of a simple form:
-        \`\`\`html
-        <form action="/submit-form" method="post">
-            <div>
-                <label for="name">Name:</label>
-                <input type="text" id="name" name="username" required>
-            </div>
-            <div>
-                <label for="email">Email:</label>
-                <input type="email" id="email" name="useremail" required>
-            </div>
-            <div>
-                <label for="message">Message:</label>
-                <textarea id="message" name="usermessage" rows="4" required></textarea>
-            </div>
-            <button type="submit">Send Message</button>
-        </form>
-        \`\`\`
-        We'll dive deeper into forms in a later module.
-
-        **Practice:**
-        Create a simple HTML page that includes:
-        1. A main heading and a subheading.
-        2. Several paragraphs of text.
-        3. An unordered list of your favorite hobbies.
-        4. An ordered list of steps to make tea.
-        5. An image (use a placeholder from placehold.co).
-        6. A link to an external website.
-        7. Structure your page using semantic elements like \`<header>\`, \`<nav>\`, \`<main>\`, \`<article>\`, and \`<footer>\`.
-        8. Add a simple contact form with fields for name, email, and a message.`,
-        videoUrl: 'https://www.youtube.com/embed/ok-plXXHlWw',
-        prerequisites: [],
-        estimatedTime: '2 hours',
-        imageUrl: 'https://placehold.co/300x200.png',
-      },
-      {
-        id: 'module1_2',
-        title: 'CSS Fundamentals',
-        description: 'Style your web pages with CSS for beautiful and responsive designs. Covers selectors, properties, the box model, colors, typography, and basic layout techniques.',
-        content: `CSS (Cascading Style Sheets) is used to style and lay out web pages — for example, to alter the font, color, size, and spacing of your content, split it into multiple columns, or add animations and other decorative features.
-
-        ### Lecture 1: What is CSS and How to Include It
-        CSS dictates how HTML elements should be displayed on screen, paper, or in other media. It saves a lot of work because it can control the layout of multiple web pages all at once.
-
-        **Ways to Include CSS:**
-        1.  **External CSS:** Styles are defined in an external \`.css\` file. This is the **recommended** method for most projects as it allows you to style multiple pages from one file.
-            You link to the external CSS file in the \`<head>\` section of your HTML document:
-            \`<link rel="stylesheet" type="text/css" href="styles.css">\`
-        2.  **Internal CSS (Embedded):** Styles are defined within a \`<style>\` element, also in the \`<head>\` section of the HTML document. This is useful for single pages or specific styles unique to one page.
-            \`\`\`html
-            <head>
-                <style>
-                    body { background-color: lightblue; }
-                    h1 { color: navy; }
-                </style>
-            </head>
-            \`\`\`
-        3.  **Inline CSS:** Styles are applied directly to individual HTML elements using the \`style\` attribute. This method is generally discouraged because it mixes content with presentation and makes maintenance harder. It should be used sparingly, for example, for very specific dynamic styling.
-            \`<h1 style="color:blue; text-align:center;">This is a Blue, Centered Heading</h1>\`
-
-        **Cascade and Specificity:**
-        - **Cascade:** CSS rules "cascade" down from more general to more specific. If multiple rules apply to the same element, the browser follows a set of rules to determine which one takes precedence.
-        - **Specificity:** This is how browsers decide which CSS rule applies if multiple rules point to the same element and set the same property. More specific selectors override less specific ones. For example, an ID selector (\`#myId\`) is more specific than a class selector (\`.myClass\`), which is more specific than a type selector (\`p\`). Inline styles have the highest specificity.
-
-        ### Lecture 2: CSS Syntax and Selectors
-        A CSS rule consists of a selector and a declaration block.
-        - **Selector:** Points to the HTML element(s) you want to style.
-        - **Declaration Block:** Contains one or more declarations separated by semicolons. Each declaration includes a CSS property name and a value, separated by a colon.
-        \`\`\`css
-        /* Selector: h1 */
-        h1 {
-          /* Declaration 1: property 'color', value 'blue' */
-          color: blue;
-          /* Declaration 2: property 'font-size', value '12px' */
-          font-size: 12px;
-        }
-        \`\`\`
-
-        **Common CSS Selectors:**
-        - **Type Selector (Element Selector):** Selects all elements of a given type.
-          \`p { color: gray; }\` (Selects all \`<p>\` elements)
-        - **Class Selector:** Selects all elements with a specific class attribute. Preceded by a period (\`.\`).
-          \`.highlight { background-color: yellow; }\` (Selects all elements with \`class="highlight"\`)
-        - **ID Selector:** Selects a single element with a specific id attribute. Preceded by a hash (\`#\`). IDs must be unique per page.
-          \`#main-logo { border: 1px solid black; }\` (Selects the element with \`id="main-logo"\`)
-        - **Attribute Selector:** Selects elements based on the presence or value of an attribute.
-          \`input[type="text"] { width: 200px; }\` (Selects \`<input>\` elements with \`type="text"\`)
-        - **Universal Selector (\`*\`):** Selects all HTML elements. Use with caution.
-          \`* { margin: 0; padding: 0; }\` (A common reset)
-        - **Grouping Selectors:** Apply the same styles to multiple selectors by separating them with commas.
-          \`h1, h2, h3 { font-family: Arial; }\`
-        - **Descendant Selector (space):** Selects elements that are descendants of a specified element.
-          \`article p { line-height: 1.5; }\` (Selects all \`<p>\` elements inside an \`<article>\` element)
-        - **Child Selector (\`>\`):** Selects elements that are direct children of a specified element.
-          \`ul > li { list-style-type: circle; }\` (Selects \`<li>\` elements that are direct children of a \`<ul>\`)
-        - **Pseudo-classes:** Specify a special state of the selected element(s) (e.g., \`:hover\`, \`:focus\`, \`:first-child\`).
-          \`a:hover { color: red; }\` (Changes link color when hovered)
-        - **Pseudo-elements:** Style specified parts of an element (e.g., \`::before\`, \`::after\`, \`::first-letter\`).
-          \`p::first-letter { font-size: 2em; }\` (Makes the first letter of paragraphs larger)
-
-        ### Lecture 3: The CSS Box Model
-        Every HTML element can be considered as a box. The CSS box model describes how these boxes are rendered and how they relate to each other. It consists of:
-        - **Content:** The actual content of the box, where text and images appear.
-        - **Padding:** An area around the content, inside the border. It's transparent.
-          \`padding: 10px;\` (all four sides)
-          \`padding: 10px 20px;\` (top/bottom, left/right)
-          \`padding: 10px 20px 5px 15px;\` (top, right, bottom, left)
-          \`padding-top: 5px;\`
-        - **Border:** A border that goes around the padding and content.
-          \`border: 1px solid black;\` (width, style, color)
-          \`border-width: 2px;\`
-          \`border-style: dotted;\`
-          \`border-color: green;\`
-          \`border-radius: 5px;\` (for rounded corners)
-        - **Margin:** An area outside the border. It clears an area around the element and is transparent. It separates the element from other elements.
-          \`margin: 15px;\`
-          \`margin-bottom: 20px;\`
-          Margins can "collapse" when two vertical margins meet.
-
-        **\`box-sizing\` Property:**
-        By default, the \`width\` and \`height\` properties apply to the content area only. Padding and borders are added *outside* this width/height.
-        - **\`box-sizing: content-box;\`** (default)
-        - **\`box-sizing: border-box;\`**: This is often preferred. It tells the browser to account for any border and padding in the values you specify for an element's width and height. If you set an element's width to 100 pixels, that 100 pixels will include any border or padding you added, and the content box will shrink to absorb that extra width.
-        A common practice is to apply this globally:
-        \`\`\`css
-        *, *::before, *::after {
-          box-sizing: border-box;
-        }
-        \`\`\`
-
-        ### Lecture 4: Colors and Backgrounds
-        CSS provides various ways to define colors and control backgrounds.
-
-        **Colors:**
-        The \`color\` property is used to set the color of text.
-        - **Named Colors:** \`red\`, \`blue\`, \`green\`, \`lightgray\`, etc. (about 140 standard names)
-        - **RGB/RGBA:** Red, Green, Blue values. \`rgb(255, 0, 0)\` (red). \`rgba(255, 0, 0, 0.5)\` (red with 50% opacity). Values range from 0 to 255.
-        - **HEX:** Hexadecimal color codes. \`#FF0000\` (red), \`#00FF00\` (green), \`#F0F0F0\` (light gray). Short form \`#F00\` is also possible.
-        - **HSL/HSLA:** Hue, Saturation, Lightness. \`hsl(0, 100%, 50%)\` (red). \`hsla(0, 100%, 50%, 0.5)\` (red with 50% opacity). Hue is 0-360, Sat/Light are percentages.
-
-        **Backgrounds:**
-        - **\`background-color\`**: Sets the background color of an element.
-          \`body { background-color: #f0f8ff; }\`
-        - **\`background-image\`**: Sets one or more background images for an element.
-          \`div { background-image: url("paper.gif"); }\`
-        - **\`background-repeat\`**: Sets if/how a background image will be repeated.
-          \`background-repeat: no-repeat; \` (common values: \`repeat\`, \`repeat-x\`, \`repeat-y\`, \`no-repeat\`)
-        - **\`background-position\`**: Sets the starting position of a background image.
-          \`background-position: center top;\`
-        - **\`background-attachment\`**: Sets whether a background image scrolls with the rest of the page, or is fixed.
-          \`background-attachment: fixed;\`
-        - **\`background-size\`**: Specifies the size of the background images.
-          \`background-size: cover;\` (scales to cover the entire container)
-          \`background-size: contain;\` (scales to fit within the container)
-          \`background-size: 50% 100%;\` (width height)
-        - **Shorthand \`background\` property:**
-          \`div { background: lightblue url("image.png") no-repeat center center / cover fixed; }\`
-
-        ### Lecture 5: Typography
-        Styling text effectively is crucial for web design.
-        - **\`font-family\`**: Specifies the font for an element. Provide a list of fallback fonts (font stack).
-          \`p { font-family: Arial, Helvetica, sans-serif; }\`
-          \`h1 { font-family: "Times New Roman", Times, serif; }\`
-        - **\`font-size\`**: Sets the size of the font.
-          Units: \`px\` (pixels), \`em\` (relative to parent's font size), \`rem\` (relative to root element's font size), \`%\` (percentage), \`vw/vh\` (viewport width/height).
-          \`p { font-size: 16px; }\`
-          \`h1 { font-size: 2.5rem; }\`
-        - **\`font-weight\`**: Sets how thick or thin characters in text should be displayed.
-          \`font-weight: bold;\`
-          \`font-weight: normal;\`
-          Numeric values: \`100\`, \`400\` (normal), \`700\` (bold), \`900\`.
-        - **\`font-style\`**: Specifies the font style for a text.
-          \`font-style: italic;\`
-          \`font-style: oblique;\`
-        - **\`text-align\`**: Specifies the horizontal alignment of text in an element.
-          \`text-align: left;\` (default for LTR languages)
-          \`text-align: right;\`
-          \`text-align: center;\`
-          \`text-align: justify;\`
-        - **\`line-height\`**: Specifies the height of a line box. Often used to set the distance between lines of text.
-          \`p { line-height: 1.6; }\` (1.6 times the font size, unitless is preferred)
-          \`p { line-height: 24px; }\`
-        - **\`text-decoration\`**: Specifies the decoration added to text (e.g., underline, overline, line-through).
-          \`a { text-decoration: none; }\` (to remove underline from links)
-        - **\`text-transform\`**: Controls the capitalization of text.
-          \`text-transform: uppercase;\`
-          \`text-transform: lowercase;\`
-          \`text-transform: capitalize;\`
-        - **\`letter-spacing\` and \`word-spacing\`**: Adjusts space between characters or words.
-
-        ### Lecture 6: Basic CSS Layout - The Display Property
-        The \`display\` property is one of the most important CSS properties for controlling layout. Every HTML element has a default display value.
-        - **\`display: block;\`**: Takes up the full width available, with a new line before and after. Examples: \`<div>\`, \`<h1>\`-\`<h6>\`, \`<p>\`, \`<form>\`, \`<ul>\`, \`<li>\`.
-        - **\`display: inline;\`**: Takes up only as much width as necessary and does not start on a new line. Height and width properties have no effect. Examples: \`<span>\`, \`<a>\`, \`<img>\`.
-        - **\`display: inline-block;\`**: Formatted as an inline element, but you can apply height and width values. Does not add a line-break after the element.
-        - **\`display: none;\`**: The element is completely removed from the page layout. It will not be visible and will not take up any space.
-        - **Other values:** \`flex\`, \`grid\`, \`table\` (more advanced, covered later).
-
-        The **\`position\`** property specifies the type of positioning method used for an element.
-        - **\`static\`**: Default value. Elements render in order, as they appear in the document flow.
-        - **\`relative\`**: Positioned relative to its normal position. Setting \`top\`, \`right\`, \`bottom\`, \`left\` will cause it to be adjusted away from its normal position. Other content will not be adjusted to fit into any gap left by the element.
-        - **\`absolute\`**: Positioned relative to the nearest positioned ancestor (instead of positioned relative to the viewport, like fixed). If an absolute-positioned element has no positioned ancestors, it uses the document body.
-        - **\`fixed\`**: Positioned relative to the viewport, which means it always stays in the same place even if the page is scrolled.
-        - **\`sticky\`**: Positioned based on the user's scroll position. A sticky element toggles between \`relative\` and \`fixed\`, depending on the scroll position.
-
-        **Practice:**
-        1. Create an external CSS file (\`styles.css\`) and link it to your HTML page from the previous module.
-        2. Use type, class, and ID selectors to style different elements on your page.
-        3. Experiment with the box model: add padding, borders, and margins to various elements. Try using \`box-sizing: border-box;\`.
-        4. Change the background color of the page and specific sections. Add a background image to one element.
-        5. Style your text: change fonts, sizes, weights, and colors for headings and paragraphs.
-        6. Use the \`display\` property to change how elements like links or list items are laid out. Try arranging a few \`div\` elements side-by-side using \`inline-block\`.
-        7. Experiment with the \`:hover\` pseudo-class on links or buttons.`,
-        videoUrl: 'https://www.youtube.com/embed/yfoY53QXEnI', // Example video for CSS
-        prerequisites: ['module1_1'],
-        estimatedTime: '2.5 hours',
-        imageUrl: 'https://placehold.co/300x200.png',
-      },
-      {
-        id: 'module1_3',
-        title: 'JavaScript Essentials',
-        description: 'Add interactivity to your websites with JavaScript, the programming language of the web. Covers variables, data types, operators, control flow, functions, DOM manipulation, and events.',
-        content: `JavaScript is a versatile and powerful programming language that enables interactive web pages. It can update and change both HTML and CSS, calculate, manipulate, and validate data.
-
-        ### Lecture 1: Introduction to JavaScript
-        - **What is JavaScript?** A scripting language primarily used for front-end web development to create dynamic and interactive content. It can also be used for back-end development (Node.js) and mobile apps.
-        - **Role in Web Development:**
-          - HTML: Defines the structure and content.
-          - CSS: Specifies the presentation and styling.
-          - JavaScript: Adds behavior and interactivity.
-        - **Adding JavaScript to a Page:**
-          1.  **Internal JavaScript:** Using \`<script>\` tags within the HTML document, usually placed just before the closing \`</body>\` tag to ensure HTML is loaded before the script tries to manipulate it.
-              \`\`\`html
-              <script>
-                  // JavaScript code goes here
-                  console.log("Hello from internal JavaScript!");
-              </script>
-              \`\`\`
-          2.  **External JavaScript:** Linking to a separate \`.js\` file. This is the **recommended** method for better organization and reusability.
-              \`<script src="script.js"></script>\`
-              (Place this also before \`</body>\`)
-        - **The Console:** Your browser's developer console is an essential tool for debugging JavaScript. Use \`console.log()\` to print messages or variable values.
-
-        ### Lecture 2: Variables and Data Types
-        - **Variables:** Containers for storing data values. In JavaScript, you can declare variables using \`var\`, \`let\`, or \`const\`.
-          - **\`var\`**: Older way to declare variables. Has function scope or global scope. Can be re-declared and updated. (Generally, avoid using \`var\` in modern JavaScript).
-          - **\`let\`**: Introduced in ES6. Has block scope (\`{}\`). Can be updated but not re-declared within the same scope.
-            \`let age = 30;\`
-            \`age = 31;\`
-          - **\`const\`**: Also block-scoped. Variables declared with \`const\` cannot be re-assigned (they are constant). Must be initialized at declaration.
-            \`const PI = 3.14159;\`
-        - **Data Types:**
-          - **Primitive Types:**
-            - **String:** Textual data (e.g., \`"Hello"\`, \`'World'\`).
-            - **Number:** Numeric data (e.g., \`25\`, \`3.14\`, \`NaN\`, \`Infinity\`).
-            - **Boolean:** Logical values, either \`true\` or \`false\`.
-            - **Null:** Represents the intentional absence of any object value.
-            - **Undefined:** Indicates that a variable has been declared but not yet assigned a value.
-            - **Symbol (ES6):** Unique and immutable primitive value.
-            - **BigInt (ES2020):** For integers larger than the Number type can handle.
-          - **Non-Primitive Type (Reference Type):**
-            - **Object:** A collection of key-value pairs (e.g., \`{ name: "Alice", age: 30 }\`). Arrays and Functions are also types of objects in JavaScript.
-        - **Type Coercion:** JavaScript is dynamically typed, meaning you don't have to declare the type of a variable. It can also automatically convert types (e.g., string to number) in certain operations, which can sometimes lead to unexpected results.
-
-        ### Lecture 3: Operators
-        Operators are special symbols used to perform operations on operands (values and variables).
-        - **Arithmetic Operators:** \`+\` (addition), \`-\` (subtraction), \`*\` (multiplication), \`/\` (division), \`%\` (modulus - remainder), \`**\` (exponentiation - ES7).
-          \`let sum = 10 + 5; // 15\`
-        - **Assignment Operators:** \`=\` (assign), \`+=\` (add and assign), \`-=\`, \`*=\`, \`/=\`.
-          \`let x = 10; x += 5; // x is now 15\`
-        - **Comparison Operators:** Used in logical statements to determine equality or difference.
-          - \`==\` (loose equality - compares values after type coercion)
-          - \`=== \` (strict equality - compares values and types, no coercion - **preferred**)
-          - \`!=\` (loose inequality)
-          - \`!==\` (strict inequality - **preferred**)
-          - \`>\` (greater than), \`<\` (less than), \`>=\` (greater than or equal), \`<=\` (less than or equal)
-        - **Logical Operators:**
-          - \`&&\` (logical AND): \`(condition1 && condition2)\` is true if both are true.
-          - \`||\` (logical OR): \`(condition1 || condition2)\` is true if at least one is true.
-          - \`!\` (logical NOT): \`!condition\` inverts the boolean value.
-        - **String Concatenation:** The \`+\` operator can also be used to concatenate (join) strings.
-          \`let greeting = "Hello" + " " + "World"; // "Hello World"\`
-        - **Unary Operators:** \`++\` (increment), \`--\` (decrement), \`typeof\` (returns the type of a variable).
-
-        ### Lecture 4: Control Flow
-        Control flow statements allow you to control the execution path of your code.
-        - **Conditional Statements:**
-          - **\`if\` statement:** Executes a block of code if a specified condition is true.
-            \`\`\`javascript
-            let hour = 14;
-            if (hour < 18) {
-              console.log("Good day");
-            }
-            \`\`\`
-          - **\`else\` statement:** Executes a block of code if the same condition is false.
-            \`\`\`javascript
-            if (hour < 18) {
-              console.log("Good day");
-            } else {
-              console.log("Good evening");
-            }
-            \`\`\`
-          - **\`else if\` statement:** Specifies a new condition to test, if the first condition is false.
-            \`\`\`javascript
-            if (hour < 12) {
-              console.log("Good morning");
-            } else if (hour < 18) {
-              console.log("Good day");
-            } else {
-              console.log("Good evening");
-            }
-            \`\`\`
-          - **\`switch\` statement:** Selects one of many code blocks to be executed.
-            \`\`\`javascript
-            let day = new Date().getDay(); // Sunday = 0, Monday = 1, ...
-            switch (day) {
-              case 6: console.log("Today is Saturday"); break;
-              case 0: console.log("Today is Sunday"); break;
-              default: console.log("Looking forward to the Weekend");
-            }
-            \`\`\`
-        - **Loops:** Used to execute a block of code repeatedly.
-          - **\`for\` loop:** Loops through a block of code a number of times.
-            \`for (let i = 0; i < 5; i++) { console.log("Number is " + i); }\`
-          - **\`while\` loop:** Loops through a block of code while a specified condition is true.
-            \`let i = 0; while (i < 5) { console.log("Number is " + i); i++; }\`
-          - **\`do...while\` loop:** Similar to while, but the code block is executed once before the condition is tested.
-            \`let i = 0; do { console.log("Number is " + i); i++; } while (i < 0); // Runs once\`
-          - **\`for...in\` loop:** Loops through the properties of an object.
-          - **\`for...of\` loop (ES6):** Loops through the values of an iterable object (like Arrays, Strings).
-
-        ### Lecture 5: Functions
-        Functions are reusable blocks of code designed to perform a particular task.
-        - **Function Declaration:**
-          \`\`\`javascript
-          function greet(name) {
-            return "Hello, " + name + "!";
-          }
-          let message = greet("Alice"); // "Hello, Alice!"
-          \`\`\`
-        - **Function Expression:** A function can also be defined using an expression.
-          \`\`\`javascript
-          const greet = function(name) {
-            return "Hello, " + name + "!";
-          };
-          \`\`\`
-        - **Arrow Functions (ES6):** A more concise syntax for writing function expressions.
-          \`\`\`javascript
-          const add = (a, b) => a + b;
-          const greet = name => "Hello, " + name + "!"; // Single parameter, no parentheses needed
-          const logMessage = () => console.log("Logged!"); // No parameters
-          const complexFunction = (a, b) => { // Multi-line arrow function needs curly braces and return
-            let result = a + b;
-            return result;
-          };
-          \`\`\`
-        - **Parameters and Arguments:** Parameters are names listed in the function definition. Arguments are the real values passed to (and received by) the function.
-        - **Return Values:** Functions can return a value using the \`return\` statement. If no \`return\` statement is used (or \`return\` without a value), the function returns \`undefined\`.
-        - **Scope:** Variables defined inside a function are not accessible (visible) from outside the function (local scope).
-
-        ### Lecture 6: Introduction to the DOM
-        The **Document Object Model (DOM)** is a programming interface for HTML and XML documents. It represents the page so that programs can change the document structure, style, and content. The DOM represents the document as a tree of objects (nodes).
-        - **The Document Object:** The \`document\` object is the entry point to the DOM. It represents the entire HTML document.
-        - **Selecting Elements:**
-          - **\`document.getElementById('someId')\`**: Selects an element by its unique ID. Returns a single element object or \`null\`.
-          - **\`document.getElementsByTagName('p')\`**: Selects all elements with the specified tag name. Returns an HTMLCollection (array-like).
-          - **\`document.getElementsByClassName('someClass')\`**: Selects all elements with the specified class name. Returns an HTMLCollection.
-          - **\`document.querySelector('selector')\`**: Selects the *first* element that matches a specified CSS selector(s). Very powerful.
-            \`document.querySelector('#myId')\`
-            \`document.querySelector('.myClass')\`
-            \`document.querySelector('article h2')\`
-          - **\`document.querySelectorAll('selector')\`**: Selects *all* elements that match a specified CSS selector(s). Returns a NodeList (array-like).
-
-        ### Lecture 7: Manipulating the DOM
-        Once you select an element, you can change its content, style, and attributes.
-        - **Changing Content:**
-          - **\`element.innerHTML\`**: Gets or sets the HTML content (inner HTML) of an element. Can be risky if setting content from untrusted sources (XSS).
-          - **\`element.textContent\`**: Gets or sets the text content of an element and all its descendants. Safer for plain text.
-          - **\`element.innerText\`**: Similar to \`textContent\`, but considers CSS styling (e.g., doesn't include text from hidden elements).
-        - **Changing Attributes:**
-          - **\`element.attribute = value\`**: e.g., \`imgElement.src = "newimage.jpg";\`
-          - **\`element.getAttribute('attributeName')\`**
-          - **\`element.setAttribute('attributeName', 'newValue')\`**
-          - **\`element.removeAttribute('attributeName')\`**
-        - **Changing Styles:**
-          - **\`element.style.property = value\`**: e.g., \`pElement.style.color = "red";\`, \`divElement.style.fontSize = "20px";\` (CSS properties with hyphens like \`font-size\` become camelCase like \`fontSize\` in JS).
-        - **Changing Classes:**
-          - **\`element.className\`**: Gets or sets the entire string of class names.
-          - **\`element.classList\`**: A more convenient way to manipulate classes.
-            - \`element.classList.add('newClass')\`
-            - \`element.classList.remove('oldClass')\`
-            - \`element.classList.toggle('active')\`
-            - \`element.classList.contains('someClass')\`
-        - **Creating and Adding Elements:**
-          - **\`document.createElement('tagName')\`**: e.g., \`let newDiv = document.createElement('div');\`
-          - **\`parentNode.appendChild(childNode)\`**: Adds \`childNode\` as the last child of \`parentNode\`.
-          - **\`parentNode.insertBefore(newNode, referenceNode)\`**: Inserts \`newNode\` before \`referenceNode\`.
-        - **Removing Elements:**
-          - **\`childNode.remove()\`** (modern)
-          - **\`parentNode.removeChild(childNode)\`** (older)
-
-        ### Lecture 8: Events and Event Handling
-        Events are actions that happen in the browser, such as a user clicking a button, a page finishing loading, or a mouse moving over an element. JavaScript can "listen" for these events and execute code in response (event handling).
-        - **Common Events:**
-          - Mouse events: \`click\`, \`dblclick\`, \`mousedown\`, \`mouseup\`, \`mouseover\`, \`mouseout\`, \`mousemove\`.
-          - Keyboard events: \`keydown\`, \`keyup\`, \`keypress\`.
-          - Form events: \`submit\`, \`focus\`, \`blur\`, \`change\` (for input fields).
-          - Window/Document events: \`load\` (page finished loading), \`resize\`, \`scroll\`.
-        - **Event Handling:**
-          1.  **Inline Event Handlers (Discouraged):**
-              \`<button onclick="alert('Button clicked!')">Click Me</button>\`
-          2.  **DOM Property Event Handlers:**
-              \`\`\`javascript
-              const myButton = document.getElementById('myBtn');
-              myButton.onclick = function() {
-                  alert('Button clicked via DOM property!');
-              };
-              \`\`\`
-              (Note: You can only assign one function per event this way).
-          3.  **\`addEventListener()\` (Recommended):** Allows you to attach multiple event handlers to an element.
-              \`\`\`javascript
-              const myButton = document.getElementById('myBtn');
-              function handleClick() {
-                  console.log('Button was clicked!');
-              }
-              function anotherHandler() {
-                  console.log('This also runs on click!');
-              }
-              myButton.addEventListener('click', handleClick);
-              myButton.addEventListener('click', anotherHandler);
-              \`\`\`
-              To remove an event listener: \`myButton.removeEventListener('click', handleClick);\` (requires the function to be named or stored in a variable).
-        - **The Event Object:** When an event occurs, an event object is created and passed as an argument to the event handler function. This object contains information about the event (e.g., mouse coordinates for a mouse event, key pressed for a keyboard event, the element that triggered the event via \`event.target\`).
-          \`\`\`javascript
-          myButton.addEventListener('click', function(event) {
-              console.log(event.type); // "click"
-              console.log(event.target); // The button element
-          });
-          \`\`\`
-
-        **Practice:**
-        1. Create an HTML page with a button and a paragraph.
-        2. Write JavaScript (in an external file) to:
-           a. Select the button and the paragraph.
-           b. Add an event listener to the button so that when it's clicked:
-              i. The text content of the paragraph changes.
-              ii. The background color of the paragraph changes.
-           c. Create a new \`<h2>\` element, set its text content, and append it to the body of the document when the button is clicked.
-        3. Experiment with different event types like \`mouseover\` on an image or \`keydown\` in an input field.`,
-        videoUrl: 'https://www.youtube.com/embed/W6NZfCO5sik',
-        prerequisites: ['module1_2'],
-        estimatedTime: '3 hours',
-        imageUrl: 'https://placehold.co/300x200.png',
-      },
-      {
-        id: 'module1_4',
-        title: 'Responsive Web Design',
-        description: 'Learn techniques to make websites look great on all devices (desktops, tablets, and phones) using CSS media queries and flexible layouts.',
-        content: `Responsive Web Design (RWD) is an approach to web design that makes web pages render well on a variety of devices and window or screen sizes.
-
-        ### Lecture 1: Introduction to Responsive Web Design
-        - What is RWD and why is it important?
-        - Core concepts: Fluid grids, flexible images, media queries.
-        - Mobile-first vs. Desktop-first approaches.
-
-        ### Lecture 2: Viewport Meta Tag
-        - Understanding the viewport.
-        - The role of \`<meta name="viewport" content="width=device-width, initial-scale=1.0">\`.
-        - Different viewport properties and their effects.
-
-        ### Lecture 3: Fluid Grids and Flexible Units
-        - Using percentages (%) for widths instead of fixed pixels.
-        - Relative units like \`em\`, \`rem\`, \`vw\`, \`vh\`.
-        - Max-width for containers to prevent them from becoming too wide on large screens.
-
-        ### Lecture 4: Flexible Images and Media
-        - Making images responsive using \`max-width: 100%; height: auto;\`.
-        - Using the \`<picture>\` element or \`srcset\` attribute for art direction or resolution switching.
-        - Responsive video embedding techniques.
-
-        ### Lecture 5: CSS Media Queries
-        - Syntax of media queries: \`@media media-type and (condition: value) { /* CSS rules */ }\`.
-        - Common media features: \`width\`, \`height\`, \`orientation\`, \`aspect-ratio\`.
-        - Breakpoints: Deciding on effective breakpoints for your design.
-        - Examples of applying different styles based on screen size.
-
-        ### Lecture 6: Introduction to Flexbox
-        - Basic concepts: Flex container, flex items.
-        - Main axis and cross axis.
-        - Key Flexbox properties: \`display: flex\`, \`flex-direction\`, \`justify-content\`, \`align-items\`, \`flex-wrap\`.
-        - Creating simple flexible layouts.
-
-        ### Lecture 7: Introduction to CSS Grid
-        - Basic concepts: Grid container, grid items, grid lines, grid tracks.
-        - Key Grid properties: \`display: grid\`, \`grid-template-columns\`, \`grid-template-rows\`, \`gap\`.
-        - Creating basic grid-based layouts.
-
-        ### Lecture 8: Combining Techniques for Responsive Layouts
-        - Using Flexbox for component-level layout and Grid for page-level layout.
-        - Practical examples of building responsive navigation, cards, and page structures.
-        - Testing responsive designs using browser developer tools.
-
-        **Practice:**
-        1. Take your existing HTML page and make its layout responsive using media queries.
-        2. Ensure images scale correctly on different screen sizes.
-        3. Experiment with creating a flexible navigation bar that adapts to mobile screens (e.g., collapses into a hamburger menu).
-        4. Build a simple photo gallery using Flexbox or Grid that rearranges its items based on screen width.`,
-        prerequisites: ['module1_3'],
-        estimatedTime: '3 hours',
-        imageUrl: 'https://placehold.co/300x200.png',
-        videoUrl: 'https://www.youtube.com/embed/srvUrASWXJ4',
-      },
-      {
-        id: 'module1_5',
-        title: 'Introduction to Web Accessibility (A11y)',
-        description: 'Learn the fundamentals of web accessibility, why it matters, and how to build websites that are usable by everyone, including people with disabilities.',
-        content: `Web Accessibility (often abbreviated as A11y - "a" then 11 letters then "y") means that websites, tools, and technologies are designed and developed so that people with disabilities can use them.
-
-        ### Lecture 1: What is Web Accessibility and Why is it Important?
-        - Defining accessibility and inclusive design.
-        - Types of disabilities that can affect web use (visual, auditory, motor, cognitive).
-        - Benefits of accessibility: Wider audience, better SEO, improved usability for all, legal compliance.
-        - Introduction to WCAG (Web Content Accessibility Guidelines).
-
-        ### Lecture 2: Semantic HTML for Accessibility
-        - Reinforcing the importance of using HTML elements for their intended purpose.
-        - How screen readers and assistive technologies rely on semantic structure.
-        - Proper use of headings (\`<h1>\`-\`<h6>\`), landmarks (\`<main>\`, \`<nav>\`, \`<aside>\`), lists, etc.
-        - The role of \`lang\` attribute on the \`<html>\` tag.
-
-        ### Lecture 3: Accessible Images and Media
-        - Providing meaningful alternative text (\`alt\` attribute) for images.
-        - When to use decorative images with empty \`alt=""\`.
-        - Captions and transcripts for audio and video content.
-        - Describing complex images (charts, graphs) using ARIA or surrounding text.
-
-        ### Lecture 4: Keyboard Navigation and Focus Management
-        - Ensuring all interactive elements are keyboard accessible (can be reached and operated using Tab, Enter, Spacebar, Arrow keys).
-        - Logical focus order.
-        - Visual focus indicators: Making it clear which element has keyboard focus.
-        - Avoiding keyboard traps.
-
-        ### Lecture 5: Accessible Forms
-        - Using \`<label>\` elements correctly associated with form controls (using \`for\` and \`id\`).
-        - Grouping related form controls with \`<fieldset>\` and \`<legend>\`.
-        - Providing clear instructions and error messages.
-        - Using ARIA attributes for more complex form interactions (e.g., \`aria-required\`, \`aria-invalid\`).
-
-        ### Lecture 6: Color Contrast and Readability
-        - Ensuring sufficient color contrast between text and background (WCAG guidelines for AA and AAA levels).
-        - Tools for checking color contrast.
-        - Choosing readable fonts and appropriate font sizes.
-        - Providing options for users to adjust text size or theme.
-
-        ### Lecture 7: Introduction to ARIA (Accessible Rich Internet Applications)
-        - What is ARIA and when to use it (and when not to).
-        - Roles, states, and properties.
-        - Examples: \`role="button"\`, \`aria-label\`, \`aria-describedby\`, \`aria-expanded\`, \`aria-hidden\`.
-        - Using ARIA to enhance the accessibility of custom widgets or dynamic content.
-        - Rule of thumb: Use native HTML elements first; use ARIA as a supplement.
-
-        ### Lecture 8: Testing for Accessibility
-        - Manual testing techniques (keyboard navigation, screen reader testing basics).
-        - Automated accessibility testing tools (e.g., axe, WAVE, Lighthouse).
-        - User testing with people with disabilities.
-        - Incorporating accessibility into the development workflow.
-
-        **Practice:**
-        1. Audit a simple webpage (your own or one you find) for basic accessibility issues using browser developer tools and an automated checker.
-        2. Improve the accessibility of an HTML form by adding proper labels, fieldsets, and legends.
-        3. Ensure all interactive elements on a page are keyboard accessible and have clear focus indicators.
-        4. Check color contrast for text elements and adjust if necessary.`,
-        prerequisites: ['module1_4'],
-        estimatedTime: '2.5 hours',
-        imageUrl: 'https://placehold.co/300x200.png',
-        videoUrl: 'https://www.youtube.com/embed/3f31oufqFSM',
-      },
-    ],
-  },
-  {
     id: 'course2',
     title: 'Advanced English Grammar',
     description: 'Master complex grammar rules, refine your sentence structure, and elevate your writing skills to a professional level. Explores verb tenses, clauses, conjunctions, punctuation, and advanced stylistic choices for achieving sentence fluency and clarity.',
@@ -856,7 +124,11 @@ const coursesData: Course[] = [
         3. Write about an experience you've had (Present Perfect) and an action completed before another past action (Past Perfect).
         4. Describe something you will be doing and something you will have completed by this time next year (Future Continuous/Perfect).
         5. Analyze a short news article or story, identifying the different verb tenses used and explaining why each tense is appropriate in its context.`,
-        videoUrl: 'https://www.youtube.com/embed/AEBxtn_2_bY', // Example video for English Grammar
+        videoUrls: [
+          'https://www.youtube.com/embed/AEBxtn_2_bY',
+          'https://www.youtube.com/embed/IVyWnAPmX-c',
+          'https://www.youtube.com/embed/0uW1G02w_jA'
+        ],
         prerequisites: [],
         estimatedTime: '2.5 hours',
         imageUrl: 'https://placehold.co/300x200.png',
@@ -976,7 +248,10 @@ const coursesData: Course[] = [
         3. Rewrite sentences to include adverbial, adjectival, and noun clauses.
         4. Practice using conjunctive adverbs with correct punctuation.
         5. Analyze your own writing for sentence variety and fluency, then revise it using the techniques discussed.`,
-        videoUrl: 'https://www.youtube.com/embed/SOkHXn35E54',
+        videoUrls: [
+          'https://www.youtube.com/embed/SOkHXn35E54',
+          'https://www.youtube.com/embed/Lnou3V9r1Gg'
+        ],
         prerequisites: ['module2_1'],
         estimatedTime: '3 hours',
         imageUrl: 'https://placehold.co/300x200.png',
@@ -1043,10 +318,13 @@ const coursesData: Course[] = [
         2. Correct sentences with apostrophe errors (possessives and contractions).
         3. Punctuate direct quotations, including proper placement of other punctuation marks.
         4. Write sentences using parentheses, brackets, dashes, and ellipses for various purposes.`,
+        videoUrls: [
+          'https://www.youtube.com/embed/mdoCM05jm38',
+          'https://www.youtube.com/embed/LdJeyrCf5lY'
+        ],
         prerequisites: ['module2_2'],
         estimatedTime: '2 hours',
         imageUrl: 'https://placehold.co/300x200.png',
-        videoUrl: 'https://www.youtube.com/embed/mdoCM05jm38',
       },
       {
         id: 'module2_4',
@@ -1106,6 +384,10 @@ const coursesData: Course[] = [
         3. Take a paragraph of your own writing and revise it using various emphasis techniques.
         4. Identify and incorporate examples of figurative language into a short piece of descriptive writing.
         5. Analyze passages from different authors to identify their tone and voice, and the techniques they use.`,
+        videoUrls: [
+          'https://www.youtube.com/embed/YS8q382ST00',
+          'https://www.youtube.com/embed/Rgh4o3lL84Q'
+        ],
         prerequisites: ['module2_3'],
         estimatedTime: '3 hours',
         imageUrl: 'https://placehold.co/300x200.png',
@@ -1172,6 +454,10 @@ const coursesData: Course[] = [
         3. Correct misplaced and dangling modifiers.
         4. Edit a paragraph for consistent verb tenses and correct irregular verb forms.
         5. Proofread a passage containing common word choice errors and punctuation mistakes.`,
+        videoUrls: [
+          'https://www.youtube.com/embed/KFX92QBrH8k',
+          'https://www.youtube.com/embed/WEtRoZ5MypA'
+        ],
         prerequisites: ['module2_4'],
         estimatedTime: '2.5 hours',
         imageUrl: 'https://placehold.co/300x200.png',
@@ -1184,7 +470,7 @@ const coursesData: Course[] = [
     description: 'Explore the core concepts of database management, including relational models, SQL, normalization, transaction management, and an introduction to NoSQL databases. Essential for developers and data analysts.',
     imageUrl: 'https://placehold.co/600x400.png',
     category: 'Computer Science',
-    openStaxBookUrl: 'https://openstax.org/books/computer-science-introduction-programming/pages/1-introduction',
+    openStaxBookUrl: 'https://openstax.org/books/computer-science/pages/1-introduction',
     modules: [
       {
         id: 'module3_1',
@@ -1266,7 +552,10 @@ const coursesData: Course[] = [
         2. Define primary and foreign keys for these entities.
         3. Sketch out the relationships between the tables.
         4. Write a simple \`CREATE TABLE\` SQL statement for one of the entities.`,
-        videoUrl: 'https://www.youtube.com/embed/wR0jg0eagdU',
+        videoUrls: [
+          'https://www.youtube.com/embed/wR0jg0eagdU',
+          'https://www.youtube.com/embed/HXV3zeQKqGY'
+        ],
         prerequisites: [],
         estimatedTime: '2 hours',
         imageUrl: 'https://placehold.co/300x200.png',
@@ -1346,6 +635,10 @@ const coursesData: Course[] = [
         3. Implement subqueries to solve complex data retrieval problems.
         4. Create a view for a frequently used complex query.
         5. Experiment with a simple window function like \`ROW_NUMBER()\`.`,
+        videoUrls: [
+          'https://www.youtube.com/embed/9300IOpGURM',
+          'https://www.youtube.com/embed/D_vMYgP--3Q'
+        ],
         prerequisites: ['module3_1'],
         estimatedTime: '3 hours',
         imageUrl: 'https://placehold.co/300x200.png',
@@ -1410,6 +703,11 @@ const coursesData: Course[] = [
         2. Identify functional dependencies in a given unnormalized table.
         3. Normalize a given table to 1NF, 2NF, and 3NF, explaining each step.
         4. Discuss scenarios where BCNF might be necessary over 3NF.`,
+        videoUrls: [
+          'https://www.youtube.com/embed/BGMw2SBNoXk',
+          'https://www.youtube.com/embed/J-drtsuSg0E',
+          'https://www.youtube.com/embed/5y9xFi39v4Y'
+        ],
         prerequisites: ['module3_2'],
         estimatedTime: '3.5 hours',
         imageUrl: 'https://placehold.co/300x200.png',
@@ -1487,6 +785,10 @@ const coursesData: Course[] = [
         3. Compare and contrast Two-Phase Locking with Timestamp-based protocols.
         4. How does a wait-for graph help in deadlock detection?
         5. Why are checkpoints important in database recovery?`,
+        videoUrls: [
+          'https://www.youtube.com/embed/xPq18gDcY8c',
+          'https://www.youtube.com/embed/plTRc9mN_XQ'
+        ],
         prerequisites: ['module3_3'],
         estimatedTime: '3.5 hours',
         imageUrl: 'https://placehold.co/300x200.png',
@@ -1547,6 +849,10 @@ const coursesData: Course[] = [
         2. Explain the CAP theorem and give an example of a system that prioritizes AP and one that prioritizes CP.
         3. Compare the data model of a document database with a relational database for storing blog posts and comments.
         4. How would you model a simple "friendship" relationship in a graph database versus a relational database?`,
+        videoUrls: [
+          'https://www.youtube.com/embed/qI_g0GqQI_o',
+          'https://www.youtube.com/embed/0Pq8nL8nK2s'
+        ],
         prerequisites: ['module3_4'],
         estimatedTime: '3 hours',
         imageUrl: 'https://placehold.co/300x200.png',
@@ -1559,7 +865,7 @@ const coursesData: Course[] = [
     description: 'Learn the fundamental principles of operating systems, including process management, memory management, file systems, I/O, and concurrency.',
     imageUrl: 'https://placehold.co/600x400.png',
     category: 'Computer Science',
-    openStaxBookUrl: 'https://openstax.org/books/computer-science-introduction-programming/pages/1-introduction',
+    openStaxBookUrl: 'https://openstax.org/books/computer-science/pages/1-introduction',
     modules: [
       {
         id: 'module4_1',
@@ -1629,7 +935,11 @@ const coursesData: Course[] = [
         3. Explain the advantages of a microkernel OS structure over a monolithic one. What are the disadvantages?
         4. Give examples of applications where multithreading would be beneficial.
         5. Differentiate between shared memory and message passing IPC. Provide a scenario for each.`,
-        videoUrl: 'https://www.youtube.com/embed/26QPDBe-NB8',
+        videoUrls: [
+          'https://www.youtube.com/embed/26QPDBe-NB8',
+          'https://www.youtube.com/embed/vBURTt97EkA',
+          'https://www.youtube.com/embed/7gqD26CS1uU'
+        ],
         prerequisites: [],
         estimatedTime: '2.5 hours',
         imageUrl: 'https://placehold.co/300x200.png',
@@ -1709,6 +1019,10 @@ const coursesData: Course[] = [
         2. Discuss the pros and cons of preemptive vs. non-preemptive scheduling.
         3. How can priority scheduling lead to starvation, and how can aging solve this?
         4. Why is Round Robin suitable for interactive systems? What is the impact of the time quantum size?`,
+        videoUrls: [
+          'https://www.youtube.com/embed/4hC4msiS-4k',
+          'https://www.youtube.com/embed/9-s0I78wGNc'
+        ],
         prerequisites: ['module4_1'],
         estimatedTime: '3 hours',
         imageUrl: 'https://placehold.co/300x200.png',
@@ -1795,6 +1109,10 @@ const coursesData: Course[] = [
         2. Compare paging and segmentation. What are the advantages and disadvantages of each?
         3. Given a reference string of page accesses, calculate the number of page faults for FIFO, LRU, and OPT page replacement algorithms (assume a fixed number of frames).
         4. What is thrashing? How can it be prevented?`,
+        videoUrls: [
+          'https://www.youtube.com/embed/0O1AbFm9kXk',
+          'https://www.youtube.com/embed/1grvRmGHGzU'
+        ],
         prerequisites: ['module4_2'],
         estimatedTime: '3.5 hours',
         imageUrl: 'https://placehold.co/300x200.png',
@@ -1869,6 +1187,10 @@ const coursesData: Course[] = [
         2. Explain the difference between a tree-structured directory and an acyclic-graph directory.
         3. How does the SCAN disk scheduling algorithm work? How does C-SCAN improve upon it?
         4. Why is free-space management important, and what are common techniques?`,
+        videoUrls: [
+          'https://www.youtube.com/embed/pej3jYxL0Ak',
+          'https://www.youtube.com/embed/U00w42gIryc'
+        ],
         prerequisites: ['module4_3'],
         estimatedTime: '3.5 hours',
         imageUrl: 'https://placehold.co/300x200.png',
@@ -1935,553 +1257,11 @@ const coursesData: Course[] = [
         2. Explain the purpose of buffering and caching in the I/O subsystem.
         3. Given a sequence of disk requests and current head position, illustrate how FCFS, SSTF, SCAN, and C-LOOK scheduling algorithms would service these requests. Calculate total head movement for each.
         4. Describe the key differences and use cases for RAID 0, RAID 1, and RAID 5.`,
+        videoUrls: [
+          'https://www.youtube.com/embed/0ms3gWrwApc',
+          'https://www.youtube.com/embed/sKft2wB80N0'
+        ],
         prerequisites: ['module4_4'],
-        estimatedTime: '3 hours',
-        imageUrl: 'https://placehold.co/300x200.png',
-      },
-    ],
-  },
-  {
-    id: 'course5',
-    title: 'C Programming Fundamentals',
-    description: 'Master the basics of the C programming language, from syntax and data types to control flow, functions, arrays, strings, pointers, and structures.',
-    imageUrl: 'https://placehold.co/600x400.png',
-    category: 'Programming',
-    openStaxBookUrl: 'https://openstax.org/books/computer-science-introduction-programming/pages/1-introduction',
-    modules: [
-      {
-        id: 'module5_1',
-        title: 'C Basics: Syntax and Data Types',
-        description: 'Get started with C programming, covering basic syntax, variables, fundamental data types, and operators.',
-        content: `### Lecture 1: Introduction to C
-        - **History of C:** Developed by Dennis Ritchie at Bell Labs in the early 1970s.
-        - **Characteristics of C:**
-          - Procedural (Imperative) language.
-          - Structured language (supports functions, blocks).
-          - Mid-level language (combines features of high-level and low-level languages).
-          - Fast and efficient.
-          - Portable (can be compiled on various platforms).
-          - Foundation for many other languages (C++, C#, Java, Python).
-        - **Setting up the C Environment:** Compiler (e.g., GCC, Clang), IDE (e.g., VS Code with C/C++ extension, Code::Blocks, Dev-C++).
-        - **Your First C Program ("Hello, World!"):**
-          \`\`\`c
-          #include <stdio.h> // Preprocessor directive to include standard input/output library
-
-          int main() { // main function - execution starts here
-              printf("Hello, World!\\n"); // printf for output, \\n for newline
-              return 0; // Indicates successful execution
-          }
-          \`\`\`
-        - **Compilation and Execution Process:** Source code (.c) → Preprocessing → Compilation (to assembly code) → Assembly (to object code .o/.obj) → Linking (with libraries) → Executable file (.exe or a.out).
-
-        ### Lecture 2: Variables, Constants, and Data Types
-        - **Variables:** Named memory locations used to store data that can change during program execution.
-          - Declaration: \`data_type variable_name;\` (e.g., \`int age;\`)
-          - Initialization: Assigning an initial value at declaration (e.g., \`int age = 30;\`) or later (\`age = 30;\`).
-          - Naming Conventions (Identifiers): Start with a letter or underscore, followed by letters, digits, or underscores. Case-sensitive. Avoid keywords.
-        - **Fundamental Data Types:**
-          - **\`int\`**: Integers (whole numbers, e.g., 5, -10). Size typically 2 or 4 bytes.
-          - **\`float\`**: Single-precision floating-point numbers (numbers with decimals, e.g., 3.14, -0.5). Size typically 4 bytes.
-          - **\`double\`**: Double-precision floating-point numbers (more precision than float). Size typically 8 bytes.
-          - **\`char\`**: Single characters (e.g., 'a', '$', '7'). Stored as integer ASCII values. Size typically 1 byte.
-          - **\`void\`**: Represents the absence of type. Used for functions that return nothing or as a generic pointer.
-        - **Type Modifiers:**
-          - **\`short\`**, **\`long\`**: Modify the size of \`int\` and \`double\` (e.g., \`long int\`, \`long double\`).
-          - **\`signed\`**, **\`unsigned\`**: Determine if a data type can hold negative values (\`signed\`, default for int/char) or only non-negative values (\`unsigned\`).
-        - **Constants:** Values that do not change during program execution.
-          - **\`const\` keyword:** \`const float PI = 3.14159f;\` (Typed constant)
-          - **\`#define\` preprocessor directive:** \`#define PI 3.14159\` (Symbolic constant, text replacement)
-
-        ### Lecture 3: Basic Input and Output
-        - **Output with \`printf()\`:**
-          - Prints formatted output to the console.
-          - Syntax: \`printf("format string", arg1, arg2, ...);\`
-          - **Format Specifiers:**
-            - \`%d\` or \`%i\` for integers (\`int\`)
-            - \`%f\` for floating-point numbers (\`float\`, \`double\`)
-            - \`%c\` for characters (\`char\`)
-            - \`%s\` for strings (character arrays, covered later)
-            - \`%p\` for pointers (addresses)
-          - Example: \`int num = 10; printf("Number is: %d\\n", num);\`
-        - **Input with \`scanf()\`:**
-          - Reads formatted input from the console.
-          - Syntax: \`scanf("format string", &var1, &var2, ...);\`
-          - **Important:** Use the address-of operator (\`&\`) before variable names to pass their memory addresses.
-          - Example: \`int age; printf("Enter your age: "); scanf("%d", &age);\`
-          - Potential issues: Buffer overflows, input mismatches.
-
-        ### Lecture 4: Operators in C (Part 1)
-        - **Arithmetic Operators:** \`+\` (addition), \`-\` (subtraction), \`*\` (multiplication), \`/\` (division), \`%\` (modulus - remainder).
-          - Integer division truncates the decimal part. \`5 / 2\` is \`2\`.
-          - Modulus operator works only with integers.
-        - **Relational Operators:** Used for comparisons, result in 1 (true) or 0 (false).
-          - \`==\` (equal to)
-          - \`!=\` (not equal to)
-          - \`>\` (greater than)
-          - \`<\` (less than)
-          - \`>=\` (greater than or equal to)
-          - \`<=\` (less than or equal to)
-        - **Logical Operators:** Combine or modify logical expressions.
-          - \`&&\` (logical AND): True if both operands are true.
-          - \`||\` (logical OR): True if at least one operand is true.
-          - \`!\` (logical NOT): Inverts the truth value of its operand.
-          - Short-circuit evaluation: For \`&&\`, if the first operand is false, the second is not evaluated. For \`||\`, if the first is true, the second is not evaluated.
-
-        ### Lecture 5: Operators in C (Part 2)
-        - **Assignment Operators:** \`=\` (simple assignment).
-          - Compound assignment: \`+=\`, \`-=\`, \`*=\`, \`/=\`, \`%=\` (e.g., \`x += 5;\` is \`x = x + 5;\`).
-        - **Increment and Decrement Operators:** \`++\` (increment by 1), \`--\` (decrement by 1).
-          - Prefix: \`++x\` (increment, then use value).
-          - Postfix: \`x++\` (use value, then increment).
-        - **Conditional (Ternary) Operator:** \`condition ? expression1 : expression2;\`
-          - If \`condition\` is true, \`expression1\` is evaluated; otherwise, \`expression2\` is evaluated.
-          - Example: \`int max = (a > b) ? a : b;\`
-        - **\`sizeof\` Operator:** Returns the size (in bytes) of a data type or a variable.
-          - \`sizeof(int)\`, \`sizeof(variableName)\`.
-        - **Bitwise Operators:** Operate on individual bits of data.
-          - \`&\` (bitwise AND), \`|\` (bitwise OR), \`^\` (bitwise XOR)
-          - \`~\` (bitwise NOT - one's complement)
-          - \`<<\` (left shift), \`>>\` (right shift)
-        - **Operator Precedence and Associativity:** Rules that determine the order in which operators are evaluated in an expression. Use parentheses \`()\` to override default precedence or for clarity.
-
-        **Practice:**
-        1. Write a C program to take two integers as input, calculate their sum, product, and quotient, and print the results.
-        2. Write a program to convert temperature from Celsius to Fahrenheit. Formula: F = (C * 9/5) + 32.
-        3. Explore the sizes of different data types on your system using \`sizeof\`.
-        4. Write a program that uses relational and logical operators to check if a number entered by the user is within a specific range (e.g., 1 to 100).`,
-        videoUrl: 'https://www.youtube.com/embed/KJgsSFOSQv0',
-        prerequisites: [],
-        estimatedTime: '2.5 hours',
-        imageUrl: 'https://placehold.co/300x200.png',
-      },
-      {
-        id: 'module5_2',
-        title: 'Control Flow and Functions',
-        description: 'Learn about decision-making statements, looping constructs, and how to write modular code using functions in C.',
-        content: `### Lecture 1: Decision Making - Conditional Statements
-        - **\`if\` statement:** Executes a block of code if a condition is true.
-          \`\`\`c
-          if (condition) {
-              // statements to execute if condition is true
-          }
-          \`\`\`
-        - **\`if...else\` statement:** Executes one block of code if the condition is true and another block if the condition is false.
-          \`\`\`c
-          if (condition) {
-              // statements for true case
-          } else {
-              // statements for false case
-          }
-          \`\`\`
-        - **Nested \`if...else\`:** An \`if\` or \`else\` block can contain another \`if...else\` statement.
-        - **\`else if\` Ladder (Cascaded \`if\`):** Used to choose one block of code from multiple conditions.
-          \`\`\`c
-          if (condition1) {
-              // statements for condition1
-          } else if (condition2) {
-              // statements for condition2
-          } else {
-              // statements if no conditions are met
-          }
-          \`\`\`
-        - **\`switch\` statement:** An alternative to long \`else if\` ladders for checking a variable against multiple constant integer or character values.
-          \`\`\`c
-          switch (expression) {
-              case constant1:
-                  // statements
-                  break; // Important to prevent fall-through
-              case constant2:
-                  // statements
-                  break;
-              default: // Optional: if no case matches
-                  // statements
-          }
-          \`\`\`
-        - **\`goto\` statement:** (Generally discouraged as it can lead to unstructured code - "spaghetti code"). Transfers control unconditionally to a labeled statement.
-
-        ### Lecture 2: Looping Constructs (Iteration)
-        - **\`for\` loop:** Used when the number of iterations is known or can be determined beforehand.
-          - Syntax: \`for (initialization; condition; increment/decrement) { /* loop body */ }\`
-          - Example: \`for (int i = 0; i < 5; i++) { printf("%d\\n", i); }\`
-        - **\`while\` loop:** Used when the number of iterations is not known beforehand; loop continues as long as the condition is true. (Entry-controlled loop).
-          - Syntax: \`while (condition) { /* loop body */ }\`
-          - Example: \`int i = 0; while (i < 5) { printf("%d\\n", i); i++; }\`
-        - **\`do...while\` loop:** Similar to \`while\`, but the loop body is executed at least once before the condition is checked. (Exit-controlled loop).
-          - Syntax: \`do { /* loop body */ } while (condition);\`
-          - Example: \`int i = 0; do { printf("%d\\n", i); i++; } while (i < 0);\` (Prints 0 once)
-        - **\`break\` statement:** Terminates the innermost loop (\`for\`, \`while\`, \`do...while\`) or \`switch\` statement immediately.
-        - **\`continue\` statement:** Skips the current iteration of the loop and proceeds to the next iteration.
-        - **Nested loops:** A loop inside another loop.
-
-        ### Lecture 3: Introduction to Functions in C
-        - **What is a function?** A self-contained block of statements that performs a specific task.
-        - **Advantages of using functions:**
-          - Modularity: Breaks down complex problems into smaller, manageable parts.
-          - Reusability: Write code once and use it multiple times.
-          - Readability: Makes code easier to understand and maintain.
-          - Abstraction: Hides implementation details.
-        - **Function Components:**
-          - **Function Declaration (Prototype):** Tells the compiler about the function's name, return type, and parameters. Usually placed before \`main()\` or in a header file.
-            Syntax: \`return_type function_name(parameter_list);\`
-            Example: \`int add(int a, int b);\`
-          - **Function Definition:** Provides the actual body of the function.
-            Syntax:
-            \`\`\`c
-            return_type function_name(parameter_list) {
-                // function body - statements
-                return value; // if return_type is not void
-            }
-            \`\`\`
-            Example: \`int add(int a, int b) { return a + b; }\`
-          - **Function Call:** Invokes the function to execute its code.
-            Example: \`int sum = add(10, 20);\`
-
-        ### Lecture 4: Function Parameters and Return Values
-        - **Parameters (Formal Parameters):** Variables listed in the function definition.
-        - **Arguments (Actual Parameters):** Values passed to the function when it is called.
-        - **Call by Value:** The default mechanism in C. A copy of the argument's value is passed to the function. Changes made to the parameter inside the function do not affect the original argument.
-        - **Return Values:** A function can return a single value to the caller using the \`return\` statement. The data type of the returned value must match the function's declared \`return_type\`.
-        - If a function doesn't return a value, its \`return_type\` is \`void\`. A \`void\` function can still use \`return;\` without a value to exit early.
-
-        ### Lecture 5: Recursion
-        - **Definition:** A function that calls itself, either directly or indirectly.
-        - **Base Case:** A condition that stops the recursion (essential to prevent infinite recursion and stack overflow).
-        - **Recursive Step:** The part of the function that performs the recursion.
-        - Example: Factorial calculation.
-          \`\`\`c
-          int factorial(int n) {
-              if (n == 0 || n == 1) { // Base case
-                  return 1;
-              } else { // Recursive step
-                  return n * factorial(n - 1);
-              }
-          }
-          \`\`\`
-        - Pros: Elegant solutions for problems that are naturally recursive (e.g., tree traversals, some mathematical functions).
-        - Cons: Can be less efficient (due to function call overhead) and harder to debug than iterative solutions for some problems. Can lead to stack overflow if recursion is too deep.
-
-        ### Lecture 6: Storage Classes
-        - Determine the scope, lifetime, and storage location of variables.
-        - **\`auto\` (Automatic):** Default for local variables declared inside a function. Stored on the stack. Lifetime is within the block they are defined.
-        - **\`extern\` (External):** Used to declare a global variable that is defined elsewhere (often in another file). Extends visibility.
-        - **\`static\`:**
-          - **Static Local Variables:** Retain their value between function calls. Stored in static memory. Lifetime is the entire program execution. Scope is local to the function.
-          - **Static Global Variables:** Scope is limited to the file in which they are declared.
-        - **\`register\`:** Suggests to the compiler that the variable should be stored in a CPU register for faster access. Compiler may ignore this hint. Cannot take the address (\`&\`) of a register variable.
-
-        **Practice:**
-        1. Write a C program to find the largest of three numbers using \`if...else if...else\`.
-        2. Write a program to print the multiplication table of a number entered by the user using a \`for\` loop.
-        3. Create a function that calculates the area of a circle and returns it. Call this function from \`main()\`.
-        4. Write a recursive function to calculate the sum of the first N natural numbers.
-        5. Experiment with static local variables to count how many times a function has been called.`,
-        prerequisites: ['module5_1'],
-        estimatedTime: '3 hours',
-        imageUrl: 'https://placehold.co/300x200.png',
-      },
-      {
-        id: 'module5_3',
-        title: 'Arrays and Strings in C',
-        description: 'Learn to work with arrays for storing collections of similar data types and understand how strings are represented and manipulated as character arrays in C.',
-        content: `Arrays allow you to store multiple items of the same data type under a single variable name. Strings in C are a special kind of character array.
-
-        ### Lecture 1: Introduction to Arrays
-        - **Definition:** An array is a fixed-size, sequential collection of elements of the same data type.
-        - **Declaration:** \`data_type array_name[array_size];\`
-          Example: \`int numbers[10];\` (an array named 'numbers' that can hold 10 integers)
-        - **Initialization:**
-          - At declaration: \`int marks[5] = {90, 85, 78, 92, 88};\`
-          - Partial initialization: \`int data[5] = {1, 2};\` (remaining elements initialized to 0 for static/global arrays, garbage for auto arrays)
-          - Size can be omitted if initialized at declaration: \`int values[] = {10, 20, 30};\` (compiler determines size)
-        - **Accessing Array Elements:** Using an index (subscript), which starts from 0.
-          - \`array_name[index]\`
-          - Example: \`numbers[0]\` (first element), \`numbers[9]\` (last element for an array of size 10).
-        - **Memory Representation:** Array elements are stored in contiguous memory locations.
-
-        ### Lecture 2: Processing Arrays
-        - Iterating through arrays using loops (typically \`for\` loops).
-        - Reading data into an array.
-        - Printing array elements.
-        - Finding sum, average, max, min in an array.
-        - **Important Note:** C does not perform bounds checking for arrays. Accessing an element outside the valid index range (e.g., \`numbers[10]\` for an array of size 10) leads to undefined behavior (can corrupt data or crash the program).
-
-        ### Lecture 3: Multidimensional Arrays
-        - Arrays of arrays. Most common is the 2D array (matrix/table).
-        - **Declaration:** \`data_type array_name[rows][columns];\`
-          Example: \`int matrix[3][4];\` (a 3x4 matrix)
-        - **Initialization:**
-          \`\`\`c
-          int table[2][3] = {
-              {1, 2, 3},  // row 0
-              {4, 5, 6}   // row 1
-          };
-          \`\`\`
-        - **Accessing Elements:** \`array_name[rowIndex][columnIndex]\`
-          Example: \`matrix[1][2]\`
-        - Processing 2D arrays using nested loops.
-
-        ### Lecture 4: Introduction to Strings in C
-        - **Strings as Character Arrays:** In C, a string is an array of characters terminated by a null character \`'\\0'\`.
-        - **Declaration and Initialization:**
-          - \`char str[20];\` (can hold up to 19 characters + null terminator)
-          - \`char greeting[] = "Hello";\` (compiler adds \`'\\0'\` automatically, size is 6)
-          - \`char name[10] = {'J', 'o', 'h', 'n', '\\0'};\`
-        - The null terminator \`'\\0'\` is crucial for string functions to know where the string ends.
-
-        ### Lecture 5: Reading and Writing Strings
-        - **Using \`printf()\` with \`%s\`:**
-          \`char city[] = "London"; printf("City: %s\\n", city);\`
-        - **Using \`scanf()\` with \`%s\`:**
-          \`char name[50]; printf("Enter name: "); scanf("%s", name);\`
-          - **Caution:** \`scanf("%s", ...)\` reads until the first whitespace character. It can also cause buffer overflows if the input string is larger than the array.
-        - **Using \`gets()\` (Dangerous - Avoid):** Reads a line of text, including spaces, until a newline. Prone to buffer overflows. **Do not use \`gets()\`**.
-        - **Using \`fgets()\` (Safer):** Reads a line of text, up to a specified number of characters or until a newline. Safer alternative to \`gets()\`.
-          \`char line[100]; fgets(line, sizeof(line), stdin);\` (\`stdin\` for standard input)
-          \`fgets\` includes the newline character if it fits, which might need to be removed.
-        - **Using \`puts()\`:** Prints a string followed by a newline.
-          \`puts(city);\`
-
-        ### Lecture 6: Common String Manipulation Functions (from \`<string.h>\`)
-        - Include the header file: \`#include <string.h>\`
-        - **\`strlen(str)\`:** Returns the length of the string (excluding the null terminator).
-        - **\`strcpy(dest, src)\`:** Copies string \`src\` to \`dest\` (including \`'\\0'\`). Potentially unsafe if \`dest\` is too small.
-        - **\`strncpy(dest, src, n)\`:** Safer version, copies at most \`n\` characters. May not null-terminate if \`src\` length is >= \`n\`.
-        - **\`strcat(dest, src)\`:** Appends string \`src\` to the end of \`dest\`. \`dest\` must have enough space.
-        - **\`strncat(dest, src, n)\`:** Appends at most \`n\` characters from \`src\` to \`dest\`, plus a null terminator.
-        - **\`strcmp(str1, str2)\`:** Compares two strings lexicographically.
-          - Returns 0 if \`str1 == str2\`.
-          - Returns < 0 if \`str1 < str2\`.
-          - Returns > 0 if \`str1 > str2\`.
-        - **\`strchr(str, ch)\`:** Finds the first occurrence of character \`ch\` in string \`str\`. Returns a pointer to it or NULL.
-        - **\`strstr(haystack, needle)\`:** Finds the first occurrence of string \`needle\` in string \`haystack\`. Returns a pointer to it or NULL.
-
-        **Practice:**
-        1. Write a program to read 5 integers into an array and print them in reverse order.
-        2. Create a 2D array to store a 3x3 matrix, read values from the user, and print the matrix.
-        3. Write a program to read a string from the user and count the number of vowels in it.
-        4. Implement a function that checks if a given string is a palindrome.
-        5. Use string functions to concatenate two strings entered by the user.`,
-        prerequisites: ['module5_2'],
-        estimatedTime: '3 hours',
-        imageUrl: 'https://placehold.co/300x200.png',
-      },
-      {
-        id: 'module5_4',
-        title: 'Pointers in C',
-        description: 'Understand the powerful concept of pointers, how to declare and use them, pointer arithmetic, and their relationship with arrays and functions.',
-        content: `Pointers are one of the most powerful and distinctive features of C. They allow for direct memory manipulation and are essential for many advanced programming tasks.
-
-        ### Lecture 1: Introduction to Pointers
-        - **What is a Pointer?** A pointer is a variable that stores the memory address of another variable.
-        - **Memory Addresses:** Every variable in C has a memory address.
-        - **Declaring Pointers:** \`data_type *pointer_name;\`
-          - The \`data_type\` specifies the type of the variable whose address the pointer will hold.
-          - The asterisk \`*\` indicates that \`pointer_name\` is a pointer.
-          - Examples: \`int *p_num;\` (pointer to an integer), \`char *p_char;\` (pointer to a character).
-        - **The Address-of Operator (\`&\`):** Returns the memory address of a variable.
-          \`int num = 10; p_num = &num;\` (p_num now holds the address of num)
-        - **The Dereference Operator (\`*\`) (Indirection Operator):** Accesses the value stored at the address pointed to by a pointer.
-          \`printf("Value of num: %d\\n", *p_num);\` (Prints 10)
-          \`*p_num = 20;\` (Changes the value of \`num\` to 20 through the pointer)
-        - **Null Pointers:** A pointer that does not point to any valid memory location. Initialized with \`NULL\` (a macro usually defined as \`(void*)0\`). Good practice to initialize pointers to NULL if not pointing to a valid address.
-          \`int *ptr = NULL;\`
-
-        ### Lecture 2: Pointer Arithmetic
-        - When an arithmetic operation is performed on a pointer, it is automatically scaled by the size of the data type it points to.
-        - **Incrementing/Decrementing Pointers:**
-          - \`ptr++\` moves the pointer to the next memory location of its base type (e.g., if \`ptr\` is an \`int *\`, \`ptr++\` moves it forward by \`sizeof(int)\` bytes).
-          - \`ptr--\` moves it backward.
-        - **Adding/Subtracting an Integer to/from a Pointer:**
-          - \`ptr + n\` results in an address \`n * sizeof(base_type)\` bytes beyond \`ptr\`.
-        - **Subtracting Two Pointers (of the same type):** Gives the number of elements of that type between the two addresses.
-        - **Comparison of Pointers:** Pointers can be compared using relational operators (\`==\`, \`!=\`, \`<\`, \`>\`, \`<=\`, \`>=\`), typically used for pointers pointing to elements within the same array.
-        - **Void Pointers (\`void *\`):** A generic pointer that can point to any data type. Cannot be dereferenced directly; must be cast to a specific type first. Useful for writing generic functions.
-
-        ### Lecture 3: Pointers and Arrays
-        - **Relationship:** An array name, in most contexts, decays into a pointer to its first element.
-          \`int arr[5] = {1, 2, 3, 4, 5};\`
-          \`int *ptr = arr;\` (is equivalent to \`int *ptr = &arr[0];\`)
-        - **Accessing Array Elements using Pointers:**
-          - \`*(arr + i)\` is equivalent to \`arr[i]\`.
-          - \`*(ptr + i)\` is equivalent to \`ptr[i]\`.
-        - Iterating through an array using a pointer:
-          \`\`\`c
-          int *p;
-          for (p = arr; p < arr + 5; p++) {
-              printf("%d ", *p);
-          }
-          \`\`\`
-
-        ### Lecture 4: Pointers and Strings (Character Arrays)
-        - A string literal (e.g., \`"Hello"\`) is treated as a pointer to its first character (often stored in a read-only memory section).
-        - \`char *str_ptr = "World";\` (str_ptr points to 'W'. Modifying string literals through such pointers leads to undefined behavior).
-        - Contrast with \`char char_array[] = "World";\` (char_array is an array, its content can be modified).
-        - Using pointers to iterate through strings.
-
-        ### Lecture 5: Pointers and Functions
-        - **Passing Pointers to Functions (Call by Reference):**
-          - Allows a function to modify the original variable passed as an argument.
-          - Example: A swap function.
-            \`\`\`c
-            void swap(int *a, int *b) {
-                int temp = *a;
-                *a = *b;
-                *b = temp;
-            }
-            // In main: swap(&x, &y);
-            \`\`\`
-        - **Functions Returning Pointers:** A function can return a pointer.
-          - Be careful not to return a pointer to a local variable of the function, as it will go out of scope. Return pointers to static local variables, dynamically allocated memory, or parameters passed in.
-
-        ### Lecture 6: Array of Pointers
-        - An array whose elements are pointers.
-        - Example: An array of strings (where each string is a character pointer).
-          \`char *names[] = {"Alice", "Bob", "Charlie"};\`
-
-        ### Lecture 7: Pointer to Pointer (Double Pointer)
-        - A pointer that stores the address of another pointer.
-        - Declaration: \`data_type **pptr;\`
-          \`int x = 10; int *ptr = &x; int **pptr = &ptr;\`
-          \`*pptr\` gives the value of \`ptr\` (address of \`x\`).
-          \`**pptr\` gives the value of \`x\` (10).
-        - Use cases: Modifying a pointer inside a function, dynamic allocation of 2D arrays.
-
-        ### Lecture 8: Dynamic Memory Allocation (from \`<stdlib.h>\`)
-        - Allocating memory at runtime from the heap.
-        - **\`malloc(size_t size)\`:** Allocates a block of \`size\` bytes. Returns a \`void*\` to the beginning of the block, or NULL if allocation fails. Memory is not initialized.
-          \`int *arr = (int*) malloc(5 * sizeof(int));\`
-        - **\`calloc(size_t num, size_t size)\`:** Allocates memory for an array of \`num\` elements, each of \`size\` bytes. Initializes allocated memory to zero. Returns \`void*\`.
-        - **\`realloc(void *ptr, size_t new_size)\`:** Changes the size of the memory block pointed to by \`ptr\`.
-        - **\`free(void *ptr)\`:** Deallocates the memory previously allocated by \`malloc\`, \`calloc\`, or \`realloc\`. Essential to prevent memory leaks.
-        - Always check if \`malloc\`/\`calloc\` return NULL.
-
-        **Practice:**
-        1. Write a program that declares an integer, a float, and a char. Declare pointers to each, assign addresses, and print both the addresses and the values using pointers.
-        2. Implement a function that takes an array and its size as input and uses pointers to find the sum of its elements.
-        3. Write a function that swaps two float numbers using pointers.
-        4. Dynamically allocate memory for an array of N integers (N entered by user), read values, print them, and then free the memory.
-        5. Create an array of character pointers to store 3 names and print them.`,
-        prerequisites: ['module5_3'],
-        estimatedTime: '3.5 hours',
-        imageUrl: 'https://placehold.co/300x200.png',
-      },
-      {
-        id: 'module5_5',
-        title: 'Structures and Unions in C',
-        description: 'Learn about user-defined data types like structures for grouping related data items and unions for storing different data types in the same memory location.',
-        content: `Structures and unions allow you to create custom data types to better organize complex data.
-
-        ### Lecture 1: Introduction to Structures
-        - **What is a Structure?** A user-defined data type in C that allows you to group items of possibly different data types under a single name.
-        - **Defining a Structure:** Using the \`struct\` keyword.
-          \`\`\`c
-          struct Student {
-              char name[50];
-              int rollNumber;
-              float marks;
-          }; // Don't forget the semicolon
-          \`\`\`
-        - **Declaring Structure Variables:**
-          - \`struct Student s1, s2;\`
-          - Can also be done with definition:
-            \`\`\`c
-            struct Point {
-                int x;
-                int y;
-            } p1, p2;
-            \`\`\`
-        - **Accessing Structure Members:** Using the dot operator (\`.\`).
-          \`s1.rollNumber = 101; strcpy(s1.name, "Alice"); s1.marks = 85.5f;\`
-        - **Initializing Structures:**
-          - \`struct Student s3 = {"Bob", 102, 90.0f};\` (Order matters)
-          - Designated initializers (C99+): \`struct Student s4 = {.name = "Charlie", .marks = 75.5f, .rollNumber = 103};\`
-
-        ### Lecture 2: Arrays of Structures
-        - You can create an array where each element is a structure.
-        - Declaration: \`struct Student class_record[60];\`
-        - Accessing: \`class_record[0].rollNumber = 1;\`
-        - Useful for managing records of multiple entities.
-
-        ### Lecture 3: Pointers to Structures
-        - Declaring a pointer to a structure: \`struct Student *ptr_s;\`
-        - Assigning address: \`ptr_s = &s1;\`
-        - **Accessing Members using Pointers:**
-          - Using dereference and dot operator: \`(*ptr_s).rollNumber\` (Parentheses are important due to operator precedence).
-          - Using the arrow operator (\`->\`) (more common and readable): \`ptr_s->rollNumber\`
-        - Pointers to structures are very useful for dynamic memory allocation of structures and for passing structures to functions efficiently.
-
-        ### Lecture 4: Structures and Functions
-        - **Passing Structure Members to Functions:** Individual members can be passed like regular variables.
-        - **Passing Entire Structures to Functions (Call by Value):** A copy of the entire structure is passed. Changes inside the function don't affect the original. Can be inefficient for large structures.
-        - **Passing Pointers to Structures to Functions (Call by Reference):** More efficient. Allows the function to modify the original structure.
-          \`\`\`c
-          void printStudent(struct Student *s_ptr) {
-              printf("Name: %s\\n", s_ptr->name);
-              printf("Roll: %d\\n", s_ptr->rollNumber);
-          }
-          // Call: printStudent(&s1);
-          \`\`\`
-        - **Functions Returning Structures or Pointers to Structures.**
-
-        ### Lecture 5: Self-Referential Structures
-        - A structure that contains a member which is a pointer to the same structure type.
-        - Essential for creating linked data structures like linked lists, trees, etc.
-          \`\`\`c
-          struct Node {
-              int data;
-              struct Node *next; // Pointer to another Node
-          };
-          \`\`\`
-
-        ### Lecture 6: Typedef for Structures
-        - Using \`typedef\` to create an alias (a new name) for a structure type, making declarations simpler.
-          \`\`\`c
-          typedef struct Point {
-              int x;
-              int y;
-          } Point_t; // Point_t is now an alias for "struct Point"
-
-          // Now you can declare as:
-          Point_t p1, p2;
-          \`\`\`
-        - Common practice in C programming.
-
-        ### Lecture 7: Introduction to Unions
-        - **What is a Union?** A user-defined data type where all members share the same memory location.
-        - Only one member of the union can hold a value at any given time.
-        - The size of a union is the size of its largest member.
-        - **Defining a Union:** Using the \`union\` keyword.
-          \`\`\`c
-          union Data {
-              int i;
-              float f;
-              char str[20];
-          };
-          \`\`\`
-        - **Declaring Union Variables and Accessing Members:** Similar to structures (using \`.\` or \`->\`).
-          \`union Data data_item; data_item.i = 10; printf("%d\\n", data_item.i);\`
-          \`data_item.f = 220.5f; printf("%f\\n", data_item.f);\` (Now \`data_item.i\` would hold garbage or part of the float's representation).
-        - **Use Cases:** When you need to store one of several possible types in a single memory location, saving memory (e.g., interpreting the same data in different ways, data packets).
-
-        ### Lecture 8: Bit-Fields in Structures
-        - Allows you to specify the width of structure members in bits.
-        - Useful for memory-constrained environments or when dealing with hardware registers.
-          \`\`\`c
-          struct Flags {
-              unsigned int isActive : 1; // 1 bit for isActive
-              unsigned int isVisible : 1; // 1 bit for isVisible
-              unsigned int mode : 2;      // 2 bits for mode (0-3)
-          };
-          \`\`\`
-        - Bit-fields have implementation-defined aspects and can affect portability.
-
-        **Practice:**
-        1. Define a structure to store information about a book (title, author, ISBN, price). Declare a variable of this type, initialize it, and print its details.
-        2. Create an array of 3 Book structures, read data for them, and print the details of the book with the highest price.
-        3. Write a function that takes a pointer to a Book structure and prints its details.
-        4. Define a union that can store an integer, a float, or a character. Write a program to demonstrate its usage.
-        5. Explore how \`typedef\` can simplify structure declarations.`,
-        prerequisites: ['module5_4'],
         estimatedTime: '3 hours',
         imageUrl: 'https://placehold.co/300x200.png',
       },
@@ -2496,8 +1276,8 @@ const mockUser: User = {
   streak: 5,
   dailyGoal: 1, // Complete 1 module/quiz
   completedToday: 0,
-  completedModules: ['module1_1'], // Example: completed the first module of course 1
-  performanceData: { 'module1_1': 85, 'module1_2': 92 }, // Scored 85 on module1_1, 92 on module1_2
+  completedModules: ['module2_1'], // Example: completed the first module of course 2
+  performanceData: { 'module2_1': 88 }, // Scored 88 on module2_1
   dailyTimeSpent: { // Example data for the last 5 days
     '2024-07-15': 30, // 30 minutes on July 15th
     '2024-07-16': 45,
@@ -2505,7 +1285,7 @@ const mockUser: User = {
     '2024-07-18': 25,
     '2024-07-19': 70,
   },
-  enrolledCourseIds: ['course1', 'course2'], // User is enrolled in these courses by default
+  enrolledCourseIds: ['course2', 'course3'], // User is enrolled in these courses
 };
 
 export const getCourses = (): Course[] => coursesData;
@@ -2524,10 +1304,18 @@ export const getAllModules = (): Module[] => {
 export const getMockUser = (userId: string): User => {
   if (userId === mockUser.id) {
     // Return a deep copy to prevent direct mutation of mockUser or its nested objects
-    return JSON.parse(JSON.stringify(mockUser));
+    const userCopy = JSON.parse(JSON.stringify(mockUser));
+    // Ensure enrolledCourseIds is an array and has at least one course if courses exist
+    if (!Array.isArray(userCopy.enrolledCourseIds)) {
+        userCopy.enrolledCourseIds = [];
+    }
+    if (userCopy.enrolledCourseIds.length === 0 && coursesData.length > 0) {
+        userCopy.enrolledCourseIds = [coursesData[0].id];
+    }
+    return userCopy;
   }
   // Basic fallback for unknown user ID
-  return {
+  const defaultUser: User = {
     id: userId,
     name: `User ${userId}`,
     avatarUrl: 'https://placehold.co/100x100.png',
@@ -2536,10 +1324,21 @@ export const getMockUser = (userId: string): User => {
     completedToday: 0,
     completedModules: [],
     performanceData: {},
-    dailyTimeSpent: {}, // Initialize with empty object
-    enrolledCourseIds: [], // New users start with no enrollments
+    dailyTimeSpent: {},
+    enrolledCourseIds: [],
   };
+  if (coursesData.length > 0) {
+    defaultUser.enrolledCourseIds = [coursesData[0].id];
+  }
+  return defaultUser;
 };
 
 // Ensure this is a deep copy for client-side initialization to avoid shared state issues.
 export const initialMockUserForClient: User = JSON.parse(JSON.stringify(mockUser));
+// Post-processing initialMockUserForClient to ensure default enrollment if needed
+if (!Array.isArray(initialMockUserForClient.enrolledCourseIds)) {
+    initialMockUserForClient.enrolledCourseIds = [];
+}
+if (initialMockUserForClient.enrolledCourseIds.length === 0 && coursesData.length > 0) {
+    initialMockUserForClient.enrolledCourseIds = [coursesData[0].id];
+}

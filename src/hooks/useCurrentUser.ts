@@ -7,9 +7,6 @@ import { DEFAULT_MOCK_USER_ID } from '@/lib/config';
 import { useState, useCallback, useEffect } from 'react';
 import { useToast } from '@/hooks/use-toast';
 
-// In a real app, this would involve API calls and potentially a global state manager like Zustand or Context.
-// For this demo, we'll use localStorage to persist some changes across refreshes for a better UX.
-
 const LOCAL_STORAGE_KEY = 'learnBoostUser';
 
 export function useCurrentUser() {
@@ -17,17 +14,15 @@ export function useCurrentUser() {
   const { toast } = useToast();
 
   useEffect(() => {
-    // Load user from localStorage on mount
     const storedUser = localStorage.getItem(LOCAL_STORAGE_KEY);
     if (storedUser) {
       try {
         const parsedUser = JSON.parse(storedUser) as User;
-        // Basic validation, could be more robust
         if (parsedUser && parsedUser.id === DEFAULT_MOCK_USER_ID) {
-          // Ensure enrolledCourseIds is an array
-          parsedUser.enrolledCourseIds = Array.isArray(parsedUser.enrolledCourseIds) ? parsedUser.enrolledCourseIds : ['course1'];
-          if (parsedUser.enrolledCourseIds.length === 0 && getCourses().length > 0) { // Ensure default enrollment if empty
-            parsedUser.enrolledCourseIds = [getCourses()[0].id];
+          parsedUser.enrolledCourseIds = Array.isArray(parsedUser.enrolledCourseIds) ? parsedUser.enrolledCourseIds : [];
+          const availableCourses = getCourses();
+          if (parsedUser.enrolledCourseIds.length === 0 && availableCourses.length > 0) {
+            parsedUser.enrolledCourseIds = [availableCourses[0].id]; // Enroll in the first available course
           }
           setUserState(parsedUser);
           return;
@@ -36,10 +31,12 @@ export function useCurrentUser() {
         console.error("Failed to parse user from localStorage", error);
       }
     }
-    // If no valid stored user, initialize with mock data (which includes default enrollment)
-    const initialUser = getInitialUser(DEFAULT_MOCK_USER_ID);
-    if (initialUser.enrolledCourseIds.length === 0 && getCourses().length > 0) {
-        initialUser.enrolledCourseIds = [getCourses()[0].id]; // Ensure default enrollment for fresh user
+    
+    let initialUser = getInitialUser(DEFAULT_MOCK_USER_ID);
+    // Ensure default enrollment for a fresh or reset user if courses exist
+    const availableCourses = getCourses();
+    if (initialUser.enrolledCourseIds.length === 0 && availableCourses.length > 0) {
+        initialUser.enrolledCourseIds = [availableCourses[0].id];
     }
     setUserState(initialUser);
     localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(initialUser));
@@ -63,16 +60,12 @@ export function useCurrentUser() {
       let newCompletedToday = prevUser.completedToday || 0;
       let newStreak = prevUser.streak;
 
-      // Only increment completedToday and potentially streak for the first completion of this module *today*
-      // This logic is simplified; real streak logic would involve date checks.
-      if (!prevUser.completedModules.includes(moduleId)) { // If module is newly completed
+      if (!prevUser.completedModules.includes(moduleId)) { 
         newCompletedToday += 1;
         if (newCompletedToday >= prevUser.dailyGoal) {
           newStreak = (prevUser.streak || 0) + 1; 
-          // In a real app, you'd also track if daily goal was already met today to prevent multiple streak increments.
         }
       }
-
 
       const updatedUser = {
         ...prevUser,
@@ -89,7 +82,7 @@ export function useCurrentUser() {
   const enrollInCourse = useCallback((courseId: string) => {
     setUserState(prevUser => {
       if (!prevUser) return null;
-      if (prevUser.enrolledCourseIds.includes(courseId)) return prevUser; // Already enrolled
+      if (prevUser.enrolledCourseIds.includes(courseId)) return prevUser;
 
       const updatedUser = {
         ...prevUser,
@@ -121,12 +114,11 @@ export function useCurrentUser() {
     });
   }, [toast]);
 
-
   const resetProgress = useCallback(() => {
     const pristineUser = getInitialUser(DEFAULT_MOCK_USER_ID);
-     // Ensure default enrollment on reset if list is empty
-    if (pristineUser.enrolledCourseIds.length === 0 && getCourses().length > 0) {
-        pristineUser.enrolledCourseIds = [getCourses()[0].id];
+    const availableCourses = getCourses();
+    if (pristineUser.enrolledCourseIds.length === 0 && availableCourses.length > 0) {
+        pristineUser.enrolledCourseIds = [availableCourses[0].id];
     }
     setUserState(pristineUser);
     localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(pristineUser));

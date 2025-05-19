@@ -1,7 +1,7 @@
 
 "use client";
 
-import type { AiQuizQuestion } from '@/lib/types';
+import type { AiQuizQuestion, Module } from '@/lib/types'; // Added Module type
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
@@ -13,17 +13,19 @@ import { useCurrentUser } from '@/hooks/useCurrentUser';
 import { suggestSupplementaryContent, type SuggestSupplementaryContentInput, type SuggestSupplementaryContentOutput } from '@/ai/flows/suggest-supplementary-content';
 import { useToast } from '@/hooks/use-toast';
 import { Alert, AlertDescription } from '@/components/ui/alert';
+import Link from 'next/link'; // For rendering links in suggestions
 
 interface QuizPlayerProps {
   moduleId: string;
   moduleTitle: string;
   moduleContent: string;
+  moduleVideoUrls?: string[]; // Added to receive video URLs
   questions: AiQuizQuestion[];
   onQuizComplete: (score: number, correctAnswers: number, totalQuestions: number) => void;
-  onRetake: () => void; // Callback to reset QuizGeneratorClient state
+  onRetake: () => void; 
 }
 
-export default function QuizPlayer({ moduleId, moduleTitle, moduleContent, questions, onQuizComplete, onRetake }: QuizPlayerProps) {
+export default function QuizPlayer({ moduleId, moduleTitle, moduleContent, moduleVideoUrls, questions, onQuizComplete, onRetake }: QuizPlayerProps) {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
   const [showFeedback, setShowFeedback] = useState(false);
@@ -41,7 +43,6 @@ export default function QuizPlayer({ moduleId, moduleTitle, moduleContent, quest
   const { toast } = useToast();
 
   useEffect(() => {
-    // Reset state if questions change (e.g., new quiz generated)
     setCurrentQuestionIndex(0);
     setSelectedAnswer(null);
     setShowFeedback(false);
@@ -87,9 +88,9 @@ export default function QuizPlayer({ moduleId, moduleTitle, moduleContent, quest
     try {
       const input: SuggestSupplementaryContentInput = {
         moduleTitle: moduleTitle,
-        // Summarize module content to avoid overly long prompts if necessary
         moduleContentSummary: moduleContent.substring(0, 1000) + (moduleContent.length > 1000 ? '...' : ''),
         quizScore: finalScore,
+        moduleVideoUrls: moduleVideoUrls || [], // Pass video URLs
       };
       const suggestion = await suggestSupplementaryContent(input);
       setSupplementaryContent(suggestion);
@@ -126,7 +127,29 @@ export default function QuizPlayer({ moduleId, moduleTitle, moduleContent, quest
   };
   
   const handleRetakeQuiz = () => {
-    onRetake(); // This will trigger reset in QuizGeneratorClient, leading to useEffect hook here
+    onRetake(); 
+  };
+
+  const renderSuggestedAction = (action: string) => {
+    const urlRegex = /(https?:\/\/[^\s]+)/g;
+    if (action.startsWith("Watch the module video: ") || action.startsWith("Search on YouTube for") || urlRegex.test(action)) {
+        const match = action.match(urlRegex);
+        if (match && match[0]) {
+            const url = match[0];
+            const preText = action.substring(0, action.indexOf(url));
+            const postText = action.substring(action.indexOf(url) + url.length);
+             return (
+                <>
+                    {preText}
+                    <Link href={url} target="_blank" rel="noopener noreferrer" className="text-primary underline hover:text-primary/80">
+                        {url}
+                    </Link>
+                    {postText}
+                </>
+            );
+        }
+    }
+    return action;
   };
 
 
@@ -180,7 +203,7 @@ export default function QuizPlayer({ moduleId, moduleTitle, moduleContent, quest
         {supplementaryError && !isSupplementaryLoading && (
           <Alert variant="destructive">
             <AlertTriangle className="h-4 w-4" />
-            <CardTitle className="text-destructive">Suggestion Error</CardTitle>
+            <CardTitle className="text-destructive">Suggestion Error</CardTitle> {/* Changed to use CardTitle for consistency, or AlertTitle */}
             <AlertDescription>{supplementaryError}</AlertDescription>
           </Alert>
         )}
@@ -193,7 +216,7 @@ export default function QuizPlayer({ moduleId, moduleTitle, moduleContent, quest
             <CardContent className="space-y-2">
               <p className="font-semibold text-primary">{supplementaryContent.suggestedTopic}</p>
               <p className="text-sm text-muted-foreground"><span className="font-medium">Why?</span> {supplementaryContent.reasoning}</p>
-              <p className="text-sm"><span className="font-medium">Try this:</span> {supplementaryContent.suggestedAction}</p>
+              <p className="text-sm"><span className="font-medium">Try this:</span> {renderSuggestedAction(supplementaryContent.suggestedAction)}</p>
             </CardContent>
              <CardFooter>
                 <p className="text-xs text-muted-foreground italic">Suggestion based on your score of {finalScorePercentage.toFixed(0)}% for "{moduleTitle}".</p>
