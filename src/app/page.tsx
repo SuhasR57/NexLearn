@@ -62,7 +62,7 @@ export default function HomePage() {
         <div className="container relative z-10 mx-auto px-4">
           <Zap className="mx-auto h-16 w-16 text-primary mb-6 animate-in fade-in zoom-in-50 delay-200 duration-700" />
           <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-6 animate-in fade-in slide-in-from-bottom-12 delay-300 duration-700">
-            NexLearn: <span className="text-primary">Intelligent Learning</span>, Personalized For You.
+            NextLearn: <span className="text-primary">Intelligent Learning</span>, Personalized For You.
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 animate-in fade-in slide-in-from-bottom-10 delay-400 duration-700">
             Elevate your skills with our adaptive MOOC platform. Experience progressive content unlocking, AI-generated quizzes, study streaks, and personalized recommendations designed to maximize your course completion and understanding.
@@ -156,7 +156,7 @@ export default function HomePage() {
         <div className="container mx-auto px-4 text-center animate-in fade-in zoom-in-90 duration-700 ease-out">
           <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-6">Ready to Start Your Learning Adventure?</h2>
           <p className="text-lg text-muted-foreground max-w-lg mx-auto mb-8">
-            Join NexLearn today and transform the way you learn.
+            Join NextLearn today and transform the way you learn.
           </p>
           <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground shadow-xl transform hover:scale-105 transition-transform">
             <Link href="/courses">
