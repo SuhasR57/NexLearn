@@ -97,11 +97,11 @@ export default function ProfilePage() {
             <AvatarImage src={user.avatarUrl} alt={user.name} data-ai-hint="profile person" />
             <AvatarFallback className="text-4xl">{user.name?.[0]?.toUpperCase() ?? 'U'}</AvatarFallback>
           </Avatar>
-          <CardTitle className="text-3xl font-bold">{user.name}</CardTitle>
-          <CardDescription className="text-lg text-muted-foreground">Learner Profile</CardDescription>
+          <CardTitle className="text-2xl md:text-3xl font-bold">{user.name}</CardTitle>
+          <CardDescription className="text-md md:text-lg text-muted-foreground">Learner Profile</CardDescription>
         </CardHeader>
-        <CardContent className="p-6 space-y-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <CardContent className="p-4 sm:p-6 space-y-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <InfoCard icon={<Flame className="text-orange-500" />} title="Study Streak" value={`${user.streak} Days`} />
             <InfoCard icon={<CheckCircle2 className="text-accent" />} title="Modules Completed" value={user.completedModules.length.toString()} />
           </div>

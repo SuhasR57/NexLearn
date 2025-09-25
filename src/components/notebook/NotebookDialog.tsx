@@ -90,7 +90,7 @@ export default function NotebookDialog({ isOpen, onOpenChange }: NotebookDialogP
   return (
     <Card
       ref={cardRef}
-      className="fixed w-[350px] h-[450px] shadow-xl flex flex-col bg-card border border-border"
+      className="fixed w-[90vw] max-w-[350px] h-[450px] shadow-xl flex flex-col bg-card border border-border"
       style={{
         top: `${position.y}px`,
         left: `${position.x}px`,

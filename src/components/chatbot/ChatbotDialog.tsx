@@ -144,7 +144,7 @@ export default function ChatbotDialog({ isOpen, onOpenChange }: ChatbotDialogPro
   return (
     <Card
       ref={cardRef}
-      className="fixed w-[400px] h-[550px] shadow-xl flex flex-col bg-card border border-border z-50"
+      className="fixed w-[90vw] max-w-[400px] h-[550px] shadow-xl flex flex-col bg-card border border-border z-50"
       style={{
         top: `${position.y}px`,
         left: `${position.x}px`,

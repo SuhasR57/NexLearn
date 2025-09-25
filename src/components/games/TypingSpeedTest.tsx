@@ -141,7 +141,7 @@ export default function TypingSpeedTest() {
   return (
     <Card className="shadow-lg w-full">
       <CardHeader>
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between flex-wrap gap-2">
             <CardTitle className="text-xl flex items-center gap-2">
                 <Type className="h-6 w-6 text-primary" />
                 Typing Speed Challenge
@@ -158,7 +158,7 @@ export default function TypingSpeedTest() {
       <CardContent className="space-y-6">
         <div 
             className={cn(
-                "p-4 border rounded-md text-lg select-none min-h-[6em] leading-relaxed tracking-wide",
+                "p-4 border rounded-md text-lg select-none min-h-[4em] sm:min-h-[6em] leading-relaxed tracking-wide",
                 (!gameActive && !results) || !textToType ? "bg-secondary/50 filter blur-sm" : "bg-background"
             )}
             aria-hidden={(!gameActive && !results) || !textToType}

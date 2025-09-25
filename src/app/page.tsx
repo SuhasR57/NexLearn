@@ -55,16 +55,16 @@ export default function HomePage() {
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
-      <section className="relative py-20 md:py-32 bg-gradient-to-br from-primary/5 via-background to-background text-center animate-in fade-in duration-1000 ease-out">
+      <section className="relative py-16 md:py-24 bg-gradient-to-br from-primary/5 via-background to-background text-center animate-in fade-in duration-1000 ease-out">
         <div className="absolute inset-0 opacity-50 overflow-hidden">
           {/* Optional subtle background pattern or image here */}
         </div>
         <div className="container relative z-10 mx-auto px-4">
-          <Zap className="mx-auto h-16 w-16 text-primary mb-6 animate-in fade-in zoom-in-50 delay-200 duration-700" />
-          <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-6 animate-in fade-in slide-in-from-bottom-12 delay-300 duration-700">
+          <Zap className="mx-auto h-12 w-12 md:h-16 md:w-16 text-primary mb-4 md:mb-6 animate-in fade-in zoom-in-50 delay-200 duration-700" />
+          <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6 animate-in fade-in slide-in-from-bottom-12 delay-300 duration-700">
             NextLearn: <span className="text-primary">Intelligent Learning</span>, Personalized For You.
           </h1>
-          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 animate-in fade-in slide-in-from-bottom-10 delay-400 duration-700">
+          <p className="text-md md:text-lg text-muted-foreground max-w-2xl mx-auto mb-10 animate-in fade-in slide-in-from-bottom-10 delay-400 duration-700">
             Elevate your skills with our adaptive MOOC platform. Experience progressive content unlocking, AI-generated quizzes, study streaks, and personalized recommendations designed to maximize your course completion and understanding.
           </p>
           <div className="animate-in fade-in slide-in-from-bottom-8 delay-500 duration-700">

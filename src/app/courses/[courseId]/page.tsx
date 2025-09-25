@@ -86,7 +86,7 @@ export default function CourseDetailPage() {
 
       <div className="grid md:grid-cols-3 gap-8 items-start">
         <div className="md:col-span-2 space-y-4">
-          <h1 className="text-4xl font-bold tracking-tight">{course.title}</h1>
+          <h1 className="text-3xl md:text-4xl font-bold tracking-tight">{course.title}</h1>
           <p className="text-lg text-muted-foreground">{course.description}</p>
           {course.openStaxBookUrl && (
             <Button asChild variant="outline" className="mt-2">
@@ -97,14 +97,14 @@ export default function CourseDetailPage() {
             </Button>
           )}
         </div>
-        <div className="md:col-span-1">
+        <div className="md:col-span-1 md:order-first">
           {course.imageUrl ? (
             <Image
               src={course.imageUrl}
               alt={course.title}
               width={600}
               height={400}
-              className="rounded-lg shadow-md object-cover aspect-[3/2]"
+              className="rounded-lg shadow-md object-cover aspect-[3/2] w-full"
               data-ai-hint="education online course"
             />
           ) : (
