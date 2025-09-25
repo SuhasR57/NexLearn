@@ -31,22 +31,7 @@ const isSolvable = (tiles: number[]): boolean => {
 };
 
 const shuffleTiles = (tiles: number[]): number[] => {
-  let shuffledTiles;
-  let attempts = 0;
-  const maxAttempts = 100; // Prevent infinite loop
-
-  do {
-    shuffledTiles = [...tiles].sort(() => Math.random() - 0.5);
-    attempts++;
-  } while (!isSolvable(shuffledTiles) && attempts < maxAttempts);
-  
-  if (attempts >= maxAttempts && !isSolvable(shuffledTiles)) {
-    // Fallback to a simple shuffle if a solvable one isn't found quickly (less ideal but prevents freezing)
-    // Or, for a more robust solution, implement a shuffle by performing random moves from solved state.
-    // For now, we'll accept that this might rarely produce an unsolvable puzzle if maxAttempts is hit.
-    // A better shuffle would be to make N random valid moves from the solved state.
-    // console.warn("Could not guarantee a solvable puzzle after max attempts. Using potentially unsolvable shuffle.");
-    // A simple shuffle by random moves is more robust:
+    // A better shuffle is to make N random valid moves from the solved state.
     let tempTiles = generateSolvedTiles();
     let emptyIndex = tempTiles.indexOf(EMPTY_TILE);
     for(let i = 0; i < 200; i++) { // Make 200 random moves
@@ -61,17 +46,23 @@ const shuffleTiles = (tiles: number[]): number[] => {
         [tempTiles[emptyIndex], tempTiles[randomMoveIndex]] = [tempTiles[randomMoveIndex], tempTiles[emptyIndex]];
         emptyIndex = randomMoveIndex;
     }
+    // Check if the robust shuffle accidentally solved it, if so, shuffle again slightly.
+    if(isSolved(tempTiles)){
+      return shuffleTiles(tempTiles);
+    }
     return tempTiles;
-  }
-
-  return shuffledTiles;
 };
 
 
 export default function SlidingPuzzleGame() {
-  const [tiles, setTiles] = useState<number[]>(shuffleTiles(generateSolvedTiles()));
+  const [tiles, setTiles] = useState<number[]>([]);
   const [isSolved, setIsSolved] = useState(false);
   const [moves, setMoves] = useState(0);
+
+  useEffect(() => {
+    // Initialize tiles on client-side to avoid hydration errors
+    setTiles(shuffleTiles(generateSolvedTiles()));
+  }, []);
 
   const checkWinCondition = useCallback((currentTiles: number[]) => {
     const solvedState = generateSolvedTiles();
@@ -84,7 +75,7 @@ export default function SlidingPuzzleGame() {
   }, []);
 
   useEffect(() => {
-    if (checkWinCondition(tiles)) {
+    if (tiles.length > 0 && checkWinCondition(tiles)) {
       setIsSolved(true);
     }
   }, [tiles, checkWinCondition]);
@@ -121,6 +112,10 @@ export default function SlidingPuzzleGame() {
     exit: { scale: 0.8, opacity: 0 },
   };
 
+  if(tiles.length === 0){
+    return <div className="h-96 flex items-center justify-center text-muted-foreground">Loading Puzzle...</div>;
+  }
+
   return (
     <div className="flex flex-col items-center space-y-6 p-2 sm:p-4 rounded-lg">
       <div className="flex justify-between w-full max-w-xs sm:max-w-sm text-sm mb-2">
@@ -142,18 +137,17 @@ export default function SlidingPuzzleGame() {
         </motion.div>
       ) : (
         <div 
-            className="grid gap-1 sm:gap-2 bg-muted/50 p-1 sm:p-2 rounded-md shadow-inner"
+            className="grid gap-1 sm:gap-2 bg-muted/50 p-1 sm:p-2 rounded-md shadow-inner w-full max-w-xs"
             style={{ 
                 gridTemplateColumns: `repeat(${GRID_SIZE}, minmax(0, 1fr))`,
-                width: 'clamp(240px, 100%, 360px)', // Responsive width
                 aspectRatio: '1 / 1'
             }}
         >
           <AnimatePresence>
             {tiles.map((tile, index) => (
               <motion.div
-                key={tile} // Use tile value as key for reordering animation if tiles are unique
-                layout // Animate layout changes
+                key={tile} 
+                layout 
                 variants={tileVariants}
                 initial="initial"
                 animate="animate"

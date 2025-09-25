@@ -21,15 +21,15 @@ export default function NotebookDialog({ isOpen, onOpenChange }: NotebookDialogP
 
   useEffect(() => {
     // Initialize position on mount (client-side only)
-     if (typeof window !== 'undefined') {
-        const initialX = window.innerWidth - 400 - 20; // 20px from right edge
+     if (typeof window !== 'undefined' && cardRef.current) {
+        const initialX = window.innerWidth - (cardRef.current.offsetWidth || 350) - 20; // 20px from right edge
         const initialY = 20; // 20px from top edge
         setPosition({ x: initialX > 0 ? initialX : 20, y: initialY });
     }
   }, [isOpen]);
 
   const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (cardRef.current) {
+    if (cardRef.current && (e.target as HTMLElement).closest('.drag-handle')) {
       setIsDragging(true);
       const cardRect = cardRef.current.getBoundingClientRect();
       setDragStartOffset({
@@ -92,7 +92,7 @@ export default function NotebookDialog({ isOpen, onOpenChange }: NotebookDialogP
   return (
     <Card
       ref={cardRef}
-      className="fixed w-[90vw] max-w-[350px] h-[450px] shadow-xl flex flex-col bg-card border border-border"
+      className="fixed w-[90vw] max-w-sm h-[450px] shadow-xl flex flex-col bg-card border border-border"
       style={{
         top: `${position.y}px`,
         left: `${position.x}px`,
@@ -101,7 +101,7 @@ export default function NotebookDialog({ isOpen, onOpenChange }: NotebookDialogP
       }}
     >
       <CardHeader
-        className="p-4 flex flex-row items-center justify-between space-y-0 cursor-move"
+        className="p-4 flex flex-row items-center justify-between space-y-0 cursor-move drag-handle"
         onMouseDown={handleMouseDown}
       >
         <div className="flex items-center gap-2">

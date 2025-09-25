@@ -215,11 +215,11 @@ interface InfoCardProps {
 
 function InfoCard({ icon, title, value }: InfoCardProps) {
   return (
-    <Card className="p-4 flex items-center space-x-4 bg-background hover:bg-secondary/30 transform transition-all duration-300 ease-out hover:scale-105 animate-in fade-in zoom-in-95 duration-300">
+    <Card className="p-4 flex flex-col sm:flex-row items-center space-y-2 sm:space-y-0 sm:space-x-4 bg-background hover:bg-secondary/30 transform transition-all duration-300 ease-out hover:scale-105 animate-in fade-in zoom-in-95 duration-300">
       <div className="p-3 rounded-full bg-primary/10 text-primary">
         {React.cloneElement(icon as React.ReactElement, { className: "h-6 w-6" })}
       </div>
-      <div>
+      <div className="text-center sm:text-left">
         <p className="text-sm text-muted-foreground">{title}</p>
         <p className="text-xl font-semibold">{value}</p>
       </div>

@@ -170,7 +170,7 @@ export default function ModulePage() {
       <p className="text-muted-foreground">{module.description}</p>
 
       <Tabs defaultValue={defaultTab} className="w-full">
-        <TabsList className="grid w-full grid-cols-3 mb-6 sticky top-16 bg-background/95 backdrop-blur-sm z-30 shadow-sm">
+        <TabsList className="grid w-full grid-cols-1 sm:grid-cols-3 mb-6 sticky top-16 bg-background/95 backdrop-blur-sm z-30 shadow-sm">
           <TabsTrigger value="video" disabled={!module.videoUrls || module.videoUrls.length === 0}>
             <Video className="mr-2 h-4 w-4" /> Video Lesson
           </TabsTrigger>
