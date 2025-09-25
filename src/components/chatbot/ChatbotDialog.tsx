@@ -41,13 +41,17 @@ export default function ChatbotDialog({ isOpen, onOpenChange }: ChatbotDialogPro
 
   useEffect(() => {
     // Initialize position on mount (client-side only)
-    const initialX = window.innerWidth - 420 - 20; // 400px width + 20px from right edge
-    const initialY = window.innerHeight - 570 - 20; // 550px height + 20px from bottom edge
-    setPosition({ x: initialX > 20 ? initialX : 20, y: initialY > 20 ? initialY : 20 });
+    if (typeof window !== 'undefined' && cardRef.current) {
+        const initialX = window.innerWidth - (cardRef.current.offsetWidth || 400) - 20; // 400px width + 20px from right edge
+        const initialY = window.innerHeight - (cardRef.current.offsetHeight || 550) - 20; // 550px height + 20px from bottom edge
+        setPosition({ x: initialX > 20 ? initialX : 20, y: initialY > 20 ? initialY : 20 });
+    }
 
     // Initial greeting message for chat
-    setChatMessages([{ id: 'greeting', role: 'assistant', content: "Hello! I'm NexLearn Assistant. How can I help you today?" }]);
-  }, []);
+    if (chatMessages.length === 0) {
+      setChatMessages([{ id: 'greeting', role: 'assistant', content: "Hello! I'm NexLearn Assistant. How can I help you today?" }]);
+    }
+  }, [isOpen]);
 
   const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
     if (cardRef.current && (e.target as HTMLElement).closest('.drag-handle')) {

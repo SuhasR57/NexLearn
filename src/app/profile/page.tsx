@@ -91,7 +91,7 @@ export default function ProfilePage() {
 
   return (
     <div className="container mx-auto py-8 animate-in fade-in slide-in-from-bottom-4 duration-500 ease-out">
-      <Card className="max-w-2xl mx-auto shadow-xl">
+      <Card className="max-w-3xl mx-auto shadow-xl">
         <CardHeader className="items-center text-center p-6 bg-muted/30">
           <Avatar className="h-24 w-24 mb-4 ring-4 ring-primary ring-offset-2 ring-offset-background">
             <AvatarImage src={user.avatarUrl} alt={user.name} data-ai-hint="profile person" />
@@ -119,9 +119,9 @@ export default function ProfilePage() {
                   const progress = course.modules.length > 0 ? (completedInCourse / course.modules.length) * 100 : 0;
                   return (
                     <Card key={course.id} className="p-4 shadow-sm hover:shadow-md transition-shadow">
-                      <div className="flex justify-between items-center mb-2">
+                      <div className="flex justify-between items-center mb-2 flex-wrap gap-2">
                         <Link href={`/courses/${course.id}`} className="text-md font-semibold text-primary hover:underline">{course.title}</Link>
-                        <span className="text-xs text-muted-foreground">{completedInCourse} / {course.modules.length} modules</span>
+                        <span className="text-xs text-muted-foreground shrink-0">{completedInCourse} / {course.modules.length} modules</span>
                       </div>
                       <Progress value={progress} className="h-2" />
                       <p className="text-xs text-muted-foreground mt-1 text-right">{progress.toFixed(0)}% complete</p>

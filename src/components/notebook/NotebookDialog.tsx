@@ -21,10 +21,12 @@ export default function NotebookDialog({ isOpen, onOpenChange }: NotebookDialogP
 
   useEffect(() => {
     // Initialize position on mount (client-side only)
-    const initialX = window.innerWidth - 400 - 20; // 20px from right edge
-    const initialY = 20; // 20px from top edge
-    setPosition({ x: initialX > 0 ? initialX : 20, y: initialY });
-  }, []);
+     if (typeof window !== 'undefined') {
+        const initialX = window.innerWidth - 400 - 20; // 20px from right edge
+        const initialY = 20; // 20px from top edge
+        setPosition({ x: initialX > 0 ? initialX : 20, y: initialY });
+    }
+  }, [isOpen]);
 
   const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
     if (cardRef.current) {
@@ -40,13 +42,13 @@ export default function NotebookDialog({ isOpen, onOpenChange }: NotebookDialogP
   };
 
   const handleMouseMove = useCallback((e: MouseEvent) => {
-    if (isDragging) {
+    if (isDragging && cardRef.current) {
       let newX = e.clientX - dragStartOffset.x;
       let newY = e.clientY - dragStartOffset.y;
 
-      // Keep within viewport boundaries (optional, basic implementation)
-      newX = Math.max(0, Math.min(newX, window.innerWidth - (cardRef.current?.offsetWidth || 0)));
-      newY = Math.max(0, Math.min(newY, window.innerHeight - (cardRef.current?.offsetHeight || 0)));
+      // Keep within viewport boundaries
+      newX = Math.max(0, Math.min(newX, window.innerWidth - cardRef.current.offsetWidth));
+      newY = Math.max(0, Math.min(newY, window.innerHeight - cardRef.current.offsetHeight));
       
       setPosition({ x: newX, y: newY });
     }

@@ -161,9 +161,9 @@ export default function ModulePage() {
         </BreadcrumbList>
       </Breadcrumb>
 
-      <div className="flex justify-between items-center">
-        <h1 className="text-3xl font-bold tracking-tight">{module.title}</h1>
-        <Button variant="outline" onClick={() => router.back()}>
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        <h1 className="text-2xl md:text-3xl font-bold tracking-tight">{module.title}</h1>
+        <Button variant="outline" onClick={() => router.back()} className="shrink-0">
           <ChevronLeft className="mr-2 h-4 w-4" /> Back to Course
         </Button>
       </div>
@@ -213,7 +213,7 @@ export default function ModulePage() {
         <TabsContent value="text">
           <Card className="shadow-sm animate-in fade-in slide-in-from-bottom-4 duration-500 ease-out">
             <CardHeader>
-              <div className="flex justify-between items-center">
+              <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
                 <CardTitle className="text-xl">Reading Material</CardTitle>
                 <Button 
                   onClick={handleToggleSpeech} 
@@ -228,7 +228,7 @@ export default function ModulePage() {
               </div>
             </CardHeader>
             <CardContent>
-              <div ref={contentRef} className="prose prose-sm sm:prose lg:prose-lg xl:prose-xl max-w-none dark:prose-invert whitespace-pre-line">
+              <div ref={contentRef} className="prose prose-sm sm:prose-base lg:prose-lg xl:prose-xl max-w-none dark:prose-invert whitespace-pre-line">
                 {module.content}
               </div>
             </CardContent>
