@@ -96,7 +96,7 @@ export default function HomePage() {
           <div className="text-center mb-12 md:mb-16 animate-in fade-in slide-in-from-bottom-8 duration-500 ease-out">
             <h2 className="text-3xl md:text-4xl font-bold tracking-tight">Why Choose <span className="text-primary">NexLearn</span>?</h2>
             <p className="mt-4 text-lg text-muted-foreground max-w-xl mx-auto">
-              Our platform is packed with features to help you learn effectively and stay engaged.
+              Our platform is packed with features to help students learn effectively and stay engaged.
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
