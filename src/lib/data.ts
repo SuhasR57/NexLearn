@@ -7,7 +7,7 @@ const coursesData: Course[] = [
     id: 'course2',
     title: 'Advanced English Grammar',
     description: 'Master complex grammar rules, refine your sentence structure, and elevate your writing skills to a professional level. Explores verb tenses, clauses, conjunctions, punctuation, and advanced stylistic choices for achieving sentence fluency and clarity.',
-    imageUrl: 'https://placehold.co/600x400.png',
+    imageUrl: 'https://placehold.co/600x400/3498db/ffffff?text=Grammar',
     category: 'Language Arts',
     openStaxBookUrl: 'https://openstax.org/books/writing-guide/pages/1-introduction',
     modules: [
@@ -125,13 +125,13 @@ const coursesData: Course[] = [
         4. Describe something you will be doing and something you will have completed by this time next year (Future Continuous/Perfect).
         5. Analyze a short news article or story, identifying the different verb tenses used and explaining why each tense is appropriate in its context.`,
         videoUrls: [
-          'https://www.youtube.com/embed/AEBxtn_2_bY',
+          'https://www.youtube.com/embed/a_mX-Gk2u4I',
           'https://www.youtube.com/embed/IVyWnAPmX-c',
           'https://www.youtube.com/embed/0uW1G02w_jA'
         ],
         prerequisites: [],
         estimatedTime: '2.5 hours',
-        imageUrl: 'https://placehold.co/300x200.png',
+        imageUrl: 'https://placehold.co/300x200/3498db/ffffff?text=Tenses',
       },
       {
         id: 'module2_2',
@@ -249,12 +249,12 @@ const coursesData: Course[] = [
         4. Practice using conjunctive adverbs with correct punctuation.
         5. Analyze your own writing for sentence variety and fluency, then revise it using the techniques discussed.`,
         videoUrls: [
-          'https://www.youtube.com/embed/SOkHXn35E54',
-          'https://www.youtube.com/embed/Lnou3V9r1Gg'
+          'https://www.youtube.com/embed/Lnou3V9r1Gg',
+          'https://www.youtube.com/embed/SOkHXn35E54'
         ],
         prerequisites: ['module2_1'],
         estimatedTime: '3 hours',
-        imageUrl: 'https://placehold.co/300x200.png',
+        imageUrl: 'https://placehold.co/300x200/3498db/ffffff?text=Clauses',
       },
       {
         id: 'module2_3',
@@ -324,7 +324,7 @@ const coursesData: Course[] = [
         ],
         prerequisites: ['module2_2'],
         estimatedTime: '2 hours',
-        imageUrl: 'https://placehold.co/300x200.png',
+        imageUrl: 'https://placehold.co/300x200/3498db/ffffff?text=Punctuation',
       },
       {
         id: 'module2_4',
@@ -390,7 +390,7 @@ const coursesData: Course[] = [
         ],
         prerequisites: ['module2_3'],
         estimatedTime: '3 hours',
-        imageUrl: 'https://placehold.co/300x200.png',
+        imageUrl: 'https://placehold.co/300x200/3498db/ffffff?text=Stylistics',
       },
       {
         id: 'module2_5',
@@ -460,7 +460,7 @@ const coursesData: Course[] = [
         ],
         prerequisites: ['module2_4'],
         estimatedTime: '2.5 hours',
-        imageUrl: 'https://placehold.co/300x200.png',
+        imageUrl: 'https://placehold.co/300x200/3498db/ffffff?text=Editing',
       },
     ],
   },
@@ -468,7 +468,7 @@ const coursesData: Course[] = [
     id: 'course3',
     title: 'Database Management Systems',
     description: 'Explore the core concepts of database management, including relational models, SQL, normalization, transaction management, and an introduction to NoSQL databases. Essential for developers and data analysts.',
-    imageUrl: 'https://placehold.co/600x400.png',
+    imageUrl: 'https://placehold.co/600x400/2ecc71/ffffff?text=Databases',
     category: 'Computer Science',
     openStaxBookUrl: 'https://openstax.org/books/computer-science/pages/1-introduction',
     modules: [
@@ -558,7 +558,7 @@ const coursesData: Course[] = [
         ],
         prerequisites: [],
         estimatedTime: '2 hours',
-        imageUrl: 'https://placehold.co/300x200.png',
+        imageUrl: 'https://placehold.co/300x200/2ecc71/ffffff?text=Intro+DB',
       },
       {
         id: 'module3_2',
@@ -641,7 +641,7 @@ const coursesData: Course[] = [
         ],
         prerequisites: ['module3_1'],
         estimatedTime: '3 hours',
-        imageUrl: 'https://placehold.co/300x200.png',
+        imageUrl: 'https://placehold.co/300x200/2ecc71/ffffff?text=Adv+SQL',
       },
       {
         id: 'module3_3',
@@ -710,7 +710,7 @@ const coursesData: Course[] = [
         ],
         prerequisites: ['module3_2'],
         estimatedTime: '3.5 hours',
-        imageUrl: 'https://placehold.co/300x200.png',
+        imageUrl: 'https://placehold.co/300x200/2ecc71/ffffff?text=Normalization',
       },
       {
         id: 'module3_4',
@@ -791,7 +791,7 @@ const coursesData: Course[] = [
         ],
         prerequisites: ['module3_3'],
         estimatedTime: '3.5 hours',
-        imageUrl: 'https://placehold.co/300x200.png',
+        imageUrl: 'https://placehold.co/300x200/2ecc71/ffffff?text=ACID',
       },
       {
         id: 'module3_5',
@@ -855,7 +855,7 @@ const coursesData: Course[] = [
         ],
         prerequisites: ['module3_4'],
         estimatedTime: '3 hours',
-        imageUrl: 'https://placehold.co/300x200.png',
+        imageUrl: 'https://placehold.co/300x200/2ecc71/ffffff?text=NoSQL',
       },
     ],
   },
@@ -863,7 +863,7 @@ const coursesData: Course[] = [
     id: 'course4',
     title: 'Operating Systems Concepts',
     description: 'Learn the fundamental principles of operating systems, including process management, memory management, file systems, I/O, and concurrency.',
-    imageUrl: 'https://placehold.co/600x400.png',
+    imageUrl: 'https://placehold.co/600x400/9b59b6/ffffff?text=OS',
     category: 'Computer Science',
     openStaxBookUrl: 'https://openstax.org/books/computer-science/pages/1-introduction',
     modules: [
@@ -936,13 +936,13 @@ const coursesData: Course[] = [
         4. Give examples of applications where multithreading would be beneficial.
         5. Differentiate between shared memory and message passing IPC. Provide a scenario for each.`,
         videoUrls: [
-          'https://www.youtube.com/embed/26QPDBe-NB8',
           'https://www.youtube.com/embed/vBURTt97EkA',
+          'https://www.youtube.com/embed/26QPDBe-NB8',
           'https://www.youtube.com/embed/7gqD26CS1uU'
         ],
         prerequisites: [],
         estimatedTime: '2.5 hours',
-        imageUrl: 'https://placehold.co/300x200.png',
+        imageUrl: 'https://placehold.co/300x200/9b59b6/ffffff?text=OS+Intro',
       },
       {
         id: 'module4_2',
@@ -1025,7 +1025,7 @@ const coursesData: Course[] = [
         ],
         prerequisites: ['module4_1'],
         estimatedTime: '3 hours',
-        imageUrl: 'https://placehold.co/300x200.png',
+        imageUrl: 'https://placehold.co/300x200/9b59b6/ffffff?text=CPU+Scheduling',
       },
       {
         id: 'module4_3',
@@ -1115,7 +1115,7 @@ const coursesData: Course[] = [
         ],
         prerequisites: ['module4_2'],
         estimatedTime: '3.5 hours',
-        imageUrl: 'https://placehold.co/300x200.png',
+        imageUrl: 'https://placehold.co/300x200/9b59b6/ffffff?text=Memory',
       },
       {
         id: 'module4_4',
@@ -1188,12 +1188,12 @@ const coursesData: Course[] = [
         3. How does the SCAN disk scheduling algorithm work? How does C-SCAN improve upon it?
         4. Why is free-space management important, and what are common techniques?`,
         videoUrls: [
-          'https://www.youtube.com/embed/pej3jYxL0Ak',
+          'https://www.youtube.com/embed/pej3gWrwApc',
           'https://www.youtube.com/embed/U00w42gIryc'
         ],
         prerequisites: ['module4_3'],
         estimatedTime: '3.5 hours',
-        imageUrl: 'https://placehold.co/300x200.png',
+        imageUrl: 'https://placehold.co/300x200/9b59b6/ffffff?text=File+Systems',
       },
       {
         id: 'module4_5',
@@ -1258,12 +1258,12 @@ const coursesData: Course[] = [
         3. Given a sequence of disk requests and current head position, illustrate how FCFS, SSTF, SCAN, and C-LOOK scheduling algorithms would service these requests. Calculate total head movement for each.
         4. Describe the key differences and use cases for RAID 0, RAID 1, and RAID 5.`,
         videoUrls: [
-          'https://www.youtube.com/embed/0ms3gWrwApc',
-          'https://www.youtube.com/embed/sKft2wB80N0'
+          'https://www.youtube.com/embed/sKft2wB80N0',
+          'https://www.youtube.com/embed/0ms3gWrwApc'
         ],
         prerequisites: ['module4_4'],
         estimatedTime: '3 hours',
-        imageUrl: 'https://placehold.co/300x200.png',
+        imageUrl: 'https://placehold.co/300x200/9b59b6/ffffff?text=I/O',
       },
     ],
   },
@@ -1272,7 +1272,7 @@ const coursesData: Course[] = [
 const mockUser: User = {
   id: DEFAULT_MOCK_USER_ID,
   name: 'Alex Learner',
-  avatarUrl: 'https://placehold.co/100x100.png',
+  avatarUrl: 'https://placehold.co/100x100/7f8c8d/ffffff?text=A',
   streak: 5,
   dailyGoal: 1, // Complete 1 module/quiz
   completedToday: 0,
@@ -1342,3 +1342,5 @@ if (!Array.isArray(initialMockUserForClient.enrolledCourseIds)) {
 if (initialMockUserForClient.enrolledCourseIds.length === 0 && coursesData.length > 0) {
     initialMockUserForClient.enrolledCourseIds = [coursesData[0].id];
 }
+
+    
